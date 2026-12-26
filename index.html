@@ -170,10 +170,8 @@ body:not([data-tab=work]) :is(.hero,.works),body:not([data-tab=about]) .about,bo
 .fm .u{display:none}
 /* phones: every image in the page flow, nothing to tap or swipe */
 .strip,.hint,.dcap{display:none}
-.stack{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:0 var(--pad)}
-.stack img{width:100%;height:auto;background:var(--box)}
-.stack .w{grid-column:1/-1}
-.stack .h{aspect-ratio:4/5;object-fit:cover}
+.stack{display:grid;gap:8px;padding:0 var(--pad)}
+.stack img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;background:var(--box)}
 .dtop{padding-block:4px}
 .dtop .logo{display:none}
 .dtop{grid-template-columns:1fr auto}
@@ -291,12 +289,12 @@ const EXP=[
  [['Gentle Monster exhibition project','Gentle Monster 展示プロジェクト','젠틀몬스터 전시 프로젝트','Gentle Monster 展览项目'],
   ["Helped make exhibition sculptures for Gentle Monster's headquarters in 2025, learning the brand's bold sense of form, its use of materials (CMF) and how sculptures are built.",'2025年、Gentle Monster社屋の展示造形物の制作に参加し、ブランドの大胆な造形感覚、素材（CMF）の活用法、造形物の制作方法を習得。','2025년 젠틀몬스터 사옥 전시 조형물 제작에 참여하며, 브랜드의 과감한 조형 감각과 소재(CMF) 활용법, 조형물 제작 방법 체득.','2025 年参与制作 Gentle Monster 总部的展览装置，学习了品牌大胆的造型语言、材质（CMF）运用以及装置的制作方法。']]
 ];
-/* img: [width, height, caption]; the first image is the cover on the home page */
+/* img: [width, height, caption], every image is 4:3; the first image is the cover on the home page */
 const P=[
 {id:'pico-pod',t:'pico-pod',year:'2026.',badge:'Red Dot 2026',
  role:['Product design','プロダクトデザイン','제품 디자인','产品设计'],
  sub:['A 2-in-1 glucose monitor and insulin pump for children with diabetes','小児糖尿病患者のための、血糖測定器とインスリンポンプの2-in-1デバイス','소아 당뇨 환자를 위한 2-in-1 혈당 측정기 겸 인슐린 펌프','面向糖尿病儿童的二合一血糖监测仪与胰岛素泵'],
- img:[[2000,1676,['On the dock','ドックに置いた状態','도크에 올린 모습','置于底座上']],[1950,1054,['Body with patch','本体とパッチ','본체와 패치','主体与贴片']],[1178,1678,['Front','正面','앞면','正面']],[1277,2000,['Back','背面','뒷면','背面']],[1300,1625,['Side','側面','옆면','侧面']],[1410,1734,['Dock','ドック','도크','底座']],[2000,1252,['Cartridges','カートリッジ','카트리지','药盒']],[1730,1082,['Patches','パッチ','패치','贴片']]],
+ img:[[2000,1500,['On the dock','ドックに置いた状態','도크에 올린 모습','置于底座上']],[2000,1500,['Body with patch','本体とパッチ','본체와 패치','主体与贴片']],[2000,1500,['Front','正面','앞면','正面']],[2000,1500,['Back','背面','뒷면','背面']],[2000,1500,['Side','側面','옆면','侧面']],[2000,1500,['Dock','ドック','도크','底座']],[2000,1500,['Cartridges','カートリッジ','카트리지','药盒']],[2000,1500,['Patches','パッチ','패치','贴片']]],
  meta:[['award',['Red Dot Award: Design Concept 2026, Winner (Next Gen)','レッドドット・アワード：デザインコンセプト 2026 Winner（Next Gen）','레드닷 어워드: 디자인 컨셉 2026 Winner (Next Gen)','红点奖：设计概念 2026 Winner（Next Gen）']],['parts',['Body, dock, cartridge, patches','本体、ドック、カートリッジ、パッチ','본체, 도크, 카트리지, 패치','主体、底座、药盒、贴片']],['size',['50 × 65 × 9 mm','50 × 65 × 9 mm','50 × 65 × 9 mm','50 × 65 × 9 mm']]],
  secs:[
   [['Overview','概要','개요','概述'],['pico-pod is a wearable insulin patch for children, worn on the back of the upper arm or on the abdomen for comfortable everyday use. Child-friendly microneedles keep the sharp tip out of sight to ease the fear of injections, and a quick-swap cartridge makes replacement clean and simple in seconds.',
@@ -308,7 +306,7 @@ const P=[
 {id:'reviva',t:'Reviva',year:'2025.',
  role:['Product design','プロダクトデザイン','제품 디자인','产品设计'],
  sub:['A cordless drill for home interior enthusiasts','ホームインテリア愛好家のためのコードレスドリル','홈 인테리어 애호가를 위한 무선 드릴','为家居装饰爱好者设计的无线电钻'],
- img:[[1688,2000,['Reviva drill','Reviva ドリル','Reviva 드릴','Reviva 电钻']],[1864,1165,['Chuck detail','チャックのディテール','척 디테일','夹头细节']],[2000,1400,['Side','側面','옆면','侧面']],[1300,1625,['Front','正面','앞면','正面']],[1300,1625,['Top','上面','윗면','顶面']],[2000,1557,['Storage and charging case','収納・充電ケース','보관 및 충전 케이스','收纳充电盒']]],
+ img:[[2000,1500,['Reviva drill','Reviva ドリル','Reviva 드릴','Reviva 电钻']],[2000,1500,['Chuck detail','チャックのディテール','척 디테일','夹头细节']],[2000,1500,['Side','側面','옆면','侧面']],[2000,1500,['Front','正面','앞면','正面']],[2000,1500,['Top','上面','윗면','顶面']],[2000,1500,['Storage and charging case','収納・充電ケース','보관 및 충전 케이스','收纳充电盒']]],
  meta:[['size',['210 × 78 mm','210 × 78 mm','210 × 78 mm','210 × 78 mm']]],
  secs:[
   [['Overview','概要','개요','概述'],['An ultra-light power drill concept for people who enjoy interiors and DIY. Unlike heavy, clunky conventional tools, it uses a battery module that doubles as an auxiliary handle. Its light weight and intuitive controls lower the barrier to everyday interior work.',
@@ -326,7 +324,7 @@ const P=[
 ];
 const byId=Object.fromEntries(P.map(p=>[p.id,p]));
 const $=id=>document.getElementById(id);
-const src=(p,i,th)=>`img/${p.id}-${i+1}${th?'-t':''}.jpg`;
+const src=(p,i,th)=>`img/${p.id}-${i+1}${th?'-t':''}.jpg?v=2`;
 const srcset=(p,i)=>`${src(p,i,1)} ${Math.round(Math.min(1,1000/Math.max(p.img[i][0],p.img[i][1]))*p.img[i][0])}w, ${src(p,i)} ${p.img[i][0]}w`;
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const canHover=matchMedia('(hover:hover)').matches;
@@ -445,7 +443,7 @@ function render(p,at){
   $('dtxt').innerHTML=p.secs.map(([h,b])=>`<section class="sec"><h3 class="mono">${tx(h)}</h3><p>${tx(b)}</p></section>`).join('');
   // lazy images in a hidden container are never fetched, so phones and desktops each load one set
   strip.innerHTML=p.img.map(([w,h,c],i)=>`<button class="fr" type="button" style="--ar:${(w/h).toFixed(4)}" aria-label="${tx(c)}"><img loading="lazy" src="${src(p,i)}" alt=""></button>`).join('');
-  $('dstack').innerHTML=p.img.map(([w,h,c],i)=>`<img class="${i===0||w>=h?'w':'h'}" loading="lazy" sizes="${i===0||w>=h?'94vw':'47vw'}" srcset="${srcset(p,i)}" src="${src(p,i,1)}" width="${w}" height="${h}" alt="${esc(p.t)}, ${tx(c)}">`).join('');
+  $('dstack').innerHTML=p.img.map(([w,h,c],i)=>`<img loading="lazy" sizes="94vw" srcset="${srcset(p,i)}" src="${src(p,i,1)}" width="${w}" height="${h}" alt="${esc(p.t)}, ${tx(c)}">`).join('');
   const n=P[(P.indexOf(p)+1)%P.length];$('dnx').textContent=`${T.next[L]}: ${n.t} →`;$('dnx').href='#p-'+n.id;
   setFrame(at,'');
 }
