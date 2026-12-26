@@ -221,6 +221,7 @@ body:not([data-tab=work]) :is(.hero,.works),body:not([data-tab=about]) .about,bo
     </div>
     <form id="form" action="https://formsubmit.co/rtdavid1018@gmail.com" method="POST" enctype="multipart/form-data">
       <p class="msg" id="sent" role="status" data-t="sent" hidden></p>
+      <div class="msg" id="fail" role="alert" hidden><p id="failt"></p><p class="grey" id="faily"></p><a class="u" id="faila" href="mailto:rtdavid1018@gmail.com"></a></div>
       <p class="to"><span data-t="to"></span><br><a class="u" href="mailto:rtdavid1018@gmail.com">rtdavid1018@gmail.com</a></p>
       <label class="f"><span data-t="fmail"></span><input type="email" name="email" required autocomplete="email" inputmode="email" placeholder="you@example.com"></label>
       <label class="f"><span data-t="fsub"></span><input type="text" name="_subject" required maxlength="150" data-p="psub"></label>
@@ -270,6 +271,7 @@ const T={
  fimg:['Images, optional, up to 5 (10 MB in total)','画像（任意、5枚まで、合計10MB）','이미지 (선택, 최대 5장, 총 10MB)'],add:['Add images','画像を追加','이미지 추가'],
  many:['Up to 5 images can be attached.','画像は5枚まで添付できます。','이미지는 5장까지 첨부할 수 있습니다.'],big:['Images can be 10 MB in total.','画像は合計10MBまでです。','이미지는 총 10MB까지 첨부할 수 있습니다.'],remove:['Remove','削除','삭제'],
  send:['Send','送信','보내기'],via:['Delivered by email through FormSubmit.','FormSubmitを通じてメールで届きます。','FormSubmit을 통해 이메일로 전달됩니다.'],
+ sending:['Sending…','送信中…','보내는 중…'],fail:['Your message has not been delivered yet.','メッセージはまだ届いていません。','메시지가 아직 전달되지 않았습니다.'],mailapp:['Send it from your mail app instead','メールアプリから送る','메일 앱으로 보내기'],
  sent:['Thank you. Your message has been sent.','ありがとうございます。メッセージを送信しました。','감사합니다. 메시지가 전송되었습니다.'],
  role:['Role','担当','역할'],year:['Year','時期','시기'],award:['Award','受賞','수상'],parts:['Parts','構成','구성'],size:['Size','サイズ','크기']
 };
@@ -370,7 +372,26 @@ $('pick').onclick=()=>$('picker').click();
 $('picker').onchange=e=>{addFiles(e.target.files);e.target.value=''};
 $('files').onclick=e=>{const b=e.target.closest('[data-rm]');if(b){files.splice(+b.dataset.rm,1);drawFiles()}};
 ['dragover','dragleave','drop'].forEach(n=>$('up').addEventListener(n,e=>{e.preventDefault();$('up').classList.toggle('over',n==='dragover');if(n==='drop')addFiles(e.dataTransfer.files)}));
-$('form').addEventListener('submit',()=>{
+/* text-only messages are sent in the page and show FormSubmit's own answer; images need its normal form post */
+async function sendInPage(){
+  const form=$('form'),d=new FormData(form),box=$('fail');let why='';
+  d.delete('_next');box.hidden=true;$('sent').hidden=true;$('sendb').disabled=true;$('sendb').textContent=T.sending[L];
+  try{
+    const c=new AbortController(),t=setTimeout(()=>c.abort(),20000);
+    const res=await fetch(form.action.replace('.co/','.co/ajax/'),{method:'POST',body:d,headers:{Accept:'application/json'},signal:c.signal});
+    const j=await res.json();clearTimeout(t);
+    if(res.ok&&String(j.success)==='true'){form.reset();$('sent').hidden=false}else why=j.message||'HTTP '+res.status;
+  }catch(e){why=e.name==='AbortError'?'Timeout':'Network error'}
+  if(why){
+    $('failt').textContent=T.fail[L];$('faily').textContent=`FormSubmit: ${why}`;
+    $('faila').textContent=T.mailapp[L];$('faila').href=`mailto:rtdavid1018@gmail.com?subject=${encodeURIComponent(d.get('_subject'))}&body=${encodeURIComponent(d.get('message'))}`;
+    box.hidden=false;
+  }
+  $('sendb').disabled=false;$('sendb').textContent=T.send[L];
+  (why?box:$('sent')).scrollIntoView({block:'center'});
+}
+$('form').addEventListener('submit',e=>{
+  if(!files.length){e.preventDefault();sendInPage();return}
   $('form').querySelectorAll('.att').forEach(x=>x.remove());
   files.forEach((f,i)=>{const n=document.createElement('input'),d=new DataTransfer();n.type='file';n.className='att';n.hidden=true;n.name='attachment'+(i?i+1:'');d.items.add(f);n.files=d.files;$('form').append(n)});
   $('sendb').disabled=true;
