@@ -69,6 +69,7 @@ h1,h2,h3{font-weight:500;letter-spacing:-.035em;line-height:1.02;text-wrap:balan
 .ph{position:relative;background:var(--box);overflow:hidden}
 .ph img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
 .mc{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;margin-top:12px;align-items:baseline}
+.lg{display:inline-block;height:.52em;width:auto;aspect-ratio:1189/126;vertical-align:baseline;overflow:visible}
 .mc h3{font-size:clamp(22px,1.9vw,30px);line-height:1.15}
 .mc p{grid-column:1/-1;font-size:15px;line-height:1.45}
 .mc .ds{grid-column:1}
@@ -292,6 +293,8 @@ const EXP=[
 ];
 /* by: 'solo' or 'team', shown under the year; leave out when unknown */
 /* img: [width, height, caption], every image is 4:3; the first image is the cover on the home page */
+/* osmium letter logo, from the Figma file */
+const LOGO='<svg class="lg" viewBox="0 0 1189 126" role="img" aria-label="osmium"><path fill="currentColor" d="M33.5 20.7C33.1 20.7 32.8 20.8 32.5 21.1L31.2 22.4C30.9 22.7 30.7 23.1 30.7 23.5V103.6C30.7 104.5 31.4 105.1 32.2 105.1H136.7C137.1 105.1 137.5 105 137.8 104.7L139.1 103.4C139.4 103.2 139.5 102.8 139.5 102.3V22.2C139.5 21.4 138.8 20.7 138 20.7H33.5ZM170.2 77.9C170.2 78.3 170 78.7 169.7 79L118.8 125.4C118.6 125.7 118.2 125.8 117.8 125.8H32.2C31.4 125.8 30.7 125.1 30.7 124.3V106.9C30.7 106 30 105.3 29.2 105.3H1.5C0.7 105.3 0 104.6 0 103.8V47.9C0 47.5 0.2 47.1 0.5 46.8L51.4 0.4C51.7 0.1 52 0 52.4 0H138C138.8 0 139.5 0.7 139.5 1.5V19C139.5 19.8 140.2 20.5 141.1 20.5H168.7C169.5 20.5 170.2 21.2 170.2 22V77.9ZM345 0C345.9 0 346.6 0.7 346.6 1.5L346.4 20.1C346.4 20.9 345.7 21.6 344.8 21.6H230.8C230.4 21.6 230 21.7 229.7 22L228.4 23.3C228.1 23.6 227.9 24 227.9 24.4V59.9C227.9 60.8 228.6 61.5 229.5 61.5H354.9C355.7 61.5 356.4 62.2 356.4 63V100C356.4 100.9 355.7 101.6 354.9 101.6H329.8C329.4 101.6 329 101.7 328.7 102L304 125.4C303.8 125.7 303.4 125.8 303 125.8H209.1C208.2 125.8 207.6 125.1 207.6 124.3V105.8C207.6 104.9 208.2 104.2 209.1 104.2H323.1C323.5 104.2 323.9 104.1 324.2 103.8L325.5 102.5C325.8 102.3 326 101.9 326 101.4V65.3C326 64.5 325.3 63.8 324.4 63.8H198.8C197.9 63.8 197.2 63.1 197.2 62.3V25.8C197.2 24.9 197.9 24.3 198.8 24.3H224.1C224.5 24.3 224.9 24.1 225.2 23.8L249.9 0.4C250.1 0.2 250.5 0 250.9 0H345ZM389.8 125.8C388.9 125.8 388.2 125.1 388.2 124.3V0.7C388.2 0.3 388.6 0 388.9 0C389.1 0 389.3 0.1 389.4 0.2L416.4 27.1C417 27.7 418 27.7 418.6 27.1L444.3 0.5C444.6 0.2 445 0 445.4 0H500.7C501.5 0 502.2 0.7 502.2 1.5V19.7C502.2 20.5 502.9 21.2 503.8 21.2H531.8C532.2 21.2 532.6 21 532.9 20.8L553.1 0.5C553.4 0.2 553.8 0 554.2 0H609.5C610.4 0 611 0.7 611 1.5V20C611 20.9 611.7 21.6 612.6 21.6H640.2C641.1 21.6 641.7 22.3 641.7 23.1V124.3C641.7 125.1 641.1 125.8 640.2 125.8H612.6C611.7 125.8 611 125.1 611 124.3V23.3C611 22.4 610.4 21.7 609.5 21.7H534.5C533.6 21.7 532.9 22.4 532.9 23.3V124.3C532.9 125.1 532.2 125.8 531.4 125.8H503.8C502.9 125.8 502.2 125.1 502.2 124.3V23.3C502.2 22.4 501.5 21.7 500.7 21.7H427.9C427.5 21.7 427.1 21.9 426.9 22.2L419.4 29.4C419.1 29.7 419 30.1 419 30.5V124.3C419 125.1 418.3 125.8 417.4 125.8H389.8ZM705.6 124.3C705.6 125.1 704.9 125.8 704.1 125.8H676.4C675.6 125.8 674.9 125.1 674.9 124.3V43.1C674.9 42.6 675.2 42.1 675.7 41.8L702.3 27C702.8 26.8 703.1 26.3 703.1 25.7V22.2C703.1 21.4 702.4 20.7 701.6 20.7H676.4C675.6 20.7 674.9 20 674.9 19.1V1.5C674.9 0.7 675.6 0 676.4 0H704.1C704.9 0 705.6 0.7 705.6 1.5V124.3ZM899.3 0C900.1 0 900.8 0.7 900.8 1.5V125.1C900.8 125.5 900.5 125.8 900.1 125.8C899.9 125.8 899.8 125.7 899.6 125.6L872.7 98.9C872.1 98.3 871.1 98.3 870.5 98.9L844.8 125.4C844.5 125.7 844.1 125.8 843.7 125.8H769.7C768.9 125.8 768.2 125.1 768.2 124.3V106.3C768.2 105.5 767.5 104.8 766.6 104.8H739C738.1 104.8 737.5 104.1 737.5 103.3V1.5C737.5 0.7 738.1 0 739 0H766.6C767.5 0 768.2 0.7 768.2 1.5V102.7C768.2 103.6 768.9 104.2 769.7 104.2H861.1C861.5 104.2 861.9 104.1 862.2 103.8L869.7 96.4C869.9 96.1 870.1 95.8 870.1 95.3V1.5C870.1 0.7 870.8 0 871.6 0H899.3ZM936.7 125.8C935.9 125.8 935.2 125.1 935.2 124.3V0.7C935.2 0.3 935.5 0 935.9 0C936.1 0 936.2 0.1 936.4 0.2L963.3 27.1C963.9 27.7 964.9 27.7 965.5 27.1L991.2 0.5C991.5 0.2 991.9 0 992.3 0H1047.6C1048.5 0 1049.2 0.7 1049.2 1.5V19.7C1049.2 20.5 1049.8 21.2 1050.7 21.2H1078.7C1079.1 21.2 1079.5 21 1079.8 20.8L1100 0.5C1100.3 0.2 1100.7 0 1101.1 0H1156.5C1157.3 0 1158 0.7 1158 1.5V20C1158 20.9 1158.7 21.6 1159.5 21.6H1187.2C1188 21.6 1188.7 22.3 1188.7 23.1V124.3C1188.7 125.1 1188 125.8 1187.2 125.8H1159.5C1158.7 125.8 1158 125.1 1158 124.3V23.3C1158 22.4 1157.3 21.7 1156.5 21.7H1081.4C1080.5 21.7 1079.9 22.4 1079.9 23.3V124.3C1079.9 125.1 1079.2 125.8 1078.3 125.8H1050.7C1049.8 125.8 1049.2 125.1 1049.2 124.3V23.3C1049.2 22.4 1048.5 21.7 1047.6 21.7H974.9C974.5 21.7 974.1 21.9 973.8 22.2L966.4 29.4C966.1 29.7 965.9 30.1 965.9 30.5V124.3C965.9 125.1 965.2 125.8 964.4 125.8H936.7Z"/></svg>';
 const P=[
 {id:'pico-pod',t:'pico-pod',year:'2026.',by:'team',
  role:['Product design','プロダクトデザイン','제품 디자인','产品设计'],
@@ -305,16 +308,16 @@ const P=[
   [['Pebble','小石のかたち','조약돌','鹅卵石'],['The design sets out to remove the intimidating feel of medical devices and give children a sense of calm. The round, smooth pebble motif looks soft and stays comfortable in the hand through frequent carrying and use. The aim is for using the device to become a natural part of the day, protecting both the body and the mind of the child.',
    '医療機器特有の威圧感を取り除き、子どもたちに安心感を与えることに集中しました。丸くなめらかな小石をモチーフにしたデザインは、見た目がやわらかいだけでなく、頻繁な持ち運びや使用でも心地よく手になじみます。機器を使うことが日常の自然な一部となり、子どもの体と心の両方の健康を守ることを目指しました。',
    '의료기기 특유의 위압감을 덜어내고, 아이들에게 정서적 안정감을 제공하는 데 집중했습니다. 둥글고 매끄러운 조약돌 모티브의 디자인은 시각적인 부드러움을 줄 뿐만 아니라, 잦은 휴대와 사용에도 편안한 그립감을 제공합니다. 기기를 사용하는 행위가 일상 속 자연스러운 과정이 되도록 유도하며, 아이들의 몸과 마음의 건강을 모두 보호하는 데 목적을 두었습니다.','设计着力于消除医疗器械特有的压迫感，给孩子带来情绪上的安定。圆润光滑的鹅卵石造型不仅在视觉上柔和，频繁携带和使用时握感也很舒适。目标是让使用设备成为日常中自然的一部分，同时守护孩子的身体与心灵健康。']]]},
-{id:'osmium',t:'osmium',year:'2026.',
+{id:'osmium',t:'osmium',logo:LOGO,year:'2026.',by:'solo',
  role:['Brand and product design','ブランド・プロダクトデザイン','브랜드·제품 디자인','品牌与产品设计'],
  sub:['A keyboard and desk accessory brand','キーボードとデスクアクセサリーのブランド','키보드 & 데스크 액세서리 브랜드','键盘与桌面配件品牌'],
- img:[[2000,1500,['Exploded view','分解図','분해도','分解图']],[2000,1500,['Rear view','背面','뒷모습','背面']],[2000,1500,['Top','上面','윗면','顶面']],[2000,1500,['Front','正面','앞면','正面']],[2000,1500,['In space','空間での姿','공간 속 모습','空间中的样子']],[2000,1500,['Parts','構成パーツ','구성 부품','组成部件']],[2000,1500,['Deskmat','デスクマット','데스크매트','桌垫']]],
+ img:[[2000,1500,['Exploded view','分解図','분해도','分解图']],[2000,1500,['Rear view','背面','뒷모습','背面']],[2000,1500,['Top','上面','윗면','顶面']],[2000,1500,['Front','正面','앞면','正面']],[2000,1500,['In space','空間での姿','공간 속 모습','空间中的样子']],[2000,1500,['Parts','構成パーツ','구성 부품','组成部件']],[2000,1500,['Deskmat','デスクマット','데스크매트','桌垫']],[2000,1500,['Symbol','シンボル','심볼','标志']]],
  meta:[['parts',['Keyboard, wrist support, deskmat','キーボード、リストレスト、デスクマット','키보드, 손목 받침, 데스크매트','键盘、腕托、桌垫']]],
  secs:[
-  [['Overview','概要','개요','概述'],['osmium is a mechanical keyboard brand built on one rule: no decoration that has not earned its place on the object. A gasket-mounted 65% board is machined from a single block of aluminium, bead-blasted and left honest, and tuned to a low, deliberate sound.',
-   'osmiumは「居場所を得ていない装飾は置かない」というひとつの原則から生まれたメカニカルキーボードブランドです。ガスケットマウントの65%キーボードをアルミニウムの塊から削り出し、ビーズブラストで素材の表情をそのまま残し、低く落ち着いた打鍵音に仕上げました。',
-   'osmium은 ‘제자리를 얻지 못한 장식은 두지 않는다’는 원칙 하나로 만든 기계식 키보드 브랜드입니다. 가스켓 마운트 65% 키보드를 알루미늄 한 덩어리에서 깎아내고, 비드 블라스트로 표면을 정직하게 남겨 낮고 묵직한 타건음으로 다듬었습니다.',
-   'osmium 是一个机械键盘品牌，只遵循一条原则：没有存在理由的装饰，一概不留。采用 Gasket 结构的 65% 键盘由整块铝材切削而成，经喷砂处理保留材料的本来面貌，并调校出低沉稳重的敲击声。']],
+  [['Overview','概要','개요','概述'],['A mechanical keyboard brand built on one rule: no decoration that has not earned its place on the object. A gasket-mounted 65% board is machined from a single block of aluminium, bead-blasted and left honest, and tuned to a low, deliberate sound.',
+   '「居場所を得ていない装飾は置かない」というひとつの原則から生まれたメカニカルキーボードブランドです。ガスケットマウントの65%キーボードをアルミニウムの塊から削り出し、ビーズブラストで素材の表情をそのまま残し、低く落ち着いた打鍵音に仕上げました。',
+   '‘제자리를 얻지 못한 장식은 두지 않는다’는 원칙 하나로 만든 기계식 키보드 브랜드입니다. 가스켓 마운트 65% 키보드를 알루미늄 한 덩어리에서 깎아내고, 비드 블라스트로 표면을 정직하게 남겨 낮고 묵직한 타건음으로 다듬었습니다.',
+   '这是一个机械键盘品牌，只遵循一条原则：没有存在理由的装饰，一概不留。采用 Gasket 结构的 65% 键盘由整块铝材切削而成，经喷砂处理保留材料的本来面貌，并调校出低沉稳重的敲击声。']],
   [['Raw by principle','原則としての素のまま','원칙으로서의 날것','以原始为原则'],['What you touch is exactly what the thing is made of. The same brutalist language runs through the keyboard, the wrist support and the deskmat, so the whole desk reads as one family.',
    '手に触れるものが、そのままモノの素材です。ブルータリズムに由来する同じ造形言語がキーボード、リストレスト、デスクマットへとつながり、デスク全体がひとつのファミリーに見えます。',
    '손에 닿는 것이 곧 그 물건의 재료입니다. 브루탈리즘에서 가져온 같은 조형 언어가 키보드, 손목 받침, 데스크매트로 이어져 책상 전체가 하나의 가족으로 읽힙니다.',
@@ -340,6 +343,7 @@ const P=[
 ];
 const byId=Object.fromEntries(P.map(p=>[p.id,p]));
 const $=id=>document.getElementById(id);
+const nm=p=>p.logo||esc(p.t); // a project's logo stands in for its name
 const src=(p,i,th)=>`img/${p.id}-${i+1}${th?'-t':''}.jpg?v=2`;
 const srcset=(p,i)=>`${src(p,i,1)} ${Math.round(Math.min(1,1000/Math.max(p.img[i][0],p.img[i][1]))*p.img[i][0])}w, ${src(p,i)} ${p.img[i][0]}w`;
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -363,7 +367,7 @@ function draw(){
   $('dback').textContent=T.back[L];
   $('skills').innerHTML=SKILLS.map(s=>`<li>${tx(s)}</li>`).join('');
   $('exp').innerHTML=EXP.map(([h,b])=>`<div class="exp"><b>${tx(h)}</b><p>${tx(b)}</p></div>`).join('');
-  $('out').innerHTML=P.map((p,i)=>{const [w,h]=p.img[0];return `<a class="m" href="#p-${p.id}"><div class="ph" style="aspect-ratio:${w}/${h}"><img src="${src(p,0,1)}" srcset="${srcset(p,0)}" sizes="(max-width:760px) 94vw, 48vw" alt="" width="${w}" height="${h}"${i>1?' loading="lazy"':''}></div><div class="mc"><h3>${esc(p.t)}</h3><span class="yr">${p.year}</span><p class="ds">${tx(p.sub)}</p><span class="yr">${p.by?T[p.by][L]:''}</span><p class="grey">${T.role[L]}: ${tx(p.role)}</p></div></a>`}).join('');
+  $('out').innerHTML=P.map((p,i)=>{const [w,h]=p.img[0];return `<a class="m" href="#p-${p.id}"><div class="ph" style="aspect-ratio:${w}/${h}"><img src="${src(p,0,1)}" srcset="${srcset(p,0)}" sizes="(max-width:760px) 94vw, 48vw" alt="" width="${w}" height="${h}"${i>1?' loading="lazy"':''}></div><div class="mc"><h3>${nm(p)}</h3><span class="yr">${p.year}</span><p class="ds">${tx(p.sub)}</p><span class="yr">${p.by?T[p.by][L]:''}</span><p class="grey">${T.role[L]}: ${tx(p.role)}</p></div></a>`}).join('');
 }
 function langMenu(box,on){box.querySelector('.lm').hidden=!on;box.querySelector('.lt').setAttribute('aria-expanded',on)}
 const langOpen=()=>[...document.querySelectorAll('.lang')].find(b=>!b.querySelector('.lm').hidden);
@@ -454,13 +458,13 @@ if(canHover)strip.addEventListener('pointermove',e=>{
 });
 strip.addEventListener('click',e=>{const b=e.target.closest('.fr');if(b){const i=[...strip.children].indexOf(b);if(i!==cur)setFrame(i,'smooth')}});
 function render(p,at){
-  $('dt').textContent=p.t;$('dsub').textContent=p.sub[L];
+  $('dt').innerHTML=nm(p);$('dsub').textContent=p.sub[L];
   $('dm').innerHTML=[['role',p.role],['year',LANGS.map(()=>p.year)],...(p.by?[['type',T[p.by]]]:[]),...p.meta].map(([k,v])=>`<dt>${T[k][L]}</dt><dd>${tx(v)}</dd>`).join('');
   $('dtxt').innerHTML=p.secs.map(([h,b])=>`<section class="sec"><h3 class="mono">${tx(h)}</h3><p>${tx(b)}</p></section>`).join('');
   // lazy images in a hidden container are never fetched, so phones and desktops each load one set
   strip.innerHTML=p.img.map(([w,h,c],i)=>`<button class="fr" type="button" style="--ar:${(w/h).toFixed(4)}" aria-label="${tx(c)}"><img loading="lazy" src="${src(p,i)}" alt=""></button>`).join('');
   $('dstack').innerHTML=p.img.map(([w,h,c],i)=>`<img loading="lazy" sizes="94vw" srcset="${srcset(p,i)}" src="${src(p,i,1)}" width="${w}" height="${h}" alt="${esc(p.t)}, ${tx(c)}">`).join('');
-  const n=P[(P.indexOf(p)+1)%P.length];$('dnx').textContent=`${T.next[L]}: ${n.t} →`;$('dnx').href='#p-'+n.id;
+  const n=P[(P.indexOf(p)+1)%P.length];$('dnx').innerHTML=`${T.next[L]}: ${nm(n)} →`;$('dnx').href='#p-'+n.id;
   setFrame(at,'');
 }
 function route(){
