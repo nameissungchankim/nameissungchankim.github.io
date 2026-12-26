@@ -41,11 +41,17 @@ h1,h2,h3{font-weight:500;letter-spacing:-.035em;line-height:1.02;text-wrap:balan
 .top nav{display:flex;gap:clamp(14px,2vw,28px)}
 .top nav a{padding:12px 0}
 .top nav a:hover{text-decoration:underline;text-underline-offset:.2em}
-.lang{justify-self:end;display:flex}
-.lang button{min-width:44px;min-height:44px;padding:0 8px;color:var(--grey);text-transform:none}
-.lang button:last-child{margin-right:-8px}
-.lang button:hover{color:var(--ink)}
-.lang button[aria-pressed=true]{color:var(--ink);text-decoration:underline;text-underline-offset:.35em}
+.lang{justify-self:end;position:relative}
+.lang button{min-height:44px;text-transform:none;white-space:nowrap}
+.lt{display:flex;align-items:center;gap:7px;padding-left:14px}
+.lt::after{content:"";width:6px;height:6px;margin-top:-3px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);transition:transform .2s}
+.lt[aria-expanded=true]::after{transform:translateY(3px) rotate(225deg)}
+.lm{position:absolute;right:0;top:100%;z-index:5;min-width:132px;background:var(--bg);border:1px solid var(--ink)}
+.lm button{display:block;width:100%;padding:0 14px;text-align:left;color:var(--grey)}
+.lm button+button{border-top:1px solid var(--line)}
+.lm button:hover,.lm button:focus-visible{background:var(--box);color:var(--ink)}
+.lm button:focus-visible{outline-offset:-3px}
+.lm button[aria-pressed=true]{color:var(--ink);font-weight:600}
 
 /* intro */
 .hero{padding:clamp(28px,5vw,72px) var(--pad) clamp(36px,5vw,72px)}
@@ -251,7 +257,7 @@ body:not([data-tab=work]) :is(.hero,.works),body:not([data-tab=about]) .about,bo
 <script>
 {
 /* every text is [English, 日本語, 한국어] */
-const LANGS=[['en','EN'],['ja','日本語'],['ko','한국어']];
+const LANGS=[['en','English'],['ja','日本語'],['ko','한국어']];
 const T={
  work:['Work','作品','작업'],about:['About','プロフィール','소개'],contact:['Contact','連絡先','연락처'],
  hello:["Hello! I'm Sungchan.",'こんにちは、\nソンチャンです。','안녕하세요,\n김성찬입니다.'],
@@ -335,7 +341,7 @@ const tx=a=>esc(a[L]);
 function draw(){
   document.documentElement.lang=LANGS[L][0];
   document.querySelectorAll('[data-t]').forEach(e=>{e.textContent=T[e.dataset.t][L]});
-  document.querySelectorAll('.lang').forEach(e=>{e.innerHTML=LANGS.map(([c,n],i)=>`<button type="button" lang="${c}" data-l="${i}" aria-pressed="${i===L}">${n}</button>`).join('')});
+  document.querySelectorAll('.lang').forEach(e=>{e.innerHTML=`<button class="lt" type="button" aria-expanded="false" aria-label="Language: ${LANGS[L][1]}">${LANGS[L][1]}</button><div class="lm" hidden>${LANGS.map(([c,n],i)=>`<button type="button" lang="${c}" data-l="${i}" aria-pressed="${i===L}">${n}</button>`).join('')}</div>`});
   $('cnt').textContent=P.length;
   document.querySelectorAll('[data-p]').forEach(e=>{e.placeholder=T[e.dataset.p][L]});
   drawFiles();
@@ -344,12 +350,17 @@ function draw(){
   $('exp').innerHTML=EXP.map(([h,b])=>`<div class="exp"><b>${tx(h)}</b><p>${tx(b)}</p></div>`).join('');
   $('out').innerHTML=P.map((p,i)=>{const [w,h]=p.img[0];return `<a class="m" href="#p-${p.id}" style="--ar:${(w/h).toFixed(4)}"><div class="ph" style="aspect-ratio:${w}/${h}"><img src="${src(p,0,1)}" srcset="${srcset(p,0)}" sizes="(max-width:700px) 94vw, 56vw" alt="" width="${w}" height="${h}"${i>1?' loading="lazy"':''}>${p.badge?`<span class="badge mono">${esc(p.badge)}</span>`:''}</div><div class="mc"><h3>${esc(p.t)}</h3><span class="yr">${p.year}</span><p>${tx(p.sub)}</p><p class="grey">${T.role[L]}: ${tx(p.role)}</p></div></a>`}).join('');
 }
+function langMenu(box,on){box.querySelector('.lm').hidden=!on;box.querySelector('.lt').setAttribute('aria-expanded',on)}
+const langOpen=()=>[...document.querySelectorAll('.lang')].find(b=>!b.querySelector('.lm').hidden);
 document.addEventListener('click',e=>{
-  const b=e.target.closest('.lang button');if(!b)return;
+  const was=langOpen(),t=e.target.closest('.lt');
+  if(was&&(t||!e.target.closest('.lm')))langMenu(was,false);
+  if(t&&t.parentNode!==was)langMenu(t.parentNode,true);
+  const b=e.target.closest('.lm button');if(!b)return;
   L=+b.dataset.l;try{localStorage.setItem('lang',LANGS[L][0])}catch(e){}
   const inDlg=!!b.closest('.dlg'),y=$('dlg').scrollTop;
   draw();if(open){render(open,cur);$('dlg').scrollTop=y}
-  document.querySelector(`${inDlg?'.dlg':'.top'} [data-l="${L}"]`).focus({preventScroll:true});
+  document.querySelector(`${inDlg?'.dlg':'.top'} .lt`).focus({preventScroll:true});
 });
 
 /* contact form: FormSubmit wants one file input per image, 10 MB in total */
@@ -450,6 +461,12 @@ function route(){
 $('dback').onclick=()=>{location.hash='all'};
 addEventListener('hashchange',route);
 addEventListener('keydown',e=>{
+  const lm=langOpen();
+  if(lm){ // language menu: arrows move, Escape closes
+    const o=[...lm.querySelectorAll('.lm button')],i=o.indexOf(document.activeElement);
+    if(e.key==='Escape'){langMenu(lm,false);lm.querySelector('.lt').focus();return}
+    if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();o[(i+(e.key==='ArrowDown'?1:i<0?0:-1)+o.length)%o.length].focus();return}
+  }
   if(!open)return;
   if(e.key==='Escape')location.hash='all';
   else if((e.key==='ArrowRight'||e.key==='ArrowLeft')&&strip.offsetParent){e.preventDefault();setFrame(cur+(e.key==='ArrowRight'?1:-1),'smooth')}
