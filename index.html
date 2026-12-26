@@ -2,172 +2,177 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>김성찬 포트폴리오</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sungchan Kim, Industrial Designer</title>
+<meta name="description" content="Portfolio of Sungchan Kim, an industrial designer who solves familiar problems in unfamiliar ways.">
+<meta property="og:title" content="Sungchan Kim, Industrial Designer">
+<meta property="og:description" content="An industrial designer who solves familiar problems in unfamiliar ways.">
+<meta property="og:image" content="https://nameissungchankim.github.io/img/pico-pod-1-t.jpg">
+<meta property="og:url" content="https://nameissungchankim.github.io/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Noto+Sans+KR:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Noto+Sans+JP:wght@400;500&family=Noto+Sans+KR:wght@400;500&display=swap" rel="stylesheet">
 <style>
-/* VOICE  quiet Swiss studio site (Figma "website reference"): white space, black type, renders carry the colour
-   IDEA   a printed contact sheet: a strip of small frames, the one under your pointer pulled out large (RUE STUDIO)
-   PICTURE hero strip of every render from "portfolio 2026.1"; the same strip inside each project
-   COLOUR warm paper #f1f0ec, ink #111, grey #9a9994; no accent colour
-   TYPE   Inter Tight 500 + Noto Sans KR, tight tracking; small Inter Tight caps for nav and captions (one family throughout)
-   LAYOUT English first, faint 한국어 toggle under each paragraph; works grouped by genre */
-:root{color-scheme:light;--bg:#f1f0ec;--ink:#111;--grey:#9a9994;--box:#e4e3de;--line:rgba(17,17,17,.14);--pad:max(3.2vw,16px)}
+/* Quiet Swiss studio site: warm paper, black type, renders carry the colour.
+   Home shows one cover per project; every other image lives inside the project. */
+:root{color-scheme:light;--bg:#f1f0ec;--ink:#111;--grey:#6f6e69;--box:#e4e3de;--line:rgba(17,17,17,.14);
+  --pad:max(3.2vw,16px,env(safe-area-inset-left),env(safe-area-inset-right));--cjk:"Noto Sans KR"}
+:root:lang(ja){--cjk:"Noto Sans JP"}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:64px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Inter Tight","Noto Sans KR",system-ui,sans-serif;overflow-x:clip;word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased}
+html{scroll-behavior:smooth;scroll-padding-top:72px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Inter Tight",var(--cjk),system-ui,sans-serif;overflow-x:clip;word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased}
+:lang(ja) body{word-break:normal;line-break:strict}
 a{color:inherit;text-decoration:none}
 img{display:block;max-width:100%}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+a,button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 :focus-visible{outline:1px solid var(--ink);outline-offset:3px}
 [hidden]{display:none!important}
-.mono{font:500 13px/1.35 "Inter Tight","Noto Sans KR",sans-serif;text-transform:uppercase;letter-spacing:.03em}
+.mono{font:500 13px/1.35 "Inter Tight",var(--cjk),sans-serif;text-transform:uppercase;letter-spacing:.03em}
 .u{text-decoration:underline;text-underline-offset:.18em;text-decoration-thickness:1px}
 .u:hover{text-decoration-thickness:2px}
 .grey{color:var(--grey)}
-h1,h2,h3{margin:0;font-weight:500;letter-spacing:-.035em;line-height:1.02;text-wrap:balance}
-
-/* translation toggle */
-.tt{display:inline-block;margin-top:4px;min-height:28px;font-size:13px;color:var(--grey);opacity:.7;letter-spacing:0}
-.tt:hover,.tt:focus-visible{opacity:1;text-decoration:underline;text-underline-offset:.2em}
-.tr p{margin:0}
+h1,h2,h3,h4,p{margin:0}
+h1,h2,h3{font-weight:500;letter-spacing:-.035em;line-height:1.02;text-wrap:balance}
 
 /* header */
-.top{position:sticky;top:0;z-index:20;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;padding:16px var(--pad);background:var(--bg)}
-.logo{font-family:"Inter Tight",sans-serif;font-weight:600;font-size:18px;letter-spacing:-.03em;white-space:nowrap;text-transform:none}
-.top nav{justify-self:end;display:flex;gap:clamp(14px,2vw,28px)}
-.top nav a{padding:8px 0}
+.top{position:sticky;top:0;z-index:20;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:0 24px;padding:10px var(--pad);background:var(--bg)}
+.logo{font:600 18px/1.35 "Inter Tight",sans-serif;letter-spacing:-.03em;white-space:nowrap;text-transform:none}
+.top nav{display:flex;gap:clamp(14px,2vw,28px)}
+.top nav a{padding:12px 0}
 .top nav a:hover{text-decoration:underline;text-underline-offset:.2em}
+.lang{justify-self:end;display:flex}
+.lang button{min-width:44px;min-height:44px;padding:0 8px;color:var(--grey);text-transform:none}
+.lang button:last-child{margin-right:-8px}
+.lang button:hover{color:var(--ink)}
+.lang button[aria-pressed=true]{color:var(--ink);text-decoration:underline;text-underline-offset:.35em}
 
-/* hero */
-.hero{display:grid;grid-template-rows:auto 1fr auto;min-height:min(calc(100svh - 56px),940px);padding:clamp(20px,4vw,56px) 0 20px}
-.hgrid{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,3fr);gap:24px 6vw;padding:0 var(--pad);align-items:end}
-.hero h1{font-size:clamp(56px,9.5vw,156px);letter-spacing:-.055em;line-height:.92}
-.lede{font-size:clamp(18px,1.7vw,24px);line-height:1.3;letter-spacing:-.015em;max-width:26em;margin-top:clamp(16px,2vw,28px)}
-.cap{padding:clamp(18px,2.6vw,32px) var(--pad) 12px;min-height:84px}
-.cap b{display:block;font-weight:500}
-.meta{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;padding:14px var(--pad) 0}
+/* intro */
+.hero{padding:clamp(28px,5vw,72px) var(--pad) clamp(36px,5vw,72px)}
+.hero h1{font-size:clamp(52px,9.5vw,156px);letter-spacing:-.055em;line-height:.94}
+:root:is(:lang(ja),:lang(ko)) .hero h1{font-size:clamp(38px,7.4vw,120px);line-height:1.12;white-space:pre-line}
+.lede{font-size:clamp(18px,1.7vw,24px);line-height:1.35;letter-spacing:-.015em;max-width:28em;margin-top:clamp(16px,2vw,28px)}
 
-/* film strip: small frames, the one under the pointer large */
-.strip{display:flex;align-items:center;gap:10px;overflow-x:auto;overflow-y:hidden;height:var(--lg);padding:0 var(--pad);scrollbar-width:none;--sm:clamp(56px,7vw,100px);--lg:clamp(220px,28vw,420px);--mw:52vw}
-.strip::-webkit-scrollbar{display:none}
-.fr{flex:none;height:var(--sm);overflow:hidden;background:var(--box);transition:height .5s cubic-bezier(.2,.7,.2,1),opacity .3s;opacity:.9}
-.fr.on{height:min(var(--lg),calc(var(--mw) / var(--ar)));opacity:1}
-.fr img{width:100%;height:100%;object-fit:cover}
-.fr.gap{margin-left:18px}
-
-/* works by genre */
-.works{padding:clamp(64px,9vw,140px) var(--pad) 40px}
-.works>h2{font-size:clamp(72px,13vw,210px);letter-spacing:-.055em;line-height:.9}
-.ctl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:20px;margin:clamp(28px,4vw,56px) 0 clamp(20px,2vw,32px);font-size:15px}
-.ctl>div{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:8px}
-.opts{display:flex;flex-direction:column;align-items:flex-start}
-.opts button{color:var(--grey);line-height:1.5;text-align:left}
-.opts button:hover,.opts button[aria-pressed=true]{color:var(--ink)}
-.opts sup{font-size:10px;margin-left:2px}
-.note{align-self:end;justify-self:end;text-align:right}
-.genre{padding-top:clamp(28px,3vw,44px)}
-.ghead{display:flex;justify-content:space-between;align-items:baseline;gap:16px;border-top:1px solid var(--ink);padding-top:12px;margin-bottom:18px}
-.ghead h3{font-size:clamp(26px,2.6vw,40px)}
-.jrow{display:flex;flex-wrap:wrap;gap:30px 14px}
-.jrow .m{flex:var(--ar) 1 calc(var(--ar) * 180px);max-width:calc(var(--ar) * 460px)}
-.m{display:block}
+/* works: one cover each */
+.works{padding:0 var(--pad) clamp(64px,9vw,140px)}
+.whead{display:flex;justify-content:space-between;align-items:baseline;gap:16px;border-top:1px solid var(--ink);padding-top:12px;margin-bottom:18px}
+.whead h2{font-size:clamp(26px,2.6vw,40px)}
+.jrow{display:flex;flex-wrap:wrap;gap:36px 14px}
+.m{display:block;flex:var(--ar) 1 calc(var(--ar) * 300px);max-width:calc(var(--ar) * 860px)}
 .ph{position:relative;background:var(--box);overflow:hidden}
 .ph img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
-a.m:hover .ph img{transform:scale(1.035)}
-.mc{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1.3fr) auto;gap:10px;margin-top:9px;align-items:start}
-.badge{position:absolute;left:8px;top:8px;background:var(--ink);color:var(--bg);padding:3px 7px}
-.list{border-top:1px solid var(--ink)}
-.row{display:grid;grid-template-columns:4em minmax(0,2fr) minmax(0,1.2fr) minmax(0,2fr) 2em;gap:16px;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--line);font-size:clamp(18px,1.8vw,26px);letter-spacing:-.02em}
-a.row:hover{background:linear-gradient(var(--ink),var(--ink)) 0 100%/100% 1px no-repeat}
-.row .a{justify-self:end}
-.peek{position:fixed;z-index:30;width:min(300px,24vw);pointer-events:none;opacity:0;transition:opacity .2s;background:var(--box)}
-.peek.on{opacity:1}
+.badge{position:absolute;left:10px;top:10px;background:var(--ink);color:var(--bg);padding:3px 7px}
+.mc{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;margin-top:12px;align-items:baseline}
+.mc h3{font-size:clamp(22px,1.9vw,30px);line-height:1.15}
+.mc p{grid-column:1/-1;font-size:15px;line-height:1.45}
+.yr{font:500 13px/1.35 "Inter Tight",sans-serif;color:var(--grey);font-variant-numeric:tabular-nums}
+@media(hover:hover){a.m:hover .ph img{transform:scale(1.025)}}
 
 /* about */
 .about{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);gap:24px;padding:clamp(64px,9vw,140px) var(--pad);border-top:1px solid var(--line)}
-.big{font-size:clamp(24px,2.7vw,40px);line-height:1.18;letter-spacing:-.025em;max-width:28em}
-.about>div>.tr{margin-bottom:clamp(28px,4vw,52px)}
-.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;font-size:15px}
-.cols h4{margin:0 0 10px;font:inherit}
-.exp{margin-bottom:18px}
+.big{font-size:clamp(22px,2.7vw,40px);line-height:1.25;letter-spacing:-.025em;max-width:28em;margin-bottom:clamp(36px,4vw,60px)}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px 28px;font-size:15px}
+.cols h3{margin:0 0 10px;font-weight:500;letter-spacing:.03em;line-height:1.35}
+.exp{margin-bottom:20px}
 .exp b{display:block;font-weight:500;font-size:16px}
+.edu{margin-bottom:28px}
 .cols ul{list-style:none;margin:0;padding:0}
 
-/* footer */
-footer{padding:clamp(40px,6vw,80px) var(--pad) 18px;border-top:1px solid var(--line)}
-.cl{display:flex;flex-wrap:wrap;gap:6px 28px}
-.fl{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;font-size:clamp(18px,1.6vw,22px)}
-.word{font:600 clamp(60px,19.5vw,360px)/1 "Inter Tight",sans-serif;letter-spacing:-.065em;margin:clamp(24px,4vw,60px) 0 8px;white-space:nowrap}
+/* contact */
+footer{padding:clamp(56px,7vw,110px) var(--pad) max(18px,env(safe-area-inset-bottom));border-top:1px solid var(--line)}
+.ct{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px clamp(32px,6vw,110px)}
+.ct h2{font-size:clamp(40px,5.4vw,84px);letter-spacing:-.045em;margin-bottom:clamp(24px,3vw,44px)}
+.ways{border-top:1px solid var(--ink)}
+.way{display:grid;grid-template-columns:6.5em minmax(0,1fr) auto;gap:16px;align-items:center;border-bottom:1px solid var(--line);padding:13px 0;font-size:clamp(17px,1.4vw,21px);letter-spacing:-.015em}
+.way:hover>:nth-child(2){text-decoration:underline;text-underline-offset:.18em;text-decoration-thickness:1px}
+.to{font-size:clamp(18px,1.6vw,23px);line-height:1.35;letter-spacing:-.015em;color:var(--grey);margin-bottom:32px}
+.to a{color:var(--ink);overflow-wrap:anywhere}
+.f{display:block;margin-bottom:28px;color:var(--grey);font-size:15px}
+.f input,.f textarea{display:block;width:100%;margin-top:4px;padding:8px 0 12px;font:inherit;font-size:clamp(18px,1.5vw,21px);line-height:1.4;color:var(--ink);background:none;border:0;border-bottom:1px solid var(--grey);border-radius:0;outline:0;resize:vertical;-webkit-appearance:none;appearance:none}
+.f textarea{min-height:150px}
+.f input:focus,.f textarea:focus{border-color:var(--ink);box-shadow:0 1px 0 var(--ink)}
+.f ::placeholder{color:var(--grey);opacity:.65}
+.up{color:var(--grey);font-size:15px;border-bottom:1px solid var(--grey);padding-bottom:10px}
+.up button{min-height:44px;color:var(--ink);font-size:17px}
+.up.over{border-color:var(--ink);background:var(--box)}
+.up li{display:flex;justify-content:space-between;gap:12px;align-items:center;color:var(--ink)}
+.up ul{list-style:none;margin:0;padding:0}
+.up li span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.send{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-top:20px}
+.send p{font-size:13px;line-height:1.45;color:var(--grey)}
+.send button{flex:none;min-height:48px;padding:0 26px;background:var(--ink);color:var(--bg);font-size:17px}
+.send button:disabled{opacity:.5}
+.msg{margin-bottom:28px;padding:14px 16px;background:var(--box)}
+.hp{position:absolute;left:-9999px}
+.word{font:600 clamp(60px,19.5vw,360px)/1 "Inter Tight",sans-serif;letter-spacing:-.065em;margin:clamp(48px,6vw,90px) 0 8px;white-space:nowrap}
 .word sup{font-size:.24em;vertical-align:top;position:relative;top:.1em;margin-left:.04em;letter-spacing:0}
 .fm{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px}
 
 /* project view */
-.dlg{position:fixed;inset:0;z-index:40;background:var(--bg);overflow-y:auto;overscroll-behavior:contain}
-.dtop{position:sticky;top:0;z-index:2;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;padding:16px var(--pad);background:var(--bg)}
-.dtop>:last-child{justify-self:end}
-.dtop button{min-height:40px;padding:0 6px}
-.dtop button:hover{text-decoration:underline;text-underline-offset:.2em}
-.strip.dstr{--sm:clamp(64px,10vh,110px);--lg:clamp(240px,50vh,520px);--mw:52vw}
-.dbody{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);gap:24px;padding:clamp(28px,4vw,56px) var(--pad) 40px}
-.dbody h2{font-size:clamp(40px,5.4vw,84px);letter-spacing:-.045em}
-.sub{margin:12px 0 4px;font-size:clamp(19px,1.7vw,24px);letter-spacing:-.015em;line-height:1.25}
-.sub p{color:var(--grey)}
-.dl{display:grid;align-content:start;grid-template-columns:7em minmax(0,1fr);gap:6px 12px;font-size:15px;margin:0}
+.dlg{position:fixed;inset:0;z-index:40;background:var(--bg);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.dtop{position:sticky;top:0;z-index:2;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;padding:10px var(--pad);background:var(--bg)}
+.dtop #dback{justify-self:start;min-height:44px;padding-right:12px}
+.dtop #dback:hover{text-decoration:underline;text-underline-offset:.2em}
+.dhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px 40px;padding:clamp(16px,2.4vw,36px) var(--pad) clamp(20px,2vw,32px)}
+.dhead h2{font-size:clamp(44px,6vw,96px);letter-spacing:-.05em}
+.sub{margin-top:10px;font-size:clamp(18px,1.6vw,23px);letter-spacing:-.015em;line-height:1.35;color:var(--grey);max-width:30em}
+.dcap{min-height:1.35em}
+.strip{display:flex;align-items:center;gap:10px;overflow-x:auto;overflow-y:hidden;height:var(--lg);padding:0 var(--pad);scrollbar-width:none;--sm:clamp(72px,11vh,120px);--lg:clamp(260px,56vh,620px);--mw:56vw}
+.strip::-webkit-scrollbar{display:none}
+.fr{flex:none;height:var(--sm);aspect-ratio:var(--ar);overflow:hidden;background:var(--box);transition:height .5s cubic-bezier(.2,.7,.2,1)}
+.fr.on{height:min(var(--lg),calc(var(--mw) / var(--ar)))}
+.fr img{width:100%;height:100%;object-fit:cover}
+.hint{display:none;padding:12px var(--pad) 0}
+@media(hover:none){.hint{display:block}}
+.stack{display:none}
+.dbody{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:28px 40px;padding:clamp(28px,4vw,56px) var(--pad) 40px}
+.dl{display:grid;align-content:start;grid-template-columns:6em minmax(0,1fr);gap:8px 12px;font-size:15px;margin:0}
 .dl dt{color:var(--grey)}
 .dl dd{margin:0}
-.dtxt{font-size:17px;line-height:1.55;columns:2 300px;column-gap:36px;margin-top:28px}
-.sec{break-inside:avoid;margin-bottom:22px}
-.sec h4{margin:0 0 6px;font:500 13px/1.35 "Inter Tight",sans-serif;text-transform:uppercase;letter-spacing:.03em}
-.dnav{display:flex;justify-content:space-between;gap:16px;padding:20px var(--pad) 40px;font-size:clamp(18px,1.6vw,22px)}
+.dtxt{font-size:17px;line-height:1.6;columns:2 300px;column-gap:36px}
+.sec{break-inside:avoid;margin-bottom:26px}
+.sec h3{margin:0 0 6px;font-weight:500;letter-spacing:.03em;line-height:1.35}
+.dnav{padding:8px var(--pad) max(40px,env(safe-area-inset-bottom));font-size:clamp(18px,1.6vw,22px)}
+.dnav a{display:inline-block;padding:12px 0}
 
 @media(max-width:900px){
-.hgrid{grid-template-columns:minmax(0,1fr)}
-.ctl{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
-.note{grid-column:1/-1;justify-self:start;text-align:left}
-.about,.dbody{grid-template-columns:minmax(0,1fr)}
+.about,.ct,.dbody{grid-template-columns:minmax(0,1fr)}
 .cols{grid-template-columns:repeat(2,minmax(0,1fr))}
-.row{grid-template-columns:3em minmax(0,1fr) minmax(0,1fr) 1.5em}
-.row .c{display:none}
 }
-@media(max-width:600px){
-.top{grid-template-columns:auto 1fr}
-.top .clock{display:none}
-.ctl{grid-template-columns:minmax(0,1fr)}
-.opts{flex-direction:row;flex-wrap:wrap}
-.opts button:not(:last-child)::after{content:",";margin-right:.3em;color:var(--grey)}
-.jrow .m{flex-basis:100%;max-width:none}
-.strip.dstr{--lg:min(66vw,340px);--mw:78vw}
-.mc{grid-template-columns:minmax(0,1fr) auto}
-.mc .c{display:none}
-.row{grid-template-columns:2.4em minmax(0,1fr) 1.2em;font-size:18px}
-.row .k{display:none}
-.strip{--lg:min(68vw,320px);--mw:80vw;gap:8px}
+@media(max-width:700px){
+html{scroll-padding-top:100px}
+.top{grid-template-columns:1fr auto;padding-block:4px 0}
+.top nav{grid-row:2;grid-column:1/-1;gap:22px;border-bottom:1px solid var(--line)}
+.top nav a{padding:13px 0}
+.hero{padding-block:36px 44px}
+.hero h1{font-size:clamp(46px,15.5vw,84px)}
+.jrow{gap:40px}
+.m{flex:1 1 100%;max-width:none}
+.mc p{font-size:16px}
 .cols{grid-template-columns:minmax(0,1fr)}
-.hero{min-height:0;grid-template-rows:auto auto auto;padding:24px 0 28px}
-.cap{min-height:0;padding-top:36px}
-.meta{padding-top:18px}
-.top{padding-block:10px}
-.top nav a{padding:12px 0}
-.opts button{min-height:40px}
-.tt{min-height:40px;font-size:14px}
-.works{padding-top:72px}
-.genre{padding-top:24px}
-.about{padding-block:72px}
-.dtop{padding-block:10px}
-.dbody>div{order:-1}
-.dbody{gap:28px;padding-top:24px}
-.dl{font-size:14px}
-.dtxt{margin-top:20px;font-size:16px}
-.dnav button{min-height:44px}
-.fl{flex-direction:column;gap:10px}
-.cl{flex-direction:column;gap:6px}
+.cols,.exp b{font-size:16px}
+/* phones: Work, About and Contact are separate tabs under a fixed menu */
+.top nav a{flex:1;text-align:center;color:var(--grey)}
+.top nav{gap:0}
+.top nav a[aria-current]{color:var(--ink);box-shadow:inset 0 -2px 0 var(--ink);text-decoration:none}
+body:not([data-tab=work]) :is(.hero,.works),body:not([data-tab=about]) .about,body:not([data-tab=contact]) footer{display:none}
+.about,footer{border-top:0;padding-top:36px}
+.about>h2{display:none}
+.works{padding-bottom:56px}
+.word{margin-top:64px}
+.fm .u{display:none}
+/* phones: every image in the page flow, nothing to tap or swipe */
+.strip,.hint,.dcap{display:none}
+.stack{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:0 var(--pad)}
+.stack img{width:100%;height:auto;background:var(--box)}
+.stack .w{grid-column:1/-1}
+.stack .h{aspect-ratio:4/5;object-fit:cover}
+.dtop{padding-block:4px}
+.dtop .logo{display:none}
+.dtop{grid-template-columns:1fr auto}
+.dtxt{columns:auto}
+.dl,.dtxt{font-size:16px}
 }
-/* touch screens have no hover: say how the strips work */
-.hint{display:none;margin:12px 0 0;padding:0 var(--pad)}
-@media(hover:none){.hint{display:block}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.fr,.ph img{transition:none}}
 </style>
 </head>
@@ -175,244 +180,264 @@ footer{padding:clamp(40px,6vw,80px) var(--pad) 18px;border-top:1px solid var(--l
 
 <header class="top" id="top">
   <a class="logo" href="#top">Sungchan Kim<sup>*</sup></a>
-  <span class="mono clock grey" id="clock">KST</span>
-  <nav class="mono" aria-label="Main"><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+  <nav class="mono" aria-label="Main"><a href="#work" data-t="work"></a><a href="#about" data-t="about"></a><a href="#contact" data-t="contact"></a></nav>
+  <div class="lang mono" role="group" aria-label="Language"></div>
 </header>
 
-<section class="hero" aria-label="Introduction">
-  <div class="hgrid">
-    <div>
-      <h1>Hello! I'm Sungchan.</h1>
-      <div class="tr lede"><p lang="en">An industrial designer who solves familiar problems in unfamiliar ways.</p><p lang="ko" hidden>익숙한 문제를 낯선 방식으로 해결하는 산업디자이너입니다.</p><button class="tt" type="button">한국어</button></div>
-    </div>
-  </div>
-  <div style="align-self:center">
-    <div class="cap mono" id="hcap" aria-live="polite"></div>
-    <div class="strip" id="hstrip" aria-label="Every image from the selected works. Point at a frame to enlarge it, select it to open the project."></div>
-    <p class="hint mono grey">Tap to enlarge, tap again to open</p>
-  </div>
-  <div class="meta mono"><span>Available for work</span><span class="grey">Portfolio 2026.1</span><span><a class="u" href="https://www.instagram.com/schan.fbx/">IG</a>, <a class="u" href="https://www.behance.net/rtdavid101e73f">BE</a></span></div>
+<main>
+<section class="hero">
+  <h1 data-t="hello"></h1>
+  <p class="lede" data-t="lede"></p>
 </section>
 
 <section class="works" id="work">
-  <h2>Works</h2>
-  <div class="ctl">
-    <div><span>Genre</span><div class="opts" id="fOpts" role="group" aria-label="Genre"></div></div>
-    <div><span>View</span><div class="opts" id="vOpts" role="group" aria-label="View"></div></div>
-    <p class="note mono grey" id="cnt"></p>
-  </div>
-  <div id="out"></div>
+  <div class="whead"><h2 data-t="works"></h2><span class="mono grey" id="cnt"></span></div>
+  <div class="jrow" id="out"></div>
 </section>
-<img class="peek" id="peek" alt="">
 
 <section class="about" id="about">
-  <span class="mono">(About)</span>
+  <h2 class="mono" data-t="about"></h2>
   <div>
-    <div class="tr"><p class="big" lang="en">I'm an industrial designer who solves familiar problems in unfamiliar ways. Curiosity and exploring many cultures have widened how I see, and sometimes I dig into niche corners to look at a problem from an angle others don't.</p><p class="big" lang="ko" hidden>저는 익숙한 문제를 낯선 방식으로 해결하는 산업디자이너입니다. 호기심과 다양한 문화적 탐색을 통해 시선을 확장해왔고, 때로는 마이너한 영역까지 파고들며 기존과 다른 각도에서 문제를 바라봅니다.</p><button class="tt" type="button">한국어</button></div>
+    <p class="big" data-t="bio"></p>
     <div class="cols">
-      <div><h4 class="mono grey">Experience</h4><div id="exp"></div></div>
-      <div><h4 class="mono grey">Education</h4><p style="margin:0 0 28px">Hoseo University<br>Industrial Design, 2021 – 2027</p>
-        <h4 class="mono grey">Skills</h4><ul><li>3D modelling and rendering</li><li>3D sculpting</li><li>Visualisation</li><li>Sketching</li><li>Design research and trend analysis</li><li>Animation production</li></ul></div>
-      <div><h4 class="mono grey">Tools</h4><ul><li>Rhino</li><li>Siemens NX</li><li>Plasticity 3D</li><li>Blender</li><li>KeyShot</li><li>Redshift</li><li>Photoshop</li><li>After Effects</li><li>Figma</li><li>Photography</li></ul></div>
+      <div><h3 class="mono grey" data-t="exp"></h3><div id="exp"></div></div>
+      <div><h3 class="mono grey" data-t="edu"></h3><p class="edu"><span data-t="school"></span><br><span data-t="major"></span></p>
+        <h3 class="mono grey" data-t="skills"></h3><ul id="skills"></ul></div>
+      <div><h3 class="mono grey" data-t="tools"></h3><ul><li>Rhino</li><li>Siemens NX</li><li>Plasticity 3D</li><li>Blender</li><li>KeyShot</li><li>Redshift</li><li>Photoshop</li><li>After Effects</li><li>Figma</li></ul></div>
     </div>
   </div>
 </section>
+</main>
 
 <footer id="contact">
-  <div class="fl"><span class="cl"><a class="u" href="mailto:rtdavid1018@gmail.com">rtdavid1018@gmail.com</a><a class="u" href="tel:+821042120732">+82 10 4212 0732</a></span><span><a class="u" href="https://www.instagram.com/schan.fbx/">Instagram @schan.fbx</a>&nbsp;&nbsp;&nbsp;<a class="u" href="https://www.behance.net/rtdavid101e73f">Behance</a></span></div>
+  <div class="ct">
+    <div>
+      <h2 data-t="contact"></h2>
+      <div class="ways">
+        <a class="way" href="https://www.instagram.com/schan.fbx/" target="_blank" rel="noopener"><span class="mono grey">Instagram</span><span>@schan.fbx</span><span aria-hidden="true">↗</span></a>
+        <a class="way" href="https://www.behance.net/rtdavid101e73f" target="_blank" rel="noopener"><span class="mono grey">Behance</span><span>rtdavid101e73f</span><span aria-hidden="true">↗</span></a>
+        <a class="way" href="tel:+821042120732"><span class="mono grey" data-t="phone"></span><span>+82 10 4212 0732</span></a>
+      </div>
+    </div>
+    <form id="form" action="https://formsubmit.co/rtdavid1018@gmail.com" method="POST" enctype="multipart/form-data">
+      <p class="msg" id="sent" role="status" data-t="sent" hidden></p>
+      <p class="to"><span data-t="to"></span><br><a class="u" href="mailto:rtdavid1018@gmail.com">rtdavid1018@gmail.com</a></p>
+      <label class="f"><span data-t="fmail"></span><input type="email" name="email" required autocomplete="email" inputmode="email" placeholder="you@example.com"></label>
+      <label class="f"><span data-t="fsub"></span><input type="text" name="_subject" required maxlength="150" data-p="psub"></label>
+      <label class="f"><span data-t="fmsg"></span><textarea name="message" required rows="5" data-p="pmsg"></textarea></label>
+      <div class="up" id="up"><span data-t="fimg"></span><br><button class="u" id="pick" type="button" data-t="add"></button><ul id="files"></ul><p id="ferr" role="alert"></p>
+        <input id="picker" type="file" accept="image/*" multiple hidden></div>
+      <input type="hidden" name="_next" value="https://nameissungchankim.github.io/?sent=1#contact">
+      <input type="hidden" name="_template" value="table">
+      <input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="send"><p data-t="via"></p><button type="submit" id="sendb" data-t="send"></button></div>
+    </form>
+  </div>
   <div class="word" aria-hidden="true">Sungchan<sup>*</sup></div>
-  <div class="fm mono"><span>© 2026 Sungchan Kim</span><span id="clock2">KST UTC+09:00</span><a class="u" href="#top">(Top)</a></div>
+  <div class="fm mono"><span>© 2026 Sungchan Kim</span><a class="u" href="#top" data-t="totop"></a></div>
 </footer>
 
 <div class="dlg" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dt" hidden>
-  <div class="dtop mono"><a class="logo" href="#all">Sungchan Kim<sup>*</sup></a><button id="dback" type="button">(Back)</button><span id="dn"></span></div>
-  <div class="cap mono" id="dcap"></div>
-  <div class="strip dstr" id="dstrip" aria-label="Project images. Point at a frame to enlarge it."></div>
-  <p class="hint mono grey">Swipe for more, tap a frame to enlarge</p>
-  <div class="dbody">
-    <dl class="dl" id="dm"></dl>
-    <div><h2 id="dt"></h2><div class="sub" id="dsub"></div><div class="dtxt" id="dtxt"></div></div>
-  </div>
-  <div class="dnav"><button class="u" id="dp" type="button">← Previous</button><button class="u" id="dnx" type="button">Next →</button></div>
+  <div class="dtop mono"><button id="dback" type="button"></button><a class="logo" href="#all">Sungchan Kim<sup>*</sup></a><div class="lang mono" role="group" aria-label="Language"></div></div>
+  <div class="dhead"><div><h2 id="dt"></h2><p class="sub" id="dsub"></p></div><div class="dcap mono grey" id="dcap" aria-live="polite"></div></div>
+  <div class="strip" id="dstrip"></div>
+  <p class="hint mono grey" data-t="hint"></p>
+  <div class="stack" id="dstack"></div>
+  <div class="dbody"><dl class="dl" id="dm"></dl><div class="dtxt" id="dtxt"></div></div>
+  <div class="dnav"><a class="u" id="dnx" href="#all"></a></div>
 </div>
 
 <script>
 {
-const GENRES=[['product','Product Design'],['other','Other Works']];
-const GN=Object.fromEntries(GENRES);
-// selected works from Figma "portfolio 2026.1"; Korean text is the original slide copy
-const P=[
-{id:'pico-pod',t:'pico-pod',g:'product',cover:3,hero:[1,2,8],ctx:'Red Dot Award 2026, Winner',badge:'Red Dot 2026',
- sz:[[2000,1253],[1414,2000],[2000,1253],[2000,1253],[2000,1253],[2000,1253],[2000,1253],[1414,2000]],
- sub:['A 2-in-1 glucose monitor and insulin pump for children with diabetes','소아 당뇨 환자를 위한 인슐린 펌프'],
- meta:[['Award','Red Dot Award: Design Concept 2026, Winner (Next Gen)'],['Parts','Body, dock, cartridge, patches'],['Size','50 × 65 × 9 mm']],
- secs:[
-  ['Overview',"pico-pod is a wearable insulin patch for children, worn on the back of the upper arm or on the abdomen for comfortable everyday use. Child-friendly microneedles keep the sharp tip out of sight to ease the fear of injections, and a quick-swap cartridge makes replacement clean and simple in seconds.",'Pico-pod는 어린이를 위한 웨어러블 인슐린 패치로, 상완 뒤쪽이나 복부에 부착해 일상에서 편안하게 사용할 수 있습니다. 어린이 친화적으로 설계된 마이크로니들은 날카로운 바늘 끝을 보이지 않게 해 주사에 대한 불안을 줄여주며, 퀵 스왑 카트리지를 통해 몇 초 만에 깔끔하고 간편하게 교체할 수 있습니다.'],
-  ['Pebble',"The design sets out to remove the intimidating feel of medical devices and give children a sense of calm. The round, smooth pebble motif looks soft and stays comfortable in the hand through frequent carrying and use. The aim is for using the device to become a natural part of the day, protecting both the body and the mind of the child.",'의료기기 특유의 위압감을 덜어내고, 아이들에게 정서적 안정감을 제공하는 데 집중했습니다. 둥글고 매끄러운 조약돌 모티브의 디자인은 시각적인 부드러움을 줄 뿐만 아니라, 잦은 휴대와 사용에도 편안한 그립감을 제공합니다. 기기를 사용하는 행위가 일상 속 자연스러운 과정이 되도록 유도하며, 아이들의 몸과 마음의 건강을 모두 보호하는 데 목적을 두었습니다.']]},
-{id:'reviva',t:'Reviva',g:'product',cover:1,hero:[1,2,5],ctx:'Product Design, Year 3 Fall',
- sz:[[2000,1253],[2000,1253],[2000,1253],[2000,1253],[1341,1173],[2000,1253],[2000,1232]],
- sub:['A cordless drill for home interior enthusiasts','홈 인테리어 애호가를 위한 무선 드릴'],
- meta:[['Size','210 × 78 mm']],
- secs:[
-  ['Overview',"An ultra-light power drill concept for people who enjoy interiors and DIY. Unlike heavy, clunky conventional tools, it uses a battery module that doubles as an auxiliary handle. Its light weight and intuitive controls lower the barrier to everyday interior work.",'인테리어와 DIY를 즐기는 사용자를 위한 reviva의 초경량 전동 드릴 컨셉입니다. 무겁고 투박한 기존 공구와 달리, 보조 손잡이로 기능하는 배터리 모듈 구조를 채택하여 사용성을 극대화했습니다. 가벼운 무게와 직관적인 조작성으로 일상 속 인테리어 작업의 진입 장벽을 낮춰줍니다.'],
-  ['Ideation',"Stripping away the heavy, complicated image of power tools, the focus was on use as an everyday tool. Reviva pursues the essential form of a tool and intuitive use, removing needless complexity so everyday interior work feels easy.",'기존 전동 공구가 가진 무겁고 복잡한 이미지를 덜어내고, 일상적인 도구로서의 쓰임에 집중했습니다. reviva는 도구의 본질적인 형태와 직관적인 사용성을 추구합니다. 불필요한 복잡함을 덜어내어 일상적인 인테리어 작업을 수월하게 만듭니다.'],
-  ['Reviva Drill',"Within a simple form, Reviva carries functional care for the user. The battery module, attached vertically at the base, steadies the centre of gravity and doubles as an auxiliary handle for a two-handed grip. An interface shaped around the user's movements and an ergonomic grip let even beginners work precisely without wobble.",'Reviva는 형태적 간결함 속에 작업자를 위한 기능적 배려를 담았습니다. 하단에 수직으로 결합되는 배터리 모듈은 전체적인 무게 중심을 안정적으로 잡아주며, 동시에 양손 파지를 돕는 보조 손잡이 역할을 수행합니다. 사용자의 동선을 고려한 직관적인 인터페이스와 인체공학적 그립 설계는 초보자도 흔들림 없이 정교한 작업을 가능하게 만들어줍니다.'],
-  ['Beyond Tools',"Leaving the clunky toolbox behind, the case is an everyday object that combines storage and charging. The battery pack attaches and detaches as needed; for light solo use, a dedicated cover keeps the form smooth and minimal. A station you can reach into at any time lowers the threshold for work and adds ease to the day.",'투박한 공구함을 벗어나, 보관과 충전을 하나로 통합한 일상 속 오브제입니다. 보조 손잡이를 겸하는 배터리팩은 상황에 맞게 탈부착되며, 가벼운 단독 사용 시에는 전용 커버를 덮어 매끄러운 미니멀리즘을 유지합니다. 언제든 바로 꺼내 쓸 수 있는 직관적인 스테이션으로 작업의 문턱을 낮추고 일상에 여유를 더합니다.']]},
-{id:'neuralis',t:'Project Neuralis',g:'product',cover:2,hero:[2,3,4],ctx:'Desk object collection',
- sz:[[2000,1062],[2000,893],[2000,893],[2000,893],[2000,893],[2000,893],[2000,893]],
- sub:['Lifting the veil of AI: new ways to connect within imperfection','AI의 베일을 벗기고 마주한, 불완전함 속의 새로운 연결 가능성'],
- meta:[['Objects','Jellyfish (speaker), Shell (projector), Claw (robot arm)']],
- secs:[
-  ['Overview',"NEURALIS accepts that AI cannot exchange emotions or have physical experiences, and builds a new relationship between people and AI on that limit. Biological forms and organic movement evoke the illusion of emotional connection, suggesting the harmony that can grow even within technical constraints.",'NEURALIS는 감정 교류와 물리적 경험이 불가능한 AI의 한계를 수용하여, 인간과 AI의 새로운 관계를 정의하는 프로젝트입니다. 생물학적 형태와 유기적인 움직임을 통해 감정적 교감의 착각을 불러일으키며, 기술적 제약 속에서도 피어나는 진정한 조화의 가능성을 상징적으로 제시합니다.'],
-  ['Unveiling the Veil of AI',"A collection of desk objects that accepts AI's basic limits and turns a light back on them. Beyond simple transparency, structures that show their inner mechanism reveal their mechanical identity honestly, while movements drawn from living things create the illusion of emotional connection. On the desk, a personal space, it proposes a new way for people and AI to live together.",'감정 교류와 물리적 경험이 제한된 AI의 근본적 한계를 수용하고, 이를 역으로 조명한 데스크테리어 오브제 컬렉션입니다. 단순한 투명함을 넘어 내부 메커니즘이 직관적으로 보이는 구조를 통해 기계적 정체성을 솔직하게 드러냄과 동시에, 생물학적 모티브의 움직임으로 감정적 교감의 착각을 불러일으킵니다. 책상 위라는 개인적인 공간에서 인간과 AI가 관계를 맺는 새로운 공존의 방식을 제안하는 프로젝트입니다.'],
-  ['Jellyfish',"AI cannot truly share emotions, yet we feel a bond through conversation. With its inner structure in plain view, Jellyfish glows and turns with sound and mood, the way a jellyfish enchants with its movement. Through this lifelike response it suggests new ways to connect within AI's limits.",'AI는 진정한 감정적 교류를 할 수 없지만, 우리는 대화를 통해 유대감을 느낍니다. 내부 구조가 직관적으로 보이는 Jellyfish는 해파리가 움직임으로 매혹하듯, 소리와 감정 상태에 따라 빛나고 회전하며 감정의 착각을 불러일으킵니다. 이러한 생명체 같은 유기적 반응을 통해 AI의 한계 속에서도 새로운 연결 가능성을 제시합니다.'],
-  ['Shell',"Shell makes up, visually, for AI's inability to experience anything itself. It fills an empty shell with generative video and projection, casting the essence of second-hand experience at the border of the real and the imagined.","스스로 '경험'하지 못하는 AI의 한계를 시각적으로 보완합니다. 비어 있는 껍질 안을 생성형 영상과 프로젝션으로 가득 채워, 현실과 상상의 경계에서 간접적인 경험의 본질을 투영합니다."],
-  ['Claw',"A desk robot arm that stands for AI's potential to act in the physical world. It tidies things by itself and works as a lamp, and its open structure shows technical honesty. Fingertips and edges are finished in silicone and plastic so it cannot hurt anyone, carrying a message of coexistence and balance.",'Claw는 AI가 물리적 세계와 상호작용하는 가능성을 상징하는 데스크 로봇팔입니다. 스스로 물건을 정리하고 조명 역할을 수행하며, 내부가 직관적으로 보이는 구조를 통해 기술적 정직성을 드러냅니다. 또한 인간을 해치지 않도록 손끝과 모서리를 실리콘과 플라스틱으로 안전하게 마감하여, AI의 한계 속에서도 인간과 맺을 수 있는 새로운 공존과 균형의 메시지를 전합니다.']]},
-{id:'redbull-f1',t:'RedBull F1',g:'other',cover:1,hero:[1,2,3],ctx:'Modelling final, Year 2 Fall',
- sz:[[2000,883],[2000,883],[2000,883],[2000,883],[2000,884]],
- sub:['Reinterpreting an identity','아이덴티티의 재해석'],
- meta:[['Tool','Siemens NX']],
- secs:[
-  ['Overview',"An F1 car redesign that reinterprets the symbolism of the Oracle Red Bull Racing team. Moving away from the heavy navy blue, it applies a new livery built on a stark contrast of white and red, giving Red Bull's dynamism and innovative image a sharper, more modern feel.",'오라클 레드불 레이싱 팀의 상징성을 새롭게 해석한 F1 머신 리디자인 프로젝트입니다. 기존의 무거운 네이비 블루에서 벗어나 화이트와 레드의 극명한 대비를 이루는 새로운 리버리(Livery)를 적용했습니다. 이를 통해 레드불 특유의 역동성과 혁신적인 이미지를 더욱 날카롭고 현대적인 감각으로 시각화했습니다.'],
-  ['Aerodynamic surfaces',"A 3D surface modelling study in NX that recreates the complex aerodynamic structure of an F1 car in detail. Reworking the flowing curves and aero parts from the front wing to the rear wing, it captures in 3D data the visual tension and sense of speed that top-level hardware demands.",'NX를 활용해 F1 머신 특유의 복잡한 공기역학적 구조를 정교하게 구현한 3D 서피스 모델링 연구입니다. 프론트 윙부터 리어 윙까지 이어지는 유려한 곡선과 에어로 파츠를 형태학적으로 재구성하여, 최고 수준의 하드웨어가 요구하는 시각적 긴장감과 압도적인 속도감을 3D 데이터로 치밀하게 담아냈습니다.'],
-  ['Contrast, Tension, Harmony',"The white bodywork maximises reflections, bringing out the car's precise edges and smooth volumes. Matte red accents and the dark carbon fibre of the lower body cross over it to add depth. Rendering in which light, colour and cold metallic surfaces interact closely completes the mechanical aesthetic of a high-end racing machine.",'차체를 덮은 화이트 컬러는 빛의 반사를 극대화하여 머신의 정교한 엣지와 매끄러운 볼륨감을 더욱 선명하게 드러냅니다. 여기에 매트한 레드 포인트와 하단부 카본 파이버의 어두운 질감이 교차하며 깊이감을 더합니다. 빛과 색상, 그리고 차가운 메탈릭 표면이 섬세하게 상호작용하는 렌더링을 통해 하이엔드 레이싱 머신만의 기계적 미학을 완성했습니다.']]}
-].map((p,i)=>({...p,no:String(i+1).padStart(2,'0')}));
+/* every text is [English, 日本語, 한국어] */
+const LANGS=[['en','EN'],['ja','日本語'],['ko','한국어']];
+const T={
+ work:['Work','作品','작업'],about:['About','プロフィール','소개'],contact:['Contact','連絡先','연락처'],
+ hello:["Hello! I'm Sungchan.",'こんにちは、\nソンチャンです。','안녕하세요,\n김성찬입니다.'],
+ lede:['An industrial designer who solves familiar problems in unfamiliar ways.','見慣れた問題を、見慣れない方法で解決するインダストリアルデザイナーです。','익숙한 문제를 낯선 방식으로 해결하는 산업디자이너입니다.'],
+ works:['Selected works','主な作品','주요 작업'],
+ bio:["I'm an industrial designer who solves familiar problems in unfamiliar ways. Curiosity and exploring many cultures have widened how I see, and sometimes I dig into niche corners to look at a problem from an angle others don't.",
+  '見慣れた問題を見慣れない方法で解決するインダストリアルデザイナーです。好奇心とさまざまな文化の探求を通して視野を広げ、ときにはマイナーな領域まで掘り下げて、これまでとは違う角度から問題を見つめています。',
+  '저는 익숙한 문제를 낯선 방식으로 해결하는 산업디자이너입니다. 호기심과 다양한 문화적 탐색을 통해 시선을 확장해왔고, 때로는 마이너한 영역까지 파고들며 기존과 다른 각도에서 문제를 바라봅니다.'],
+ exp:['Experience','経歴','경험'],edu:['Education','学歴','학력'],skills:['Skills','スキル','역량'],tools:['Tools','ツール','사용 도구'],
+ school:['Hoseo University','湖西大学校','호서대학교'],major:['Industrial Design, 2021 – 2027','インダストリアルデザイン専攻、2021 – 2027','산업디자인, 2021 – 2027'],
+ phone:['Phone','電話','전화'],
+ totop:['Top','トップへ','맨 위로'],back:['← Back','← 戻る','← 뒤로'],next:['Next','次の作品','다음 작업'],
+ hint:['Tap a frame to enlarge it','画像をタップすると拡大します','이미지를 누르면 크게 보입니다'],
+ to:['Send a message straight to','こちらに直接メッセージが届きます','메시지를 바로 보내실 수 있습니다'],
+ fmail:['Your email','メールアドレス','보내는 분 이메일'],fsub:['Subject','件名','제목'],fmsg:['Message','メッセージ','메시지'],
+ psub:['Project inquiry','プロジェクトのご相談','프로젝트 문의'],pmsg:['Tell me about your project…','プロジェクトについてお聞かせください…','프로젝트에 대해 알려 주세요…'],
+ fimg:['Images, optional, up to 5 (10 MB in total)','画像（任意、5枚まで、合計10MB）','이미지 (선택, 최대 5장, 총 10MB)'],add:['Add images','画像を追加','이미지 추가'],
+ many:['Up to 5 images can be attached.','画像は5枚まで添付できます。','이미지는 5장까지 첨부할 수 있습니다.'],big:['Images can be 10 MB in total.','画像は合計10MBまでです。','이미지는 총 10MB까지 첨부할 수 있습니다.'],remove:['Remove','削除','삭제'],
+ send:['Send','送信','보내기'],via:['Delivered by email through FormSubmit.','FormSubmitを通じてメールで届きます。','FormSubmit을 통해 이메일로 전달됩니다.'],
+ sent:['Thank you. Your message has been sent.','ありがとうございます。メッセージを送信しました。','감사합니다. 메시지가 전송되었습니다.'],
+ role:['Role','担当','역할'],year:['Year','時期','시기'],award:['Award','受賞','수상'],parts:['Parts','構成','구성'],size:['Size','サイズ','크기']
+};
+const SKILLS=[['3D modelling and rendering','3Dモデリング・レンダリング','3D 모델링 및 렌더링'],['3D sculpting','3Dスカルプティング','3D 스컬프팅'],['Visualisation','ビジュアライゼーション','시각화'],['Sketching','スケッチ','스케치'],['Design research and trend analysis','デザインリサーチ・トレンド分析','디자인 리서치 및 트렌드 분석'],['Animation production','アニメーション制作','애니메이션 제작'],['Photography','写真撮影','사진 촬영']];
 const EXP=[
- ['Red Dot Award 2026 Winner',"Designed pico-pod, a 2-in-1 continuous glucose monitor and insulin pump for children, and won in the Design Concept Next Gen category.","소아용 2-in-1 연속 혈당 측정기 및 인슐린 펌프 'pico-pod'를 디자인하여 디자인 컨셉 Next Gen 부문 Winner 수상."],
- ['KISD Awards 2025, Special Selection',"A flagship store design that blends Hinok's cypress-wood character with the qualities of Daelim Changgo. Led the whole process, from reading the brand to 3D modelling and rendering.",'Hinok의 편백나무 감성과 대림창고의 특성을 융합한 플래그십 스토어 디자인 프로젝트. 브랜드 해석부터 3D 모델링 및 렌더링 전 과정 주도.'],
- ['Gentle Monster exhibition project',"Helped make exhibition sculptures for Gentle Monster's headquarters in 2025, learning the brand's bold sense of form, its use of materials (CMF) and how sculptures are built.",'2025년 젠틀몬스터 사옥 전시 조형물 제작에 참여하며, 브랜드의 과감한 조형 감각과 소재(CMF) 활용법, 조형물 제작 방법 체득.']
+ [['Red Dot Award 2026 Winner','レッドドット・アワード 2026 Winner','레드닷 어워드 2026 Winner'],
+  ['Designed pico-pod, a 2-in-1 continuous glucose monitor and insulin pump for children, and won in the Design Concept Next Gen category.','小児用の2-in-1持続血糖測定器・インスリンポンプ「pico-pod」をデザインし、デザインコンセプト Next Gen部門でWinnerを受賞。',"소아용 2-in-1 연속 혈당 측정기 및 인슐린 펌프 'pico-pod'를 디자인하여 디자인 컨셉 Next Gen 부문 Winner 수상."]],
+ [['KISD Awards 2025, Special Selection','KISD Awards 2025 特選','KISD Awards 2025 특선'],
+  ["A flagship store design that blends Hinok's cypress-wood character with the qualities of Daelim Changgo. Led the whole process, from reading the brand to 3D modelling and rendering.",'Hinokのヒノキの感性と、大林倉庫（テリムチャンゴ）の特性を融合したフラッグシップストアのデザイン。ブランド解釈から3Dモデリング、レンダリングまで全工程を主導。','Hinok의 편백나무 감성과 대림창고의 특성을 융합한 플래그십 스토어 디자인 프로젝트. 브랜드 해석부터 3D 모델링 및 렌더링 전 과정 주도.']],
+ [['Gentle Monster exhibition project','Gentle Monster 展示プロジェクト','젠틀몬스터 전시 프로젝트'],
+  ["Helped make exhibition sculptures for Gentle Monster's headquarters in 2025, learning the brand's bold sense of form, its use of materials (CMF) and how sculptures are built.",'2025年、Gentle Monster社屋の展示造形物の制作に参加し、ブランドの大胆な造形感覚、素材（CMF）の活用法、造形物の制作方法を習得。','2025년 젠틀몬스터 사옥 전시 조형물 제작에 참여하며, 브랜드의 과감한 조형 감각과 소재(CMF) 활용법, 조형물 제작 방법 체득.']]
+];
+/* img: [width, height, caption]; the first image is the cover on the home page */
+const P=[
+{id:'pico-pod',t:'pico-pod',year:'2026.',badge:'Red Dot 2026',
+ role:['Product design','プロダクトデザイン','제품 디자인'],
+ sub:['A 2-in-1 glucose monitor and insulin pump for children with diabetes','小児糖尿病患者のための、血糖測定器とインスリンポンプの2-in-1デバイス','소아 당뇨 환자를 위한 2-in-1 혈당 측정기 겸 인슐린 펌프'],
+ img:[[2000,1676,['On the dock','ドックに置いた状態','도크에 올린 모습']],[1950,1054,['Body with patch','本体とパッチ','본체와 패치']],[1178,1678,['Front','正面','앞면']],[1277,2000,['Back','背面','뒷면']],[1300,1625,['Side','側面','옆면']],[1410,1734,['Dock','ドック','도크']],[2000,1252,['Cartridges','カートリッジ','카트리지']],[1730,1082,['Patches','パッチ','패치']]],
+ meta:[['award',['Red Dot Award: Design Concept 2026, Winner (Next Gen)','レッドドット・アワード：デザインコンセプト 2026 Winner（Next Gen）','레드닷 어워드: 디자인 컨셉 2026 Winner (Next Gen)']],['parts',['Body, dock, cartridge, patches','本体、ドック、カートリッジ、パッチ','본체, 도크, 카트리지, 패치']],['size',['50 × 65 × 9 mm','50 × 65 × 9 mm','50 × 65 × 9 mm']]],
+ secs:[
+  [['Overview','概要','개요'],['pico-pod is a wearable insulin patch for children, worn on the back of the upper arm or on the abdomen for comfortable everyday use. Child-friendly microneedles keep the sharp tip out of sight to ease the fear of injections, and a quick-swap cartridge makes replacement clean and simple in seconds.',
+   'pico-podは子どものためのウェアラブルインスリンパッチです。上腕の裏側や腹部に貼り、日常の中で快適に使えます。子どもに配慮したマイクロニードルは鋭い針先を見せず、注射への不安を和らげます。クイックスワップ式のカートリッジは、数秒ですっきり簡単に交換できます。',
+   'pico-pod는 어린이를 위한 웨어러블 인슐린 패치로, 상완 뒤쪽이나 복부에 부착해 일상에서 편안하게 사용할 수 있습니다. 어린이 친화적으로 설계된 마이크로니들은 날카로운 바늘 끝을 보이지 않게 해 주사에 대한 불안을 줄여주며, 퀵 스왑 카트리지를 통해 몇 초 만에 깔끔하고 간편하게 교체할 수 있습니다.']],
+  [['Pebble','小石のかたち','조약돌'],['The design sets out to remove the intimidating feel of medical devices and give children a sense of calm. The round, smooth pebble motif looks soft and stays comfortable in the hand through frequent carrying and use. The aim is for using the device to become a natural part of the day, protecting both the body and the mind of the child.',
+   '医療機器特有の威圧感を取り除き、子どもたちに安心感を与えることに集中しました。丸くなめらかな小石をモチーフにしたデザインは、見た目がやわらかいだけでなく、頻繁な持ち運びや使用でも心地よく手になじみます。機器を使うことが日常の自然な一部となり、子どもの体と心の両方の健康を守ることを目指しました。',
+   '의료기기 특유의 위압감을 덜어내고, 아이들에게 정서적 안정감을 제공하는 데 집중했습니다. 둥글고 매끄러운 조약돌 모티브의 디자인은 시각적인 부드러움을 줄 뿐만 아니라, 잦은 휴대와 사용에도 편안한 그립감을 제공합니다. 기기를 사용하는 행위가 일상 속 자연스러운 과정이 되도록 유도하며, 아이들의 몸과 마음의 건강을 모두 보호하는 데 목적을 두었습니다.']]]},
+{id:'reviva',t:'Reviva',year:'2025.',
+ role:['Product design','プロダクトデザイン','제품 디자인'],
+ sub:['A cordless drill for home interior enthusiasts','ホームインテリア愛好家のためのコードレスドリル','홈 인테리어 애호가를 위한 무선 드릴'],
+ img:[[1688,2000,['Reviva drill','Reviva ドリル','Reviva 드릴']],[1864,1165,['Chuck detail','チャックのディテール','척 디테일']],[2000,1400,['Side','側面','옆면']],[1300,1625,['Front','正面','앞면']],[1300,1625,['Top','上面','윗면']],[2000,1557,['Storage and charging case','収納・充電ケース','보관 및 충전 케이스']]],
+ meta:[['size',['210 × 78 mm','210 × 78 mm','210 × 78 mm']]],
+ secs:[
+  [['Overview','概要','개요'],['An ultra-light power drill concept for people who enjoy interiors and DIY. Unlike heavy, clunky conventional tools, it uses a battery module that doubles as an auxiliary handle. Its light weight and intuitive controls lower the barrier to everyday interior work.',
+   'インテリアやDIYを楽しむ人のための超軽量電動ドリルのコンセプトです。重く無骨な従来の工具とは異なり、補助ハンドルを兼ねるバッテリーモジュール構造を採用し、使いやすさを高めました。軽さと直感的な操作性で、日常のインテリア作業のハードルを下げます。',
+   '인테리어와 DIY를 즐기는 사용자를 위한 reviva의 초경량 전동 드릴 컨셉입니다. 무겁고 투박한 기존 공구와 달리, 보조 손잡이로 기능하는 배터리 모듈 구조를 채택하여 사용성을 극대화했습니다. 가벼운 무게와 직관적인 조작성으로 일상 속 인테리어 작업의 진입 장벽을 낮춰줍니다.']],
+  [['Ideation','アイデア','아이디어'],['Stripping away the heavy, complicated image of power tools, the focus was on use as an everyday tool. Reviva pursues the essential form of a tool and intuitive use, removing needless complexity so everyday interior work feels easy.',
+   '電動工具の重く複雑なイメージを取り除き、日常の道具としての使われ方に集中しました。Revivaは道具の本質的なかたちと直感的な使いやすさを追求します。不要な複雑さを省き、日々のインテリア作業を楽にします。',
+   '기존 전동 공구가 가진 무겁고 복잡한 이미지를 덜어내고, 일상적인 도구로서의 쓰임에 집중했습니다. reviva는 도구의 본질적인 형태와 직관적인 사용성을 추구합니다. 불필요한 복잡함을 덜어내어 일상적인 인테리어 작업을 수월하게 만듭니다.']],
+  [['Reviva Drill','Reviva ドリル','Reviva 드릴'],["Within a simple form, Reviva carries functional care for the user. The battery module, attached vertically at the base, steadies the centre of gravity and doubles as an auxiliary handle for a two-handed grip. An interface shaped around the user's movements and an ergonomic grip let even beginners work precisely without wobble.",
+   'Revivaは、簡潔なかたちの中に使う人への機能的な配慮を込めています。下部に垂直に取り付けるバッテリーモジュールは全体の重心を安定させ、両手で握るための補助ハンドルにもなります。使う人の動きを考えた直感的なインターフェースと人間工学に基づくグリップで、初心者でもぶれずに精密な作業ができます。',
+   'Reviva는 형태적 간결함 속에 작업자를 위한 기능적 배려를 담았습니다. 하단에 수직으로 결합되는 배터리 모듈은 전체적인 무게 중심을 안정적으로 잡아주며, 동시에 양손 파지를 돕는 보조 손잡이 역할을 수행합니다. 사용자의 동선을 고려한 직관적인 인터페이스와 인체공학적 그립 설계는 초보자도 흔들림 없이 정교한 작업을 가능하게 만들어줍니다.']],
+  [['Beyond Tools','工具を超えて','공구를 넘어'],['Leaving the clunky toolbox behind, the case is an everyday object that combines storage and charging. The battery pack attaches and detaches as needed; for light solo use, a dedicated cover keeps the form smooth and minimal. A station you can reach into at any time lowers the threshold for work and adds ease to the day.',
+   '無骨な工具箱から離れ、収納と充電をひとつにまとめた日常のオブジェです。補助ハンドルを兼ねるバッテリーパックは状況に合わせて着脱でき、軽く単体で使うときは専用カバーでなめらかでミニマルなかたちを保ちます。いつでもすぐに取り出せるステーションが作業のハードルを下げ、日常にゆとりを加えます。',
+   '투박한 공구함을 벗어나, 보관과 충전을 하나로 통합한 일상 속 오브제입니다. 보조 손잡이를 겸하는 배터리팩은 상황에 맞게 탈부착되며, 가벼운 단독 사용 시에는 전용 커버를 덮어 매끄러운 미니멀리즘을 유지합니다. 언제든 바로 꺼내 쓸 수 있는 직관적인 스테이션으로 작업의 문턱을 낮추고 일상에 여유를 더합니다.']]]}
 ];
 const byId=Object.fromEntries(P.map(p=>[p.id,p]));
-const src=(id,i,th)=>`img26/${id}-${i}${th?'-t':''}.jpg`;
+const $=id=>document.getElementById(id);
+const src=(p,i,th)=>`img/${p.id}-${i+1}${th?'-t':''}.jpg`;
+const srcset=(p,i)=>`${src(p,i,1)} ${Math.round(Math.min(1,1000/Math.max(p.img[i][0],p.img[i][1]))*p.img[i][0])}w, ${src(p,i)} ${p.img[i][0]}w`;
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const canHover=matchMedia('(hover:hover)').matches;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
-// a paragraph with its faint translation toggle
-const tr=(en,ko,cls='')=>`<div class="tr"><p class="${cls}" lang="en">${esc(en)}</p><p class="${cls}" lang="ko" hidden>${esc(ko)}</p><button class="tt" type="button">한국어</button></div>`;
+/* language: English unless the visitor picked another one, or the link has ?lang=ja or ?lang=ko */
+let L=0;
+{const code=c=>LANGS.findIndex(l=>l[0]===c);let i=code(new URLSearchParams(location.search).get('lang'));
+ if(i<0)try{i=code(localStorage.getItem('lang'))}catch(e){}
+ if(i>0)L=i}
+const tx=a=>esc(a[L]);
+
+function draw(){
+  document.documentElement.lang=LANGS[L][0];
+  document.querySelectorAll('[data-t]').forEach(e=>{e.textContent=T[e.dataset.t][L]});
+  document.querySelectorAll('.lang').forEach(e=>{e.innerHTML=LANGS.map(([c,n],i)=>`<button type="button" lang="${c}" data-l="${i}" aria-pressed="${i===L}">${n}</button>`).join('')});
+  $('cnt').textContent=P.length;
+  document.querySelectorAll('[data-p]').forEach(e=>{e.placeholder=T[e.dataset.p][L]});
+  drawFiles();
+  $('dback').textContent=T.back[L];
+  $('skills').innerHTML=SKILLS.map(s=>`<li>${tx(s)}</li>`).join('');
+  $('exp').innerHTML=EXP.map(([h,b])=>`<div class="exp"><b>${tx(h)}</b><p>${tx(b)}</p></div>`).join('');
+  $('out').innerHTML=P.map((p,i)=>{const [w,h]=p.img[0];return `<a class="m" href="#p-${p.id}" style="--ar:${(w/h).toFixed(4)}"><div class="ph" style="aspect-ratio:${w}/${h}"><img src="${src(p,0,1)}" srcset="${srcset(p,0)}" sizes="(max-width:700px) 94vw, 56vw" alt="" width="${w}" height="${h}"${i>1?' loading="lazy"':''}>${p.badge?`<span class="badge mono">${esc(p.badge)}</span>`:''}</div><div class="mc"><h3>${esc(p.t)}</h3><span class="yr">${p.year}</span><p>${tx(p.sub)}</p><p class="grey">${T.role[L]}: ${tx(p.role)}</p></div></a>`}).join('');
+}
 document.addEventListener('click',e=>{
-  const b=e.target.closest('.tt');if(!b)return;
-  const box=b.closest('.tr'),toKo=b.textContent==='한국어';
-  box.querySelectorAll('[lang=en]').forEach(x=>x.hidden=toKo);
-  box.querySelectorAll('[lang=ko]').forEach(x=>x.hidden=!toKo);
-  b.textContent=toKo?'English':'한국어';
+  const b=e.target.closest('.lang button');if(!b)return;
+  L=+b.dataset.l;try{localStorage.setItem('lang',LANGS[L][0])}catch(e){}
+  const inDlg=!!b.closest('.dlg'),y=$('dlg').scrollTop;
+  draw();if(open){render(open,cur);$('dlg').scrollTop=y}
+  document.querySelector(`${inDlg?'.dlg':'.top'} [data-l="${L}"]`).focus({preventScroll:true});
 });
 
-/* film strip: point at a frame and it grows; the frame under the pointer stays put */
-function makeStrip(el,frames,onPick,onOpen){
-  el.innerHTML=frames.map((f,i)=>`<button class="fr${f.gap?' gap':''}" type="button" style="aspect-ratio:${f.w}/${f.h};--ar:${(f.w/f.h).toFixed(4)}" aria-label="${esc(f.label)}"><img src="${f.src}" alt="" ${i>4?'loading="lazy"':''}></button>`).join('');
-  const kids=[...el.children];let cur=-1,lock=0,anchorRun=0;
-  function centre(smooth){const k=kids[cur];setTimeout(()=>{const w=k.getBoundingClientRect().width;el.scrollTo({left:k.offsetLeft-el.offsetLeft-(el.clientWidth-w)/2,behavior:smooth&&!reduce?'smooth':'auto'})},smooth&&!reduce?320:0)}
-  function set(i,how){
-    i=(i+kids.length)%kids.length;if(i===cur)return;
-    const k=kids[i],x0=k.getBoundingClientRect().left;
-    cur=i;kids.forEach((n,j)=>{n.classList.toggle('on',j===cur);n.setAttribute('aria-current',j===cur?'true':'false')});
-    onPick(cur);
-    if(how==='hover'){
-      // keep the hovered frame's left edge under the pointer while the others shrink and grow
-      const run=++anchorRun,t0=performance.now();
-      const step=()=>{if(run!==anchorRun)return;el.scrollLeft+=k.getBoundingClientRect().left-x0;if(performance.now()-t0<650)requestAnimationFrame(step)};
-      requestAnimationFrame(step);
-    }else centre(how==='smooth');
+/* contact form: FormSubmit wants one file input per image, 10 MB in total */
+let files=[];
+function drawFiles(err){
+  $('files').innerHTML=files.map((f,i)=>`<li><span>${esc(f.name)}</span><button class="u" type="button" data-rm="${i}">${T.remove[L]}</button></li>`).join('');
+  $('ferr').textContent=err?T[err][L]:'';$('pick').hidden=files.length>4;
+}
+function addFiles(list){
+  let err='';
+  for(const f of list){
+    if(!f.type.startsWith('image/'))continue;
+    if(files.length>4){err='many';break}
+    if(files.reduce((a,x)=>a+x.size,f.size)>1e7){err='big';continue}
+    files.push(f);
   }
-  if(canHover)el.addEventListener('pointermove',e=>{
-    const b=e.target.closest('.fr');if(!b||performance.now()<lock)return;
-    const i=kids.indexOf(b);if(i!==cur){lock=performance.now()+160;set(i,'hover')}
-  });
-  el.addEventListener('click',e=>{const b=e.target.closest('.fr');if(!b)return;const i=kids.indexOf(b);if(i===cur||canHover)onOpen(i);else set(i,'smooth')});
-  el.addEventListener('focusin',e=>{const b=e.target.closest('.fr');if(b&&e.target.matches(':focus-visible'))set(kids.indexOf(b),'smooth')});
-  el.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();set(cur+(e.key==='ArrowRight'?1:-1),'smooth');kids[cur].focus({preventScroll:true})}});
-  return{set,get cur(){return cur}};
+  drawFiles(err);
 }
+$('pick').onclick=()=>$('picker').click();
+$('picker').onchange=e=>{addFiles(e.target.files);e.target.value=''};
+$('files').onclick=e=>{const b=e.target.closest('[data-rm]');if(b){files.splice(+b.dataset.rm,1);drawFiles()}};
+['dragover','dragleave','drop'].forEach(n=>$('up').addEventListener(n,e=>{e.preventDefault();$('up').classList.toggle('over',n==='dragover');if(n==='drop')addFiles(e.dataTransfer.files)}));
+$('form').addEventListener('submit',()=>{
+  $('form').querySelectorAll('.att').forEach(x=>x.remove());
+  files.forEach((f,i)=>{const n=document.createElement('input'),d=new DataTransfer();n.type='file';n.className='att';n.hidden=true;n.name='attachment'+(i?i+1:'');d.items.add(f);n.files=d.files;$('form').append(n)});
+  $('sendb').disabled=true;
+});
+addEventListener('pageshow',()=>{$('sendb').disabled=false});
+if(new URLSearchParams(location.search).has('sent')){$('sent').hidden=false;history.replaceState(null,'',location.pathname+'#contact')}
 
-/* hero: every image of every selected work */
-const HF=P.flatMap(p=>p.hero.map((n,j)=>{const [w,h]=p.sz[n-1];return{p,i:n-1,w,h,src:src(p.id,n,1),label:`${p.t}, image ${n}`,gap:j===0&&p!==P[0]}}));
-const hcap=document.getElementById('hcap');
-let openAt=0;
-const hs=makeStrip(document.getElementById('hstrip'),HF,
-  k=>{const f=HF[k];hcap.innerHTML=`(${f.p.no})<b>${esc(f.p.t)}</b><span class="grey">${esc(GN[f.p.g])} · ${f.i+1} / ${f.p.sz.length}</span>`},
-  k=>{openAt=HF[k].i;location.hash='p-'+HF[k].p.id});
-hs.set(0,'auto');
-let auto=null;const stopAuto=()=>{clearInterval(auto);auto=null};
-if(!reduce)auto=setInterval(()=>{if(!document.hidden&&document.getElementById('dlg').hidden)hs.set(hs.cur+1,'smooth')},4200);
-['pointerenter','keydown','wheel','touchstart'].forEach(ev=>document.getElementById('hstrip').addEventListener(ev,stopAuto,{passive:true}));
-
-/* works grouped by genre, each image at its own ratio */
-let filt='all',view='grid';
-try{filt=localStorage.getItem('pf26-f')||'all';view=localStorage.getItem('pf26-v')||'grid'}catch(e){}
-if(filt!=='all'&&!GN[filt])filt='all';
-const VIEWS=[['grid','Grid'],['list','List']];
-if(!VIEWS.some(v=>v[0]===view))view='grid';
-const count=g=>P.filter(p=>p.g===g).length;
-const fOpts=document.getElementById('fOpts'),vOpts=document.getElementById('vOpts'),out=document.getElementById('out'),peek=document.getElementById('peek');
-function drawCtl(){
-  fOpts.innerHTML=[['all','All']].concat(GENRES).map(([k,n])=>`<button type="button" data-f="${k}" aria-pressed="${k===filt}">${n}<sup>${k==='all'?P.length:count(k)}</sup></button>`).join('');
-  vOpts.innerHTML=VIEWS.map(([k,n])=>`<button type="button" data-v="${k}" aria-pressed="${k===view}">${n}</button>`).join('');
+/* phones show one tab at a time; wider screens show all three on one page */
+function tab(){
+  const h=location.hash.slice(1),t=h==='about'||h==='contact'?h:h===''||h==='work'||h==='top'?'work':document.body.dataset.tab||'work',moved=document.body.dataset.tab!==t;
+  document.body.dataset.tab=t;
+  document.querySelectorAll('.top nav a').forEach(a=>{if(a.hash==='#'+t)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  if(moved&&matchMedia('(max-width:700px)').matches)scrollTo({top:0,behavior:'instant'});
 }
-const tile=p=>{const [w,h]=p.sz[p.cover-1];return `<a class="m" href="#p-${p.id}" style="--ar:${(w/h).toFixed(4)}"><div class="ph" style="aspect-ratio:${w}/${h}"><img src="${src(p.id,p.cover,1)}" alt="${esc(p.t)}" width="${w}" height="${h}" loading="lazy">${p.badge?`<span class="badge mono">${esc(p.badge)}</span>`:''}</div><div class="mc mono"><span>${esc(p.t)}</span><span class="c grey">${esc(p.ctx)}</span><span>(${p.no})</span></div></a>`};
-function genreBlock(g){
-  const cells=P.filter(p=>p.g===g).map(tile);
-  return `<section class="genre"><div class="ghead"><h3>${GN[g]}</h3><span class="mono grey">${count(g)} ${count(g)===1?'work':'works'}</span></div><div class="jrow">${cells.join('')}</div></section>`;
-}
-function drawOut(){
-  const gs=filt==='all'?GENRES.map(g=>g[0]):[filt];
-  document.getElementById('cnt').textContent=`${P.length} works`;
-  if(view==='list'){
-    out.innerHTML=gs.map(g=>`<section class="genre"><div class="ghead"><h3>${GN[g]}</h3><span class="mono grey">${count(g)}</span></div><div class="list">${
-      P.filter(p=>p.g===g).map(p=>`<a class="row" href="#p-${p.id}" data-id="${p.id}"><span class="mono">(${p.no})</span><span>${esc(p.t)}</span><span class="k grey">${esc(GN[p.g])}</span><span class="c grey">${esc(p.ctx)}</span><span class="a">→</span></a>`).join('')
-    }</div></section>`).join('');
-  }else out.innerHTML=gs.map(genreBlock).join('');
-}
-fOpts.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;filt=b.dataset.f;try{localStorage.setItem('pf26-f',filt)}catch(e){}drawCtl();drawOut()});
-vOpts.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;view=b.dataset.v;try{localStorage.setItem('pf26-v',view)}catch(e){}drawCtl();drawOut()});
-drawCtl();drawOut();
-if(canHover){
-  out.addEventListener('pointermove',e=>{const r=e.target.closest('a.row');if(!r){peek.classList.remove('on');return}const s=src(r.dataset.id,byId[r.dataset.id].cover,1);if(!peek.src.endsWith(s))peek.src=s;peek.style.left=Math.min(e.clientX+24,innerWidth-peek.offsetWidth-16)+'px';peek.style.top=Math.max(16,e.clientY-peek.offsetHeight/2)+'px';peek.classList.add('on')});
-  out.addEventListener('pointerleave',()=>peek.classList.remove('on'));
-}
-
-document.getElementById('exp').innerHTML=EXP.map(([h,en,ko])=>`<div class="exp"><b>${esc(h)}</b>${tr(en,ko)}</div>`).join('');
-
-/* clock */
-function tick(){try{const t=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Seoul',hour:'2-digit',minute:'2-digit'}).format(new Date());document.getElementById('clock').textContent=`KST ${t}`;document.getElementById('clock2').textContent=`${t} KST UTC+09:00`}catch(e){}}
-tick();setInterval(tick,20000);
+addEventListener('hashchange',tab);
 
 /* project view, routed on #p-<id> */
-const dlg=document.getElementById('dlg'),dcap=document.getElementById('dcap');
-let open=null,lastY=0,ds=null;
-function render(p,start){
-  document.getElementById('dn').textContent=`(${p.no} / ${String(P.length).padStart(2,'0')})`;
-  document.getElementById('dt').textContent=p.t;
-  document.getElementById('dsub').innerHTML=tr(p.sub[0],p.sub[1]);
-  document.getElementById('dm').innerHTML=[['Genre',GN[p.g]],['Context',p.ctx]].concat(p.meta||[],[['Images',String(p.sz.length)]]).map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('');
-  document.getElementById('dtxt').innerHTML=p.secs.map(([h,en,ko])=>`<div class="sec"><h4>${esc(h)}</h4>${tr(en,ko)}</div>`).join('');
-  ds=makeStrip(document.getElementById('dstrip'),
-    p.sz.map(([w,h],i)=>({src:src(p.id,i+1),w,h,label:`${p.t}, image ${i+1}`})),
-    i=>{dcap.innerHTML=`(${p.no})<b>${esc(p.t)}</b><span class="grey">${esc(p.ctx)} · ${i+1} / ${p.sz.length}</span>`},
-    i=>{if(!canHover)ds.set(i+1,'smooth')});
-  dlg.scrollTop=0;ds.set(start||0,'auto');
+const dlg=$('dlg'),strip=$('dstrip');
+let open=null,lastY=0,cur=0,lock=0,run=0;
+function setFrame(i,how){
+  const p=open,kids=[...strip.children];i=(i+kids.length)%kids.length;
+  const k=kids[i],x0=k.getBoundingClientRect().left;cur=i;
+  kids.forEach((n,j)=>{n.classList.toggle('on',j===i);n.setAttribute('aria-current',j===i)});
+  $('dcap').textContent=`${p.img[i][2][L]}  ${i+1} / ${p.img.length}`;
+  const me=++run;
+  if(how==='hover'){ // keep the hovered frame under the pointer while its neighbours resize
+    const t0=performance.now(),step=()=>{if(me!==run)return;strip.scrollLeft+=k.getBoundingClientRect().left-x0;if(performance.now()-t0<650)requestAnimationFrame(step)};
+    requestAnimationFrame(step);
+  }else setTimeout(()=>{if(me===run)strip.scrollTo({left:k.offsetLeft-strip.offsetLeft-(strip.clientWidth-k.getBoundingClientRect().width)/2,behavior:how&&!reduce?'smooth':'auto'})},how&&!reduce?520:0);
 }
-const go=d=>{const k=P.indexOf(open);openAt=0;location.hash='p-'+P[(k+d+P.length)%P.length].id};
-document.getElementById('dp').onclick=()=>go(-1);
-document.getElementById('dnx').onclick=()=>go(1);
-document.getElementById('dback').onclick=()=>{location.hash='all'};
+if(canHover)strip.addEventListener('pointermove',e=>{
+  const b=e.target.closest('.fr');if(!b||performance.now()<lock)return;
+  const i=[...strip.children].indexOf(b);if(i!==cur){lock=performance.now()+160;setFrame(i,'hover')}
+});
+strip.addEventListener('click',e=>{const b=e.target.closest('.fr');if(b){const i=[...strip.children].indexOf(b);if(i!==cur)setFrame(i,'smooth')}});
+function render(p,at){
+  $('dt').textContent=p.t;$('dsub').textContent=p.sub[L];
+  $('dm').innerHTML=[['role',p.role],['year',[p.year,p.year,p.year]],...p.meta].map(([k,v])=>`<dt>${T[k][L]}</dt><dd>${tx(v)}</dd>`).join('');
+  $('dtxt').innerHTML=p.secs.map(([h,b])=>`<section class="sec"><h3 class="mono">${tx(h)}</h3><p>${tx(b)}</p></section>`).join('');
+  // lazy images in a hidden container are never fetched, so phones and desktops each load one set
+  strip.innerHTML=p.img.map(([w,h,c],i)=>`<button class="fr" type="button" style="--ar:${(w/h).toFixed(4)}" aria-label="${tx(c)}"><img loading="lazy" src="${src(p,i)}" alt=""></button>`).join('');
+  $('dstack').innerHTML=p.img.map(([w,h,c],i)=>`<img class="${i===0||w>=h?'w':'h'}" loading="lazy" sizes="${i===0||w>=h?'94vw':'47vw'}" srcset="${srcset(p,i)}" src="${src(p,i,1)}" width="${w}" height="${h}" alt="${esc(p.t)}, ${tx(c)}">`).join('');
+  const n=P[(P.indexOf(p)+1)%P.length];$('dnx').textContent=`${T.next[L]}: ${n.t} →`;$('dnx').href='#p-'+n.id;
+  setFrame(at,'');
+}
 function route(){
   const m=location.hash.match(/^#p-([\w-]+)$/),p=m&&byId[m[1]];
   if(p){
-    if(!open){lastY=scrollY;document.body.style.overflow='hidden';stopAuto()}
-    open=p;dlg.hidden=false;render(p,openAt);openAt=0;document.getElementById('dback').focus({preventScroll:true});
+    if(!open){lastY=scrollY;document.body.style.overflow='hidden'}
+    open=p;dlg.hidden=false;render(p,0);dlg.scrollTop=0;$('dback').focus({preventScroll:true});
   }else if(open){
-    const was=open;open=null;dlg.hidden=true;document.body.style.overflow='';scrollTo(0,lastY);
-    const t=out.querySelector(`a[href="#p-${was.id}"]`);if(t)t.focus({preventScroll:true});
+    const was=open;open=null;dlg.hidden=true;document.body.style.overflow='';scrollTo({top:lastY,behavior:'instant'});
+    const t=document.querySelector(`a.m[href="#p-${was.id}"]`);if(t)t.focus({preventScroll:true});
   }
 }
+$('dback').onclick=()=>{location.hash='all'};
 addEventListener('hashchange',route);
 addEventListener('keydown',e=>{
   if(!open)return;
   if(e.key==='Escape')location.hash='all';
-  else if((e.key==='ArrowRight'||e.key==='ArrowLeft')&&!e.target.closest('.strip')){e.preventDefault();ds.set(ds.cur+(e.key==='ArrowRight'?1:-1),'smooth')}
+  else if((e.key==='ArrowRight'||e.key==='ArrowLeft')&&strip.offsetParent){e.preventDefault();setFrame(cur+(e.key==='ArrowRight'?1:-1),'smooth')}
+  else if(e.key==='Tab'){ // keep focus inside the open project
+    const f=[...dlg.querySelectorAll('a,button')].filter(x=>x.offsetParent),a=f[0],z=f[f.length-1];
+    if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}
+  }
 });
-route();
+draw();tab();route();
 }
 </script>
 </body>
