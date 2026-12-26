@@ -11,17 +11,18 @@
 <meta property="og:url" content="https://nameissungchankim.github.io/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Noto+Sans+JP:wght@400;500&family=Noto+Sans+KR:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Noto+Sans+JP:wght@400;500&family=Noto+Sans+KR:wght@400;500&family=Noto+Sans+SC:wght@400;500&display=swap" rel="stylesheet">
 <style>
 /* Quiet Swiss studio site: warm paper, black type, renders carry the colour.
    Home shows one cover per project; every other image lives inside the project. */
 :root{color-scheme:light;--bg:#f1f0ec;--ink:#111;--grey:#6f6e69;--box:#e4e3de;--line:rgba(17,17,17,.14);
   --pad:max(3.2vw,16px,env(safe-area-inset-left),env(safe-area-inset-right));--cjk:"Noto Sans KR"}
 :root:lang(ja){--cjk:"Noto Sans JP"}
+:root:lang(zh){--cjk:"Noto Sans SC"}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:72px;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Inter Tight",var(--cjk),system-ui,sans-serif;overflow-x:clip;word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased}
-:lang(ja) body{word-break:normal;line-break:strict}
+:is(:lang(ja),:lang(zh)) body{word-break:normal;line-break:strict}
 a{color:inherit;text-decoration:none}
 img{display:block;max-width:100%}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
@@ -56,7 +57,7 @@ h1,h2,h3{font-weight:500;letter-spacing:-.035em;line-height:1.02;text-wrap:balan
 /* intro */
 .hero{padding:clamp(28px,5vw,72px) var(--pad) clamp(36px,5vw,72px)}
 .hero h1{font-size:clamp(52px,9.5vw,156px);letter-spacing:-.055em;line-height:.94}
-:root:is(:lang(ja),:lang(ko)) .hero h1{font-size:clamp(38px,7.4vw,120px);line-height:1.12;white-space:pre-line}
+:root:is(:lang(ja),:lang(ko),:lang(zh)) .hero h1{font-size:clamp(38px,7.4vw,120px);line-height:1.12;white-space:pre-line}
 .lede{font-size:clamp(18px,1.7vw,24px);line-height:1.35;letter-spacing:-.015em;max-width:28em;margin-top:clamp(16px,2vw,28px)}
 
 /* works: one cover each */
@@ -256,72 +257,72 @@ body:not([data-tab=work]) :is(.hero,.works),body:not([data-tab=about]) .about,bo
 
 <script>
 {
-/* every text is [English, 日本語, 한국어] */
-const LANGS=[['en','English'],['ja','日本語'],['ko','한국어']];
+/* every text is [English, 日本語, 한국어, 简体中文] */
+const LANGS=[['en','English'],['ja','日本語'],['ko','한국어'],['zh','简体中文']];
 const T={
- work:['Work','作品','작업'],about:['About','プロフィール','소개'],contact:['Contact','連絡先','연락처'],
- hello:["Hello! I'm Sungchan.",'こんにちは、\nソンチャンです。','안녕하세요,\n김성찬입니다.'],
- lede:['An industrial designer who solves familiar problems in unfamiliar ways.','見慣れた問題を、見慣れない方法で解決するインダストリアルデザイナーです。','익숙한 문제를 낯선 방식으로 해결하는 산업디자이너입니다.'],
- works:['Selected works','主な作品','주요 작업'],
+ work:['Work','作品','작업','作品'],about:['About','プロフィール','소개','关于'],contact:['Contact','連絡先','연락처','联系'],
+ hello:["Hello! I'm Sungchan.",'こんにちは、\nソンチャンです。','안녕하세요,\n김성찬입니다.','你好，\n我是 Sungchan。'],
+ lede:['An industrial designer who solves familiar problems in unfamiliar ways.','見慣れた問題を、見慣れない方法で解決するインダストリアルデザイナーです。','익숙한 문제를 낯선 방식으로 해결하는 산업디자이너입니다.','以陌生的方式解决熟悉问题的工业设计师。'],
+ works:['Selected works','主な作品','주요 작업','精选作品'],
  bio:["I'm an industrial designer who solves familiar problems in unfamiliar ways. Curiosity and exploring many cultures have widened how I see, and sometimes I dig into niche corners to look at a problem from an angle others don't.",
   '見慣れた問題を見慣れない方法で解決するインダストリアルデザイナーです。好奇心とさまざまな文化の探求を通して視野を広げ、ときにはマイナーな領域まで掘り下げて、これまでとは違う角度から問題を見つめています。',
-  '저는 익숙한 문제를 낯선 방식으로 해결하는 산업디자이너입니다. 호기심과 다양한 문화적 탐색을 통해 시선을 확장해왔고, 때로는 마이너한 영역까지 파고들며 기존과 다른 각도에서 문제를 바라봅니다.'],
- exp:['Experience','経歴','경험'],edu:['Education','学歴','학력'],skills:['Skills','スキル','역량'],tools:['Tools','ツール','사용 도구'],
- school:['Hoseo University','湖西大学校','호서대학교'],major:['Industrial Design, 2021 – 2027','インダストリアルデザイン専攻、2021 – 2027','산업디자인, 2021 – 2027'],
- phone:['Phone','電話','전화'],
- totop:['Top','トップへ','맨 위로'],back:['← Back','← 戻る','← 뒤로'],next:['Next','次の作品','다음 작업'],
- hint:['Tap a frame to enlarge it','画像をタップすると拡大します','이미지를 누르면 크게 보입니다'],
- to:['Send a message straight to','こちらに直接メッセージが届きます','메시지를 바로 보내실 수 있습니다'],
- fmail:['Your email','メールアドレス','보내는 분 이메일'],fsub:['Subject','件名','제목'],fmsg:['Message','メッセージ','메시지'],
- psub:['Project inquiry','プロジェクトのご相談','프로젝트 문의'],pmsg:['Tell me about your project…','プロジェクトについてお聞かせください…','프로젝트에 대해 알려 주세요…'],
- fimg:['Images, optional, up to 5 (10 MB in total)','画像（任意、5枚まで、合計10MB）','이미지 (선택, 최대 5장, 총 10MB)'],add:['Add images','画像を追加','이미지 추가'],
- many:['Up to 5 images can be attached.','画像は5枚まで添付できます。','이미지는 5장까지 첨부할 수 있습니다.'],big:['Images can be 10 MB in total.','画像は合計10MBまでです。','이미지는 총 10MB까지 첨부할 수 있습니다.'],remove:['Remove','削除','삭제'],
- send:['Send','送信','보내기'],via:['Delivered by email through FormSubmit.','FormSubmitを通じてメールで届きます。','FormSubmit을 통해 이메일로 전달됩니다.'],
- sending:['Sending…','送信中…','보내는 중…'],fail:['Your message has not been delivered yet.','メッセージはまだ届いていません。','메시지가 아직 전달되지 않았습니다.'],mailapp:['Send it from your mail app instead','メールアプリから送る','메일 앱으로 보내기'],
- sent:['Thank you. Your message has been sent.','ありがとうございます。メッセージを送信しました。','감사합니다. 메시지가 전송되었습니다.'],
- role:['Role','担当','역할'],year:['Year','時期','시기'],award:['Award','受賞','수상'],parts:['Parts','構成','구성'],size:['Size','サイズ','크기']
+  '저는 익숙한 문제를 낯선 방식으로 해결하는 산업디자이너입니다. 호기심과 다양한 문화적 탐색을 통해 시선을 확장해왔고, 때로는 마이너한 영역까지 파고들며 기존과 다른 각도에서 문제를 바라봅니다.','我是一名工业设计师，以陌生的方式解决熟悉的问题。好奇心与对多元文化的探索不断拓宽我的视野，有时我也会深入小众领域，从与以往不同的角度看待问题。'],
+ exp:['Experience','経歴','경험','经历'],edu:['Education','学歴','학력','教育背景'],skills:['Skills','スキル','역량','技能'],tools:['Tools','ツール','사용 도구','工具'],
+ school:['Hoseo University','湖西大学校','호서대학교','湖西大学'],major:['Industrial Design, 2021 – 2027','インダストリアルデザイン専攻、2021 – 2027','산업디자인, 2021 – 2027','工业设计，2021 – 2027'],
+ phone:['Phone','電話','전화','电话'],
+ totop:['Top','トップへ','맨 위로','返回顶部'],back:['← Back','← 戻る','← 뒤로','← 返回'],next:['Next','次の作品','다음 작업','下一个作品'],
+ hint:['Tap a frame to enlarge it','画像をタップすると拡大します','이미지를 누르면 크게 보입니다','点按图片即可放大'],
+ to:['Send a message straight to','こちらに直接メッセージが届きます','메시지를 바로 보내실 수 있습니다','消息将直接发送至'],
+ fmail:['Your email','メールアドレス','보내는 분 이메일','您的邮箱'],fsub:['Subject','件名','제목','主题'],fmsg:['Message','メッセージ','메시지','留言'],
+ psub:['Project inquiry','プロジェクトのご相談','프로젝트 문의','项目咨询'],pmsg:['Tell me about your project…','プロジェクトについてお聞かせください…','프로젝트에 대해 알려 주세요…','请介绍一下您的项目…'],
+ fimg:['Images, optional, up to 5 (10 MB in total)','画像（任意、5枚まで、合計10MB）','이미지 (선택, 최대 5장, 총 10MB)','图片（选填，最多 5 张，共 10MB）'],add:['Add images','画像を追加','이미지 추가','添加图片'],
+ many:['Up to 5 images can be attached.','画像は5枚まで添付できます。','이미지는 5장까지 첨부할 수 있습니다.','最多可添加 5 张图片。'],big:['Images can be 10 MB in total.','画像は合計10MBまでです。','이미지는 총 10MB까지 첨부할 수 있습니다.','图片总大小不能超过 10MB。'],remove:['Remove','削除','삭제','删除'],
+ send:['Send','送信','보내기','发送'],via:['Delivered by email through FormSubmit.','FormSubmitを通じてメールで届きます。','FormSubmit을 통해 이메일로 전달됩니다.','通过 FormSubmit 以邮件形式送达。'],
+ sending:['Sending…','送信中…','보내는 중…','发送中…'],fail:['Your message has not been delivered yet.','メッセージはまだ届いていません。','메시지가 아직 전달되지 않았습니다.','消息尚未送达。'],mailapp:['Send it from your mail app instead','メールアプリから送る','메일 앱으로 보내기','改用邮件应用发送'],
+ sent:['Thank you. Your message has been sent.','ありがとうございます。メッセージを送信しました。','감사합니다. 메시지가 전송되었습니다.','谢谢，您的消息已发送。'],
+ role:['Role','担当','역할','职责'],year:['Year','時期','시기','时间'],award:['Award','受賞','수상','奖项'],parts:['Parts','構成','구성','组成'],size:['Size','サイズ','크기','尺寸']
 };
-const SKILLS=[['3D modelling and rendering','3Dモデリング・レンダリング','3D 모델링 및 렌더링'],['3D sculpting','3Dスカルプティング','3D 스컬프팅'],['Visualisation','ビジュアライゼーション','시각화'],['Sketching','スケッチ','스케치'],['Design research and trend analysis','デザインリサーチ・トレンド分析','디자인 리서치 및 트렌드 분석'],['Animation production','アニメーション制作','애니메이션 제작'],['Photography','写真撮影','사진 촬영']];
+const SKILLS=[['3D modelling and rendering','3Dモデリング・レンダリング','3D 모델링 및 렌더링','3D 建模与渲染'],['3D sculpting','3Dスカルプティング','3D 스컬프팅','3D 雕刻'],['Visualisation','ビジュアライゼーション','시각화','可视化'],['Sketching','スケッチ','스케치','手绘草图'],['Design research and trend analysis','デザインリサーチ・トレンド分析','디자인 리서치 및 트렌드 분석','设计调研与趋势分析'],['Animation production','アニメーション制作','애니메이션 제작','动画制作'],['Photography','写真撮影','사진 촬영','摄影']];
 const EXP=[
- [['Red Dot Award 2026 Winner','レッドドット・アワード 2026 Winner','레드닷 어워드 2026 Winner'],
-  ['Designed pico-pod, a 2-in-1 continuous glucose monitor and insulin pump for children, and won in the Design Concept Next Gen category.','小児用の2-in-1持続血糖測定器・インスリンポンプ「pico-pod」をデザインし、デザインコンセプト Next Gen部門でWinnerを受賞。',"소아용 2-in-1 연속 혈당 측정기 및 인슐린 펌프 'pico-pod'를 디자인하여 디자인 컨셉 Next Gen 부문 Winner 수상."]],
- [['KISD Awards 2025, Special Selection','KISD Awards 2025 特選','KISD Awards 2025 특선'],
-  ["A flagship store design that blends Hinok's cypress-wood character with the qualities of Daelim Changgo. Led the whole process, from reading the brand to 3D modelling and rendering.",'Hinokのヒノキの感性と、大林倉庫（テリムチャンゴ）の特性を融合したフラッグシップストアのデザイン。ブランド解釈から3Dモデリング、レンダリングまで全工程を主導。','Hinok의 편백나무 감성과 대림창고의 특성을 융합한 플래그십 스토어 디자인 프로젝트. 브랜드 해석부터 3D 모델링 및 렌더링 전 과정 주도.']],
- [['Gentle Monster exhibition project','Gentle Monster 展示プロジェクト','젠틀몬스터 전시 프로젝트'],
-  ["Helped make exhibition sculptures for Gentle Monster's headquarters in 2025, learning the brand's bold sense of form, its use of materials (CMF) and how sculptures are built.",'2025年、Gentle Monster社屋の展示造形物の制作に参加し、ブランドの大胆な造形感覚、素材（CMF）の活用法、造形物の制作方法を習得。','2025년 젠틀몬스터 사옥 전시 조형물 제작에 참여하며, 브랜드의 과감한 조형 감각과 소재(CMF) 활용법, 조형물 제작 방법 체득.']]
+ [['Red Dot Award 2026 Winner','レッドドット・アワード 2026 Winner','레드닷 어워드 2026 Winner','2026 红点奖 Winner'],
+  ['Designed pico-pod, a 2-in-1 continuous glucose monitor and insulin pump for children, and won in the Design Concept Next Gen category.','小児用の2-in-1持続血糖測定器・インスリンポンプ「pico-pod」をデザインし、デザインコンセプト Next Gen部門でWinnerを受賞。',"소아용 2-in-1 연속 혈당 측정기 및 인슐린 펌프 'pico-pod'를 디자인하여 디자인 컨셉 Next Gen 부문 Winner 수상.",'设计了面向儿童的二合一持续血糖监测仪兼胰岛素泵“pico-pod”，荣获设计概念 Next Gen 类别 Winner。']],
+ [['KISD Awards 2025, Special Selection','KISD Awards 2025 特選','KISD Awards 2025 특선','KISD Awards 2025 特选奖'],
+  ["A flagship store design that blends Hinok's cypress-wood character with the qualities of Daelim Changgo. Led the whole process, from reading the brand to 3D modelling and rendering.",'Hinokのヒノキの感性と、大林倉庫（テリムチャンゴ）の特性を融合したフラッグシップストアのデザイン。ブランド解釈から3Dモデリング、レンダリングまで全工程を主導。','Hinok의 편백나무 감성과 대림창고의 특성을 융합한 플래그십 스토어 디자인 프로젝트. 브랜드 해석부터 3D 모델링 및 렌더링 전 과정 주도.','将 Hinok 的扁柏木质感与大林仓库（Daelim Changgo）的空间特性相融合的旗舰店设计。主导了从品牌解读到 3D 建模与渲染的全过程。']],
+ [['Gentle Monster exhibition project','Gentle Monster 展示プロジェクト','젠틀몬스터 전시 프로젝트','Gentle Monster 展览项目'],
+  ["Helped make exhibition sculptures for Gentle Monster's headquarters in 2025, learning the brand's bold sense of form, its use of materials (CMF) and how sculptures are built.",'2025年、Gentle Monster社屋の展示造形物の制作に参加し、ブランドの大胆な造形感覚、素材（CMF）の活用法、造形物の制作方法を習得。','2025년 젠틀몬스터 사옥 전시 조형물 제작에 참여하며, 브랜드의 과감한 조형 감각과 소재(CMF) 활용법, 조형물 제작 방법 체득.','2025 年参与制作 Gentle Monster 总部的展览装置，学习了品牌大胆的造型语言、材质（CMF）运用以及装置的制作方法。']]
 ];
 /* img: [width, height, caption]; the first image is the cover on the home page */
 const P=[
 {id:'pico-pod',t:'pico-pod',year:'2026.',badge:'Red Dot 2026',
- role:['Product design','プロダクトデザイン','제품 디자인'],
- sub:['A 2-in-1 glucose monitor and insulin pump for children with diabetes','小児糖尿病患者のための、血糖測定器とインスリンポンプの2-in-1デバイス','소아 당뇨 환자를 위한 2-in-1 혈당 측정기 겸 인슐린 펌프'],
- img:[[2000,1676,['On the dock','ドックに置いた状態','도크에 올린 모습']],[1950,1054,['Body with patch','本体とパッチ','본체와 패치']],[1178,1678,['Front','正面','앞면']],[1277,2000,['Back','背面','뒷면']],[1300,1625,['Side','側面','옆면']],[1410,1734,['Dock','ドック','도크']],[2000,1252,['Cartridges','カートリッジ','카트리지']],[1730,1082,['Patches','パッチ','패치']]],
- meta:[['award',['Red Dot Award: Design Concept 2026, Winner (Next Gen)','レッドドット・アワード：デザインコンセプト 2026 Winner（Next Gen）','레드닷 어워드: 디자인 컨셉 2026 Winner (Next Gen)']],['parts',['Body, dock, cartridge, patches','本体、ドック、カートリッジ、パッチ','본체, 도크, 카트리지, 패치']],['size',['50 × 65 × 9 mm','50 × 65 × 9 mm','50 × 65 × 9 mm']]],
+ role:['Product design','プロダクトデザイン','제품 디자인','产品设计'],
+ sub:['A 2-in-1 glucose monitor and insulin pump for children with diabetes','小児糖尿病患者のための、血糖測定器とインスリンポンプの2-in-1デバイス','소아 당뇨 환자를 위한 2-in-1 혈당 측정기 겸 인슐린 펌프','面向糖尿病儿童的二合一血糖监测仪与胰岛素泵'],
+ img:[[2000,1676,['On the dock','ドックに置いた状態','도크에 올린 모습','置于底座上']],[1950,1054,['Body with patch','本体とパッチ','본체와 패치','主体与贴片']],[1178,1678,['Front','正面','앞면','正面']],[1277,2000,['Back','背面','뒷면','背面']],[1300,1625,['Side','側面','옆면','侧面']],[1410,1734,['Dock','ドック','도크','底座']],[2000,1252,['Cartridges','カートリッジ','카트리지','药盒']],[1730,1082,['Patches','パッチ','패치','贴片']]],
+ meta:[['award',['Red Dot Award: Design Concept 2026, Winner (Next Gen)','レッドドット・アワード：デザインコンセプト 2026 Winner（Next Gen）','레드닷 어워드: 디자인 컨셉 2026 Winner (Next Gen)','红点奖：设计概念 2026 Winner（Next Gen）']],['parts',['Body, dock, cartridge, patches','本体、ドック、カートリッジ、パッチ','본체, 도크, 카트리지, 패치','主体、底座、药盒、贴片']],['size',['50 × 65 × 9 mm','50 × 65 × 9 mm','50 × 65 × 9 mm','50 × 65 × 9 mm']]],
  secs:[
-  [['Overview','概要','개요'],['pico-pod is a wearable insulin patch for children, worn on the back of the upper arm or on the abdomen for comfortable everyday use. Child-friendly microneedles keep the sharp tip out of sight to ease the fear of injections, and a quick-swap cartridge makes replacement clean and simple in seconds.',
+  [['Overview','概要','개요','概述'],['pico-pod is a wearable insulin patch for children, worn on the back of the upper arm or on the abdomen for comfortable everyday use. Child-friendly microneedles keep the sharp tip out of sight to ease the fear of injections, and a quick-swap cartridge makes replacement clean and simple in seconds.',
    'pico-podは子どものためのウェアラブルインスリンパッチです。上腕の裏側や腹部に貼り、日常の中で快適に使えます。子どもに配慮したマイクロニードルは鋭い針先を見せず、注射への不安を和らげます。クイックスワップ式のカートリッジは、数秒ですっきり簡単に交換できます。',
-   'pico-pod는 어린이를 위한 웨어러블 인슐린 패치로, 상완 뒤쪽이나 복부에 부착해 일상에서 편안하게 사용할 수 있습니다. 어린이 친화적으로 설계된 마이크로니들은 날카로운 바늘 끝을 보이지 않게 해 주사에 대한 불안을 줄여주며, 퀵 스왑 카트리지를 통해 몇 초 만에 깔끔하고 간편하게 교체할 수 있습니다.']],
-  [['Pebble','小石のかたち','조약돌'],['The design sets out to remove the intimidating feel of medical devices and give children a sense of calm. The round, smooth pebble motif looks soft and stays comfortable in the hand through frequent carrying and use. The aim is for using the device to become a natural part of the day, protecting both the body and the mind of the child.',
+   'pico-pod는 어린이를 위한 웨어러블 인슐린 패치로, 상완 뒤쪽이나 복부에 부착해 일상에서 편안하게 사용할 수 있습니다. 어린이 친화적으로 설계된 마이크로니들은 날카로운 바늘 끝을 보이지 않게 해 주사에 대한 불안을 줄여주며, 퀵 스왑 카트리지를 통해 몇 초 만에 깔끔하고 간편하게 교체할 수 있습니다.','pico-pod 是一款面向儿童的可穿戴胰岛素贴片，可贴于上臂后侧或腹部，在日常生活中舒适使用。为儿童设计的微针将尖锐的针尖隐藏起来，减轻对注射的恐惧；快换式药盒只需数秒即可干净、简便地完成更换。']],
+  [['Pebble','小石のかたち','조약돌','鹅卵石'],['The design sets out to remove the intimidating feel of medical devices and give children a sense of calm. The round, smooth pebble motif looks soft and stays comfortable in the hand through frequent carrying and use. The aim is for using the device to become a natural part of the day, protecting both the body and the mind of the child.',
    '医療機器特有の威圧感を取り除き、子どもたちに安心感を与えることに集中しました。丸くなめらかな小石をモチーフにしたデザインは、見た目がやわらかいだけでなく、頻繁な持ち運びや使用でも心地よく手になじみます。機器を使うことが日常の自然な一部となり、子どもの体と心の両方の健康を守ることを目指しました。',
-   '의료기기 특유의 위압감을 덜어내고, 아이들에게 정서적 안정감을 제공하는 데 집중했습니다. 둥글고 매끄러운 조약돌 모티브의 디자인은 시각적인 부드러움을 줄 뿐만 아니라, 잦은 휴대와 사용에도 편안한 그립감을 제공합니다. 기기를 사용하는 행위가 일상 속 자연스러운 과정이 되도록 유도하며, 아이들의 몸과 마음의 건강을 모두 보호하는 데 목적을 두었습니다.']]]},
+   '의료기기 특유의 위압감을 덜어내고, 아이들에게 정서적 안정감을 제공하는 데 집중했습니다. 둥글고 매끄러운 조약돌 모티브의 디자인은 시각적인 부드러움을 줄 뿐만 아니라, 잦은 휴대와 사용에도 편안한 그립감을 제공합니다. 기기를 사용하는 행위가 일상 속 자연스러운 과정이 되도록 유도하며, 아이들의 몸과 마음의 건강을 모두 보호하는 데 목적을 두었습니다.','设计着力于消除医疗器械特有的压迫感，给孩子带来情绪上的安定。圆润光滑的鹅卵石造型不仅在视觉上柔和，频繁携带和使用时握感也很舒适。目标是让使用设备成为日常中自然的一部分，同时守护孩子的身体与心灵健康。']]]},
 {id:'reviva',t:'Reviva',year:'2025.',
- role:['Product design','プロダクトデザイン','제품 디자인'],
- sub:['A cordless drill for home interior enthusiasts','ホームインテリア愛好家のためのコードレスドリル','홈 인테리어 애호가를 위한 무선 드릴'],
- img:[[1688,2000,['Reviva drill','Reviva ドリル','Reviva 드릴']],[1864,1165,['Chuck detail','チャックのディテール','척 디테일']],[2000,1400,['Side','側面','옆면']],[1300,1625,['Front','正面','앞면']],[1300,1625,['Top','上面','윗면']],[2000,1557,['Storage and charging case','収納・充電ケース','보관 및 충전 케이스']]],
- meta:[['size',['210 × 78 mm','210 × 78 mm','210 × 78 mm']]],
+ role:['Product design','プロダクトデザイン','제품 디자인','产品设计'],
+ sub:['A cordless drill for home interior enthusiasts','ホームインテリア愛好家のためのコードレスドリル','홈 인테리어 애호가를 위한 무선 드릴','为家居装饰爱好者设计的无线电钻'],
+ img:[[1688,2000,['Reviva drill','Reviva ドリル','Reviva 드릴','Reviva 电钻']],[1864,1165,['Chuck detail','チャックのディテール','척 디테일','夹头细节']],[2000,1400,['Side','側面','옆면','侧面']],[1300,1625,['Front','正面','앞면','正面']],[1300,1625,['Top','上面','윗면','顶面']],[2000,1557,['Storage and charging case','収納・充電ケース','보관 및 충전 케이스','收纳充电盒']]],
+ meta:[['size',['210 × 78 mm','210 × 78 mm','210 × 78 mm','210 × 78 mm']]],
  secs:[
-  [['Overview','概要','개요'],['An ultra-light power drill concept for people who enjoy interiors and DIY. Unlike heavy, clunky conventional tools, it uses a battery module that doubles as an auxiliary handle. Its light weight and intuitive controls lower the barrier to everyday interior work.',
+  [['Overview','概要','개요','概述'],['An ultra-light power drill concept for people who enjoy interiors and DIY. Unlike heavy, clunky conventional tools, it uses a battery module that doubles as an auxiliary handle. Its light weight and intuitive controls lower the barrier to everyday interior work.',
    'インテリアやDIYを楽しむ人のための超軽量電動ドリルのコンセプトです。重く無骨な従来の工具とは異なり、補助ハンドルを兼ねるバッテリーモジュール構造を採用し、使いやすさを高めました。軽さと直感的な操作性で、日常のインテリア作業のハードルを下げます。',
-   '인테리어와 DIY를 즐기는 사용자를 위한 reviva의 초경량 전동 드릴 컨셉입니다. 무겁고 투박한 기존 공구와 달리, 보조 손잡이로 기능하는 배터리 모듈 구조를 채택하여 사용성을 극대화했습니다. 가벼운 무게와 직관적인 조작성으로 일상 속 인테리어 작업의 진입 장벽을 낮춰줍니다.']],
-  [['Ideation','アイデア','아이디어'],['Stripping away the heavy, complicated image of power tools, the focus was on use as an everyday tool. Reviva pursues the essential form of a tool and intuitive use, removing needless complexity so everyday interior work feels easy.',
+   '인테리어와 DIY를 즐기는 사용자를 위한 reviva의 초경량 전동 드릴 컨셉입니다. 무겁고 투박한 기존 공구와 달리, 보조 손잡이로 기능하는 배터리 모듈 구조를 채택하여 사용성을 극대화했습니다. 가벼운 무게와 직관적인 조작성으로 일상 속 인테리어 작업의 진입 장벽을 낮춰줍니다.','面向喜爱室内装饰与 DIY 的用户的超轻量电钻概念。与笨重粗糙的传统工具不同，它采用可兼作辅助手柄的电池模块结构，提升了易用性。轻巧的重量与直观的操作，降低了日常家装作业的门槛。']],
+  [['Ideation','アイデア','아이디어','构思'],['Stripping away the heavy, complicated image of power tools, the focus was on use as an everyday tool. Reviva pursues the essential form of a tool and intuitive use, removing needless complexity so everyday interior work feels easy.',
    '電動工具の重く複雑なイメージを取り除き、日常の道具としての使われ方に集中しました。Revivaは道具の本質的なかたちと直感的な使いやすさを追求します。不要な複雑さを省き、日々のインテリア作業を楽にします。',
-   '기존 전동 공구가 가진 무겁고 복잡한 이미지를 덜어내고, 일상적인 도구로서의 쓰임에 집중했습니다. reviva는 도구의 본질적인 형태와 직관적인 사용성을 추구합니다. 불필요한 복잡함을 덜어내어 일상적인 인테리어 작업을 수월하게 만듭니다.']],
-  [['Reviva Drill','Reviva ドリル','Reviva 드릴'],["Within a simple form, Reviva carries functional care for the user. The battery module, attached vertically at the base, steadies the centre of gravity and doubles as an auxiliary handle for a two-handed grip. An interface shaped around the user's movements and an ergonomic grip let even beginners work precisely without wobble.",
+   '기존 전동 공구가 가진 무겁고 복잡한 이미지를 덜어내고, 일상적인 도구로서의 쓰임에 집중했습니다. reviva는 도구의 본질적인 형태와 직관적인 사용성을 추구합니다. 불필요한 복잡함을 덜어내어 일상적인 인테리어 작업을 수월하게 만듭니다.','剥离电动工具沉重、复杂的印象，专注于它作为日常工具的使用方式。Reviva 追求工具的本质形态与直观的使用体验，去除不必要的复杂，让日常家装作业更加轻松。']],
+  [['Reviva Drill','Reviva ドリル','Reviva 드릴','Reviva 电钻'],["Within a simple form, Reviva carries functional care for the user. The battery module, attached vertically at the base, steadies the centre of gravity and doubles as an auxiliary handle for a two-handed grip. An interface shaped around the user's movements and an ergonomic grip let even beginners work precisely without wobble.",
    'Revivaは、簡潔なかたちの中に使う人への機能的な配慮を込めています。下部に垂直に取り付けるバッテリーモジュールは全体の重心を安定させ、両手で握るための補助ハンドルにもなります。使う人の動きを考えた直感的なインターフェースと人間工学に基づくグリップで、初心者でもぶれずに精密な作業ができます。',
-   'Reviva는 형태적 간결함 속에 작업자를 위한 기능적 배려를 담았습니다. 하단에 수직으로 결합되는 배터리 모듈은 전체적인 무게 중심을 안정적으로 잡아주며, 동시에 양손 파지를 돕는 보조 손잡이 역할을 수행합니다. 사용자의 동선을 고려한 직관적인 인터페이스와 인체공학적 그립 설계는 초보자도 흔들림 없이 정교한 작업을 가능하게 만들어줍니다.']],
-  [['Beyond Tools','工具を超えて','공구를 넘어'],['Leaving the clunky toolbox behind, the case is an everyday object that combines storage and charging. The battery pack attaches and detaches as needed; for light solo use, a dedicated cover keeps the form smooth and minimal. A station you can reach into at any time lowers the threshold for work and adds ease to the day.',
+   'Reviva는 형태적 간결함 속에 작업자를 위한 기능적 배려를 담았습니다. 하단에 수직으로 결합되는 배터리 모듈은 전체적인 무게 중심을 안정적으로 잡아주며, 동시에 양손 파지를 돕는 보조 손잡이 역할을 수행합니다. 사용자의 동선을 고려한 직관적인 인터페이스와 인체공학적 그립 설계는 초보자도 흔들림 없이 정교한 작업을 가능하게 만들어줍니다.','Reviva 在简洁的形态中融入了对使用者的功能性关怀。垂直安装于底部的电池模块稳定了整体重心，同时可作为辅助手柄，便于双手握持。顺应使用者动作的直观界面与符合人体工学的握把，让初学者也能平稳、精准地作业。']],
+  [['Beyond Tools','工具を超えて','공구를 넘어','超越工具'],['Leaving the clunky toolbox behind, the case is an everyday object that combines storage and charging. The battery pack attaches and detaches as needed; for light solo use, a dedicated cover keeps the form smooth and minimal. A station you can reach into at any time lowers the threshold for work and adds ease to the day.',
    '無骨な工具箱から離れ、収納と充電をひとつにまとめた日常のオブジェです。補助ハンドルを兼ねるバッテリーパックは状況に合わせて着脱でき、軽く単体で使うときは専用カバーでなめらかでミニマルなかたちを保ちます。いつでもすぐに取り出せるステーションが作業のハードルを下げ、日常にゆとりを加えます。',
-   '투박한 공구함을 벗어나, 보관과 충전을 하나로 통합한 일상 속 오브제입니다. 보조 손잡이를 겸하는 배터리팩은 상황에 맞게 탈부착되며, 가벼운 단독 사용 시에는 전용 커버를 덮어 매끄러운 미니멀리즘을 유지합니다. 언제든 바로 꺼내 쓸 수 있는 직관적인 스테이션으로 작업의 문턱을 낮추고 일상에 여유를 더합니다.']]]}
+   '투박한 공구함을 벗어나, 보관과 충전을 하나로 통합한 일상 속 오브제입니다. 보조 손잡이를 겸하는 배터리팩은 상황에 맞게 탈부착되며, 가벼운 단독 사용 시에는 전용 커버를 덮어 매끄러운 미니멀리즘을 유지합니다. 언제든 바로 꺼내 쓸 수 있는 직관적인 스테이션으로 작업의 문턱을 낮추고 일상에 여유를 더합니다.','告别笨重的工具箱，它是将收纳与充电合而为一的日常物件。兼作辅助手柄的电池组可按需拆装；轻便单独使用时，盖上专用护盖即可保持流畅简约的外形。随手可取的直观底座降低了作业门槛，为日常增添从容。']]]}
 ];
 const byId=Object.fromEntries(P.map(p=>[p.id,p]));
 const $=id=>document.getElementById(id);
@@ -331,7 +332,7 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const canHover=matchMedia('(hover:hover)').matches;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
-/* language: English unless the visitor picked another one, or the link has ?lang=ja or ?lang=ko */
+/* language: English unless the visitor picked another one, or the link has ?lang=ja, ?lang=ko or ?lang=zh */
 let L=0;
 {const code=c=>LANGS.findIndex(l=>l[0]===c);let i=code(new URLSearchParams(location.search).get('lang'));
  if(i<0)try{i=code(localStorage.getItem('lang'))}catch(e){}
@@ -440,7 +441,7 @@ if(canHover)strip.addEventListener('pointermove',e=>{
 strip.addEventListener('click',e=>{const b=e.target.closest('.fr');if(b){const i=[...strip.children].indexOf(b);if(i!==cur)setFrame(i,'smooth')}});
 function render(p,at){
   $('dt').textContent=p.t;$('dsub').textContent=p.sub[L];
-  $('dm').innerHTML=[['role',p.role],['year',[p.year,p.year,p.year]],...p.meta].map(([k,v])=>`<dt>${T[k][L]}</dt><dd>${tx(v)}</dd>`).join('');
+  $('dm').innerHTML=[['role',p.role],['year',LANGS.map(()=>p.year)],...p.meta].map(([k,v])=>`<dt>${T[k][L]}</dt><dd>${tx(v)}</dd>`).join('');
   $('dtxt').innerHTML=p.secs.map(([h,b])=>`<section class="sec"><h3 class="mono">${tx(h)}</h3><p>${tx(b)}</p></section>`).join('');
   // lazy images in a hidden container are never fetched, so phones and desktops each load one set
   strip.innerHTML=p.img.map(([w,h,c],i)=>`<button class="fr" type="button" style="--ar:${(w/h).toFixed(4)}" aria-label="${tx(c)}"><img loading="lazy" src="${src(p,i)}" alt=""></button>`).join('');
