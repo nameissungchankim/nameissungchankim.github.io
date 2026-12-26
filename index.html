@@ -71,6 +71,8 @@ h1,h2,h3{font-weight:500;letter-spacing:-.035em;line-height:1.02;text-wrap:balan
 .mc{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;margin-top:12px;align-items:baseline}
 .mc h3{font-size:clamp(22px,1.9vw,30px);line-height:1.15}
 .mc p{grid-column:1/-1;font-size:15px;line-height:1.45}
+.mc .ds{grid-column:1}
+.mc .yr{text-align:right;white-space:nowrap}
 .yr{font:500 13px/1.35 "Inter Tight",sans-serif;color:var(--grey);font-variant-numeric:tabular-nums}
 @media(hover:hover){a.m:hover .ph img{transform:scale(1.025)}}
 
@@ -277,7 +279,7 @@ const T={
  send:['Send','送信','보내기','发送'],via:['Delivered by email through FormSubmit.','FormSubmitを通じてメールで届きます。','FormSubmit을 통해 이메일로 전달됩니다.','通过 FormSubmit 以邮件形式送达。'],
  sending:['Sending…','送信中…','보내는 중…','发送中…'],fail:['Your message has not been delivered yet.','メッセージはまだ届いていません。','메시지가 아직 전달되지 않았습니다.','消息尚未送达。'],mailapp:['Send it from your mail app instead','メールアプリから送る','메일 앱으로 보내기','改用邮件应用发送'],
  sent:['Thank you. Your message has been sent.','ありがとうございます。メッセージを送信しました。','감사합니다. 메시지가 전송되었습니다.','谢谢，您的消息已发送。'],
- role:['Role','担当','역할','职责'],year:['Year','時期','시기','时间'],award:['Award','受賞','수상','奖项'],parts:['Parts','構成','구성','组成'],size:['Size','サイズ','크기','尺寸']
+ role:['Role','担当','역할','职责'],year:['Year','時期','시기','时间'],type:['Project','形態','형태','形式'],solo:['Individual','個人','개인','个人'],team:['Team','チーム','팀','团队'],award:['Award','受賞','수상','奖项'],parts:['Parts','構成','구성','组成'],size:['Size','サイズ','크기','尺寸']
 };
 const SKILLS=[['3D modelling and rendering','3Dモデリング・レンダリング','3D 모델링 및 렌더링','3D 建模与渲染'],['3D sculpting','3Dスカルプティング','3D 스컬프팅','3D 雕刻'],['Visualisation','ビジュアライゼーション','시각화','可视化'],['Sketching','スケッチ','스케치','手绘草图'],['Design research and trend analysis','デザインリサーチ・トレンド分析','디자인 리서치 및 트렌드 분석','设计调研与趋势分析'],['Animation production','アニメーション制作','애니메이션 제작','动画制作'],['Photography','写真撮影','사진 촬영','摄影']];
 const EXP=[
@@ -288,9 +290,10 @@ const EXP=[
  [['Gentle Monster exhibition project','Gentle Monster 展示プロジェクト','젠틀몬스터 전시 프로젝트','Gentle Monster 展览项目'],
   ["Helped make exhibition sculptures for Gentle Monster's headquarters in 2025, learning the brand's bold sense of form, its use of materials (CMF) and how sculptures are built.",'2025年、Gentle Monster社屋の展示造形物の制作に参加し、ブランドの大胆な造形感覚、素材（CMF）の活用法、造形物の制作方法を習得。','2025년 젠틀몬스터 사옥 전시 조형물 제작에 참여하며, 브랜드의 과감한 조형 감각과 소재(CMF) 활용법, 조형물 제작 방법 체득.','2025 年参与制作 Gentle Monster 总部的展览装置，学习了品牌大胆的造型语言、材质（CMF）运用以及装置的制作方法。']]
 ];
+/* by: 'solo' or 'team', shown under the year; leave out when unknown */
 /* img: [width, height, caption], every image is 4:3; the first image is the cover on the home page */
 const P=[
-{id:'pico-pod',t:'pico-pod',year:'2026.',
+{id:'pico-pod',t:'pico-pod',year:'2026.',by:'team',
  role:['Product design','プロダクトデザイン','제품 디자인','产品设计'],
  sub:['A 2-in-1 glucose monitor and insulin pump for children with diabetes','小児糖尿病患者のための、血糖測定器とインスリンポンプの2-in-1デバイス','소아 당뇨 환자를 위한 2-in-1 혈당 측정기 겸 인슐린 펌프','面向糖尿病儿童的二合一血糖监测仪与胰岛素泵'],
  img:[[2000,1500,['On the dock','ドックに置いた状態','도크에 올린 모습','置于底座上']],[2000,1500,['Body with patch','本体とパッチ','본체와 패치','主体与贴片']],[2000,1500,['Front','正面','앞면','正面']],[2000,1500,['Back','背面','뒷면','背面']],[2000,1500,['Side','側面','옆면','侧面']],[2000,1500,['Dock','ドック','도크','底座']],[2000,1500,['Cartridges','カートリッジ','카트리지','药盒']],[2000,1500,['Patches','パッチ','패치','贴片']]],
@@ -302,7 +305,7 @@ const P=[
   [['Pebble','小石のかたち','조약돌','鹅卵石'],['The design sets out to remove the intimidating feel of medical devices and give children a sense of calm. The round, smooth pebble motif looks soft and stays comfortable in the hand through frequent carrying and use. The aim is for using the device to become a natural part of the day, protecting both the body and the mind of the child.',
    '医療機器特有の威圧感を取り除き、子どもたちに安心感を与えることに集中しました。丸くなめらかな小石をモチーフにしたデザインは、見た目がやわらかいだけでなく、頻繁な持ち運びや使用でも心地よく手になじみます。機器を使うことが日常の自然な一部となり、子どもの体と心の両方の健康を守ることを目指しました。',
    '의료기기 특유의 위압감을 덜어내고, 아이들에게 정서적 안정감을 제공하는 데 집중했습니다. 둥글고 매끄러운 조약돌 모티브의 디자인은 시각적인 부드러움을 줄 뿐만 아니라, 잦은 휴대와 사용에도 편안한 그립감을 제공합니다. 기기를 사용하는 행위가 일상 속 자연스러운 과정이 되도록 유도하며, 아이들의 몸과 마음의 건강을 모두 보호하는 데 목적을 두었습니다.','设计着力于消除医疗器械特有的压迫感，给孩子带来情绪上的安定。圆润光滑的鹅卵石造型不仅在视觉上柔和，频繁携带和使用时握感也很舒适。目标是让使用设备成为日常中自然的一部分，同时守护孩子的身体与心灵健康。']]]},
-{id:'reviva',t:'Reviva',year:'2025.',
+{id:'reviva',t:'Reviva',year:'2025.',by:'solo',
  role:['Product design','プロダクトデザイン','제품 디자인','产品设计'],
  sub:['A cordless drill for home interior enthusiasts','ホームインテリア愛好家のためのコードレスドリル','홈 인테리어 애호가를 위한 무선 드릴','为家居装饰爱好者设计的无线电钻'],
  img:[[2000,1500,['Reviva drill','Reviva ドリル','Reviva 드릴','Reviva 电钻']],[2000,1500,['Chuck detail','チャックのディテール','척 디테일','夹头细节']],[2000,1500,['Side','側面','옆면','侧面']],[2000,1500,['Front','正面','앞면','正面']],[2000,1500,['Top','上面','윗면','顶面']],[2000,1500,['Storage and charging case','収納・充電ケース','보관 및 충전 케이스','收纳充电盒']]],
@@ -346,7 +349,7 @@ function draw(){
   $('dback').textContent=T.back[L];
   $('skills').innerHTML=SKILLS.map(s=>`<li>${tx(s)}</li>`).join('');
   $('exp').innerHTML=EXP.map(([h,b])=>`<div class="exp"><b>${tx(h)}</b><p>${tx(b)}</p></div>`).join('');
-  $('out').innerHTML=P.map((p,i)=>{const [w,h]=p.img[0];return `<a class="m" href="#p-${p.id}" style="--ar:${(w/h).toFixed(4)}"><div class="ph" style="aspect-ratio:${w}/${h}"><img src="${src(p,0,1)}" srcset="${srcset(p,0)}" sizes="(max-width:700px) 94vw, 56vw" alt="" width="${w}" height="${h}"${i>1?' loading="lazy"':''}></div><div class="mc"><h3>${esc(p.t)}</h3><span class="yr">${p.year}</span><p>${tx(p.sub)}</p><p class="grey">${T.role[L]}: ${tx(p.role)}</p></div></a>`}).join('');
+  $('out').innerHTML=P.map((p,i)=>{const [w,h]=p.img[0];return `<a class="m" href="#p-${p.id}" style="--ar:${(w/h).toFixed(4)}"><div class="ph" style="aspect-ratio:${w}/${h}"><img src="${src(p,0,1)}" srcset="${srcset(p,0)}" sizes="(max-width:700px) 94vw, 56vw" alt="" width="${w}" height="${h}"${i>1?' loading="lazy"':''}></div><div class="mc"><h3>${esc(p.t)}</h3><span class="yr">${p.year}</span><p class="ds">${tx(p.sub)}</p><span class="yr">${p.by?T[p.by][L]:''}</span><p class="grey">${T.role[L]}: ${tx(p.role)}</p></div></a>`}).join('');
 }
 function langMenu(box,on){box.querySelector('.lm').hidden=!on;box.querySelector('.lt').setAttribute('aria-expanded',on)}
 const langOpen=()=>[...document.querySelectorAll('.lang')].find(b=>!b.querySelector('.lm').hidden);
@@ -438,7 +441,7 @@ if(canHover)strip.addEventListener('pointermove',e=>{
 strip.addEventListener('click',e=>{const b=e.target.closest('.fr');if(b){const i=[...strip.children].indexOf(b);if(i!==cur)setFrame(i,'smooth')}});
 function render(p,at){
   $('dt').textContent=p.t;$('dsub').textContent=p.sub[L];
-  $('dm').innerHTML=[['role',p.role],['year',LANGS.map(()=>p.year)],...p.meta].map(([k,v])=>`<dt>${T[k][L]}</dt><dd>${tx(v)}</dd>`).join('');
+  $('dm').innerHTML=[['role',p.role],['year',LANGS.map(()=>p.year)],...(p.by?[['type',T[p.by]]]:[]),...p.meta].map(([k,v])=>`<dt>${T[k][L]}</dt><dd>${tx(v)}</dd>`).join('');
   $('dtxt').innerHTML=p.secs.map(([h,b])=>`<section class="sec"><h3 class="mono">${tx(h)}</h3><p>${tx(b)}</p></section>`).join('');
   // lazy images in a hidden container are never fetched, so phones and desktops each load one set
   strip.innerHTML=p.img.map(([w,h,c],i)=>`<button class="fr" type="button" style="--ar:${(w/h).toFixed(4)}" aria-label="${tx(c)}"><img loading="lazy" src="${src(p,i)}" alt=""></button>`).join('');
