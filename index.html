@@ -589,7 +589,7 @@ draw();tab();bar();route(true);
 /* the row starts even, then the first project opens */
 /* metal greeting; without WebGL the plain heading stays */
 let metal=null;
-if(document.createElement('canvas').getContext('webgl2'))import('./metal.js?v=1').then(m=>{metal=m}).catch(()=>{});
+if(document.createElement('canvas').getContext('webgl2'))import('./metal.js?v=2').then(m=>{metal=m}).catch(()=>{});
 setTimeout(()=>{started=true;pick(cov)},reduce||open?0:450);
 }
 </script>
