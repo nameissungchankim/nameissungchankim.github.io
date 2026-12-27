@@ -16,7 +16,7 @@
 <style>
 /* Quiet Swiss studio site: warm paper, black type, renders carry the colour.
    Home shows one cover per project; every other image lives inside the project. */
-:root{color-scheme:light;--bg:#f1f0ec;--ink:#111;--grey:#6f6e69;--box:#e4e3de;--line:rgba(17,17,17,.14);
+:root{color-scheme:light;--bg:#f1f0ec;--ink:#111;--grey:#6f6e69;--box:#e4e3de;--line:rgba(17,17,17,.14);--soft:#8b8a85;
   --pad:max(3.2vw,16px,env(safe-area-inset-left),env(safe-area-inset-right));--cjk:"Pretendard Variable",Pretendard}
 :root:lang(ja){--cjk:"Noto Sans JP","Pretendard Variable"}
 :root:lang(zh){--cjk:"Noto Sans SC","Pretendard Variable"}
@@ -30,7 +30,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 a,button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 :focus-visible{outline:1px solid var(--ink);outline-offset:3px}
 [hidden]{display:none!important}
-.mono{font:500 13px/1.35 Inter,var(--cjk),sans-serif;text-transform:uppercase;letter-spacing:.03em}
+.mono{font:500 15px/1.35 Inter,var(--cjk),sans-serif;letter-spacing:-.01em}
 .u{text-decoration:underline;text-underline-offset:.18em;text-decoration-thickness:1px}
 .u:hover{text-decoration-thickness:2px}
 .grey{color:var(--grey)}
@@ -56,43 +56,82 @@ h1,h2,h3{font-weight:500;letter-spacing:-.035em;line-height:1.02;text-wrap:balan
 .lm button[aria-pressed=true]{color:var(--ink);font-weight:600}
 
 /* intro */
-.hero{padding:clamp(28px,5vw,72px) var(--pad) clamp(36px,5vw,72px)}
-.hero h1{font-size:clamp(52px,9.5vw,156px);letter-spacing:-.055em;line-height:.94}
-:root:is(:lang(ja),:lang(ko),:lang(zh)) .hero h1{font-size:clamp(38px,7.4vw,120px);line-height:1.12;white-space:pre-line}
-.lede{font-size:clamp(18px,1.7vw,24px);line-height:1.35;letter-spacing:-.015em;max-width:28em;margin-top:clamp(16px,2vw,28px)}
+.hero{display:grid;gap:16px 32px;align-items:end;padding:clamp(16px,3.2svh,40px) var(--pad) clamp(32px,7svh,84px)}
+.hero h1{font-size:clamp(52px,8.4vw,168px);letter-spacing:-.06em;line-height:.95;margin-left:-.05em}
+:root:is(:lang(ko),:lang(zh)) .hero h1{font-size:clamp(40px,6.3vw,126px);line-height:1.1;margin-left:0}
+:root:lang(ja) .hero h1{font-size:clamp(34px,4.8vw,96px);line-height:1.15;margin-left:0}
+.lede{font-size:clamp(17px,1.4vw,24px);line-height:1.3;letter-spacing:-.02em;padding-bottom:.45em}
+
+@media(min-width:1101px){.hero{grid-template-columns:minmax(0,1fr) minmax(0,16em)}}
+@media(max-width:1100px){.lede{padding:0;max-width:30em}}
 
 .cover{display:none}
 
-/* works: one cover each */
-.works{padding:0 var(--pad) clamp(64px,9vw,140px)}
-.whead{display:flex;justify-content:space-between;align-items:baseline;gap:16px;border-top:1px solid var(--ink);padding-top:12px;margin-bottom:18px}
-.whead h2{font-size:clamp(26px,2.6vw,40px)}
-.jrow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 14px}
-@media(min-width:901px){.jrow{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}} /* every project in one row */
+/* works: one cover each. Wide screens keep every project in one row and the picked one opens up;
+   the same list can be read as an index */
+.works{padding:0 var(--pad) clamp(72px,10vw,160px)}
+.whead{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:44px;margin-bottom:6px}
+.whead h2{font-size:17px;line-height:1.35;letter-spacing:-.015em}
+.whead sup{font-size:.72em;line-height:0;margin-left:.25em;font-variant-numeric:tabular-nums}
+.vw{display:flex;align-items:center;font-size:17px;font-weight:500;letter-spacing:-.015em}
+.vw b{font-weight:inherit}
+.vw span{margin-right:1.2em}
+.vw button{min-height:44px;color:var(--soft);transition:color .2s}
+.vw button+button{padding-left:.3em}
+.vw button[aria-pressed=true],.vw button:hover{color:var(--ink)}
+.jrow{display:grid;gap:44px}
 .m{display:block;min-width:0}
-.ph{position:relative;background:var(--box);overflow:hidden}
-.ph img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
-.mc{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;margin-top:12px;align-items:baseline}
+.ph{position:relative;aspect-ratio:4/3;background:var(--box);overflow:hidden}
+.ph img{width:100%;height:100%;object-fit:cover}
+.mc{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;margin-top:12px;padding-right:14px;align-items:baseline}
 .lg{display:inline-block;height:.52em;width:auto;aspect-ratio:1189/126;vertical-align:baseline;overflow:visible}
-.mc h3{font-size:clamp(22px,1.9vw,30px);line-height:1.15}
-.mc p{grid-column:1/-1;font-size:15px;line-height:1.45}
+.mc h3{font-size:clamp(21px,1.7vw,30px);line-height:1.15}
+.mc p{grid-column:1/-1;font-size:15px;line-height:1.4;letter-spacing:-.005em}
 .mc .ds{grid-column:1}
 .mc .yr{text-align:right;white-space:nowrap}
-.yr{font:500 13px/1.35 Inter,var(--cjk),sans-serif;color:var(--grey);font-variant-numeric:tabular-nums}
-@media(hover:hover){a.m:hover .ph img{transform:scale(1.025)}}
+.yr{font:500 14px/1.4 Inter,var(--cjk),sans-serif;color:var(--grey);font-variant-numeric:tabular-nums}
+@media(min-width:701px){
+.works{--w:calc(100vw - 2*var(--pad) - var(--sb,0px));--g:4px;--aw:clamp(var(--w)*.34,48svh*4/3,var(--w)*.4);--sw:calc((var(--w) - var(--aw) - (var(--n) - 1)*var(--g))/(var(--n) - 1))}
+.jrow{display:flex;gap:var(--g)}
+.jrow .m{flex:none;width:var(--sw);transition:width .7s cubic-bezier(.2,.7,.2,1)}
+.jrow .m.on{width:var(--aw)}
+.jrow:not(:has(.on)) .m{width:calc((var(--w) - (var(--n) - 1)*var(--g))/var(--n))}
+.pw{display:flex;align-items:flex-end;height:calc(var(--aw)*.75)}
+.pw .ph{width:100%}
+.mc{width:var(--sw)} /* captions keep their width, so no line ever reflows */
+}
+@media(min-width:701px) and (max-width:1100px){.jrow .mc{grid-template-columns:minmax(0,1fr)}.jrow .mc .yr{text-align:left}.mc .ds,.mc .grey{order:1}.mc .ds{margin-top:6px}}
+@media(min-width:1101px) and (max-width:1300px){.mc h3{grid-row:1/3}.mc .yr{grid-column:2}.mc .ds{grid-column:1/-1;grid-row:3}}
+/* index */
+.ix{display:none;grid-template-columns:minmax(0,5fr) minmax(0,9fr);gap:0 32px;align-items:start}
+.stk{position:relative;display:block;aspect-ratio:4/3;background:var(--box);overflow:hidden}
+.stk img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .45s}
+.stk img.on{opacity:1}
+.ix ul{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.ix li{border-bottom:1px solid var(--line)}
+.ix a{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,5fr) minmax(0,3fr) 5.5em 2.6em;gap:4px 18px;align-items:baseline;padding:clamp(14px,1.5vw,24px) 0;font-size:15px;line-height:1.4;color:var(--grey);transition:color .25s}
+.ix h3{font-size:clamp(26px,3vw,52px);line-height:1.1;letter-spacing:-.045em}
+.ix .y{text-align:right;font-variant-numeric:tabular-nums}
+.ix a.on{color:var(--ink)}
+@media(min-width:701px){
+[data-view=index] .ix{display:grid}
+[data-view=index] .jrow{display:none}
+}
+@media(max-width:1200px){.ix a{grid-template-columns:minmax(0,1fr) 5.5em 2.6em}.ix a>:nth-child(2){grid-column:1;grid-row:2}.ix a>:nth-child(3){grid-column:1;grid-row:3}}
 
 /* about */
-.about{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);gap:24px;padding:clamp(64px,9vw,140px) var(--pad);border-top:1px solid var(--line)}
-.big{font-size:clamp(22px,2.7vw,40px);line-height:1.25;letter-spacing:-.025em;max-width:28em;margin-bottom:clamp(36px,4vw,60px)}
+.about{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);gap:24px;padding:clamp(64px,9vw,140px) var(--pad)}
+.big{font-size:clamp(24px,3.5vw,60px);line-height:1.12;letter-spacing:-.04em;margin-bottom:clamp(48px,6vw,100px);text-wrap:pretty}
+:root:is(:lang(ja),:lang(ko),:lang(zh)) .big{font-size:clamp(22px,3vw,52px);line-height:1.32;letter-spacing:-.03em}
 .cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px 28px;font-size:15px}
-.cols h3{margin:0 0 10px;font-weight:500;letter-spacing:.03em;line-height:1.35}
+.cols h3{margin:0 0 10px;font-weight:500;letter-spacing:-.01em;line-height:1.35}
 .exp{margin-bottom:20px}
 .exp b{display:block;font-weight:500;font-size:16px}
 .edu{margin-bottom:28px}
 .cols ul{list-style:none;margin:0;padding:0}
 
 /* contact */
-footer{padding:clamp(56px,7vw,110px) var(--pad) max(18px,env(safe-area-inset-bottom));border-top:1px solid var(--line)}
+footer{padding:clamp(56px,7vw,110px) var(--pad) max(18px,env(safe-area-inset-bottom))}
 .ct{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px clamp(32px,6vw,110px)}
 .ct h2{font-size:clamp(40px,5.4vw,84px);letter-spacing:-.045em;margin-bottom:clamp(24px,3vw,44px)}
 .ways{border-top:1px solid var(--ink)}
@@ -130,7 +169,7 @@ footer{padding:clamp(56px,7vw,110px) var(--pad) max(18px,env(safe-area-inset-bot
 .dhead h2{font-size:clamp(44px,6vw,96px);letter-spacing:-.05em}
 .sub{margin-top:10px;font-size:clamp(18px,1.6vw,23px);letter-spacing:-.015em;line-height:1.35;color:var(--grey);max-width:30em}
 .dcap{min-height:1.35em}
-.strip{display:flex;align-items:center;gap:10px;overflow-x:auto;overflow-y:hidden;height:var(--lg);padding:0 var(--pad);scrollbar-width:none;--sm:clamp(72px,11vh,120px);--lg:clamp(260px,56vh,620px);--mw:56vw}
+.strip{display:flex;align-items:center;gap:4px;overflow-x:auto;overflow-y:hidden;height:var(--lg);padding:0 var(--pad);scrollbar-width:none;--sm:clamp(72px,11vh,120px);--lg:clamp(260px,56vh,620px);--mw:56vw}
 .strip::-webkit-scrollbar{display:none}
 .fr{flex:none;height:var(--sm);aspect-ratio:var(--ar);overflow:hidden;background:var(--box);transition:height .5s cubic-bezier(.2,.7,.2,1)}
 .fr.on{height:min(var(--lg),calc(var(--mw) / var(--ar)))}
@@ -144,8 +183,9 @@ footer{padding:clamp(56px,7vw,110px) var(--pad) max(18px,env(safe-area-inset-bot
 .dl dd{margin:0}
 .dtxt{font-size:17px;line-height:1.6;columns:2 300px;column-gap:36px}
 .sec{break-inside:avoid;margin-bottom:26px}
-.sec h3{margin:0 0 6px;font-weight:500;letter-spacing:.03em;line-height:1.35}
-.dnav{padding:8px var(--pad) max(40px,env(safe-area-inset-bottom));font-size:clamp(18px,1.6vw,22px)}
+.sec h3{margin:0 0 6px;font-weight:500;letter-spacing:-.01em;line-height:1.35}
+.dnav{padding:8px var(--pad) max(40px,env(safe-area-inset-bottom));font-size:clamp(28px,4vw,64px);font-weight:500;letter-spacing:-.045em;line-height:1.1}
+.dnav .u{text-decoration-thickness:.04em;text-underline-offset:.14em}
 .dnav a{display:inline-block;padding:12px 0}
 
 @media(max-width:900px){
@@ -160,14 +200,16 @@ html{scroll-padding-top:100px}
 .hero{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%)}
 .logo{font-size:25px;line-height:1.2}
 .cover{display:flex;flex-direction:column;min-height:calc(100vh - 92px);min-height:calc(100svh - 92px);padding:14px var(--pad) 18px}
-.cph{position:relative;display:block;flex:none;aspect-ratio:4/3;min-height:150px;max-height:calc(100svh - 308px - 20.4vw);background:var(--box);overflow:hidden}
-.cph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .7s}
-.cph img.on{opacity:1}
+.cph{flex:none;min-height:150px;max-height:calc(100svh - 308px - 20.4vw);}
+.cph img{transition-duration:.7s}
 .cls{align-self:flex-end;width:38%;min-width:128px;list-style:none;margin:14px 0 0;padding:0}
-.cls button{display:block;width:100%;min-height:36px;text-align:left;font-size:20px;line-height:1.3;letter-spacing:-.025em;color:#8b8a85;transition:color .3s}
-.cls button[aria-pressed=true]{color:var(--ink)}
+.cls button{display:block;width:100%;min-height:36px;text-align:left;font-size:20px;line-height:1.3;letter-spacing:-.025em;color:var(--soft);transition:color .3s}
+.cls button.on{color:var(--ink)}
 .cover .word{font-size:21.4vw;line-height:.95;margin:auto 0 0;padding-top:24px}
-.jrow{grid-template-columns:minmax(0,1fr);gap:40px}
+.vw{display:none}
+.whead{margin-bottom:12px}
+.whead h2{font-size:26px;letter-spacing:-.035em}
+.mc{padding-right:0}
 
 .mc p{font-size:16px}
 .cols{grid-template-columns:minmax(0,1fr)}
@@ -177,14 +219,14 @@ html{scroll-padding-top:100px}
 .top nav{gap:0}
 .top nav a[aria-current]{color:var(--ink);box-shadow:inset 0 -2px 0 var(--ink);text-decoration:none}
 body:not([data-tab=work]) :is(.cover,.hero,.works),body:not([data-tab=about]) .about,body:not([data-tab=contact]) footer{display:none}
-.about,footer{border-top:0;padding-top:36px}
+.about,footer{padding-top:36px}
 .about>h2{display:none}
 .works{padding-bottom:56px}
 .word{margin-top:64px}
 .fm .u{display:none}
 /* phones: every image in the page flow, nothing to tap or swipe */
 .strip,.hint,.dcap{display:none}
-.stack{display:grid;gap:8px;padding:0 var(--pad)}
+.stack{display:grid;gap:4px;padding:0 var(--pad)}
 .stack img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;background:var(--box)}
 .dtop{padding-block:4px}
 .dtop .logo{display:none}
@@ -192,7 +234,7 @@ body:not([data-tab=work]) :is(.cover,.hero,.works),body:not([data-tab=about]) .a
 .dtxt{columns:auto}
 .dl,.dtxt{font-size:16px}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.fr,.ph img,.cph img{transition:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.fr,.m,.stk img{transition:none!important}}
 </style>
 </head>
 <body>
@@ -206,7 +248,7 @@ body:not([data-tab=work]) :is(.cover,.hero,.works),body:not([data-tab=about]) .a
 <main>
 <!-- phones only: first screen with one render, the project list and the big name -->
 <section class="cover" id="cover">
-  <a class="cph" id="cph" href="#work"></a>
+  <a class="cph stk" id="cph" href="#work"></a>
   <ul class="cls" id="cls"></ul>
   <div class="word" aria-hidden="true">Sungchan<sup>*</sup></div>
 </section>
@@ -216,8 +258,9 @@ body:not([data-tab=work]) :is(.cover,.hero,.works),body:not([data-tab=about]) .a
 </section>
 
 <section class="works" id="work">
-  <div class="whead"><h2 data-t="works"></h2><span class="mono grey" id="cnt"></span></div>
+  <div class="whead"><h2><span data-t="works"></span><sup id="cnt"></sup></h2><div class="vw" id="vw" role="group"><span data-t="view"></span><button type="button" data-v="row"><b data-t="row"></b>,</button><button type="button" data-v="index" data-t="index"></button></div></div>
   <div class="jrow" id="out"></div>
+  <div class="ix"><div class="stk" id="ixp"></div><ul id="ix"></ul></div>
 </section>
 
 <section class="about" id="about">
@@ -279,9 +322,9 @@ body:not([data-tab=work]) :is(.cover,.hero,.works),body:not([data-tab=about]) .a
 const LANGS=[['en','English'],['ja','日本語'],['ko','한국어'],['zh','简体中文']];
 const T={
  work:['Work','作品','작업','作品'],about:['About','プロフィール','소개','关于'],contact:['Contact','連絡先','연락처','联系'],
- hello:["Hello! I'm Sungchan.",'こんにちは、\nソンチャンです。','안녕하세요,\n김성찬입니다.','你好，\n我是 Sungchan。'],
+ hello:["Hello! I'm Sungchan.",'こんにちは、ソンチャンです。','안녕하세요, 김성찬입니다.','你好，我是 Sungchan。'],
  lede:['An industrial designer who solves familiar problems in unfamiliar ways.','見慣れた問題を、見慣れない方法で解決するインダストリアルデザイナーです。','익숙한 문제를 낯선 방식으로 해결하는 산업디자이너입니다.','以陌生的方式解决熟悉问题的工业设计师。'],
- works:['Selected works','主な作品','주요 작업','精选作品'],
+ works:['Selected works','主な作品','주요 작업','精选作品'],view:['View','表示','보기','视图'],row:['Row','一列','한 줄','一行'],index:['Index','一覧','목록','列表'],
  bio:["I'm an industrial designer who solves familiar problems in unfamiliar ways. Curiosity and exploring many cultures have widened how I see, and sometimes I dig into niche corners to look at a problem from an angle others don't.",
   '見慣れた問題を見慣れない方法で解決するインダストリアルデザイナーです。好奇心とさまざまな文化の探求を通して視野を広げ、ときにはマイナーな領域まで掘り下げて、これまでとは違う角度から問題を見つめています。',
   '저는 익숙한 문제를 낯선 방식으로 해결하는 산업디자이너입니다. 호기심과 다양한 문화적 탐색을 통해 시선을 확장해왔고, 때로는 마이너한 영역까지 파고들며 기존과 다른 각도에서 문제를 바라봅니다.','我是一名工业设计师，以陌生的方式解决熟悉的问题。好奇心与对多元文化的探索不断拓宽我的视野，有时我也会深入小众领域，从与以往不同的角度看待问题。'],
@@ -298,7 +341,7 @@ const T={
  send:['Send','送信','보내기','发送'],via:['Delivered by email through FormSubmit.','FormSubmitを通じてメールで届きます。','FormSubmit을 통해 이메일로 전달됩니다.','通过 FormSubmit 以邮件形式送达。'],
  sending:['Sending…','送信中…','보내는 중…','发送中…'],fail:['Your message has not been delivered yet.','メッセージはまだ届いていません。','메시지가 아직 전달되지 않았습니다.','消息尚未送达。'],mailapp:['Send it from your mail app instead','メールアプリから送る','메일 앱으로 보내기','改用邮件应用发送'],
  sent:['Thank you. Your message has been sent.','ありがとうございます。メッセージを送信しました。','감사합니다. 메시지가 전송되었습니다.','谢谢，您的消息已发送。'],
- role:['Role','担当','역할','职责'],year:['Year','時期','시기','时间'],type:['Project','形態','형태','形式'],solo:['Individual','個人','개인','个人'],team:['Team','チーム','팀','团队'],team2:['Team of 2','2人チーム','2인 팀','2人团队'],award:['Award','受賞','수상','奖项'],parts:['Parts','構成','구성','组成'],size:['Size','サイズ','크기','尺寸']
+ role:['Role','担当','역할','职责'],year:['Year','時期','시기','时间'],type:['Project','形態','형태','形式'],solo:['Individual','個人','개인','个人'],team:['Team','チーム','팀','团队'],award:['Award','受賞','수상','奖项'],parts:['Parts','構成','구성','组成'],size:['Size','サイズ','크기','尺寸']
 };
 const SKILLS=[['3D modelling and rendering','3Dモデリング・レンダリング','3D 모델링 및 렌더링','3D 建模与渲染'],['3D sculpting','3Dスカルプティング','3D 스컬프팅','3D 雕刻'],['Visualisation','ビジュアライゼーション','시각화','可视化'],['Sketching','スケッチ','스케치','手绘草图'],['Design research and trend analysis','デザインリサーチ・トレンド分析','디자인 리서치 및 트렌드 분석','设计调研与趋势分析'],['Animation production','アニメーション制作','애니메이션 제작','动画制作'],['Photography','写真撮影','사진 촬영','摄影']];
 const EXP=[
@@ -309,12 +352,12 @@ const EXP=[
  [['Gentle Monster exhibition project','Gentle Monster 展示プロジェクト','젠틀몬스터 전시 프로젝트','Gentle Monster 展览项目'],
   ["Helped make exhibition sculptures for Gentle Monster's headquarters in 2025, learning the brand's bold sense of form, its use of materials (CMF) and how sculptures are built.",'2025年、Gentle Monster社屋の展示造形物の制作に参加し、ブランドの大胆な造形感覚、素材（CMF）の活用法、造形物の制作方法を習得。','2025년 젠틀몬스터 사옥 전시 조형물 제작에 참여하며, 브랜드의 과감한 조형 감각과 소재(CMF) 활용법, 조형물 제작 방법 체득.','2025 年参与制作 Gentle Monster 总部的展览装置，学习了品牌大胆的造型语言、材质（CMF）运用以及装置的制作方法。']]
 ];
-/* by: 'solo', 'team' or 'team2', shown under the year; leave out when unknown */
+/* by: 'solo' or 'team', shown under the year; leave out when unknown */
 /* img: [width, height, caption], every image is 4:3; the first image is the cover on the home page */
 /* osmium letter logo, from the Figma file */
 const LOGO='<svg class="lg" viewBox="0 0 1189 126" role="img" aria-label="osmium"><path fill="currentColor" d="M33.5 20.7C33.1 20.7 32.8 20.8 32.5 21.1L31.2 22.4C30.9 22.7 30.7 23.1 30.7 23.5V103.6C30.7 104.5 31.4 105.1 32.2 105.1H136.7C137.1 105.1 137.5 105 137.8 104.7L139.1 103.4C139.4 103.2 139.5 102.8 139.5 102.3V22.2C139.5 21.4 138.8 20.7 138 20.7H33.5ZM170.2 77.9C170.2 78.3 170 78.7 169.7 79L118.8 125.4C118.6 125.7 118.2 125.8 117.8 125.8H32.2C31.4 125.8 30.7 125.1 30.7 124.3V106.9C30.7 106 30 105.3 29.2 105.3H1.5C0.7 105.3 0 104.6 0 103.8V47.9C0 47.5 0.2 47.1 0.5 46.8L51.4 0.4C51.7 0.1 52 0 52.4 0H138C138.8 0 139.5 0.7 139.5 1.5V19C139.5 19.8 140.2 20.5 141.1 20.5H168.7C169.5 20.5 170.2 21.2 170.2 22V77.9ZM345 0C345.9 0 346.6 0.7 346.6 1.5L346.4 20.1C346.4 20.9 345.7 21.6 344.8 21.6H230.8C230.4 21.6 230 21.7 229.7 22L228.4 23.3C228.1 23.6 227.9 24 227.9 24.4V59.9C227.9 60.8 228.6 61.5 229.5 61.5H354.9C355.7 61.5 356.4 62.2 356.4 63V100C356.4 100.9 355.7 101.6 354.9 101.6H329.8C329.4 101.6 329 101.7 328.7 102L304 125.4C303.8 125.7 303.4 125.8 303 125.8H209.1C208.2 125.8 207.6 125.1 207.6 124.3V105.8C207.6 104.9 208.2 104.2 209.1 104.2H323.1C323.5 104.2 323.9 104.1 324.2 103.8L325.5 102.5C325.8 102.3 326 101.9 326 101.4V65.3C326 64.5 325.3 63.8 324.4 63.8H198.8C197.9 63.8 197.2 63.1 197.2 62.3V25.8C197.2 24.9 197.9 24.3 198.8 24.3H224.1C224.5 24.3 224.9 24.1 225.2 23.8L249.9 0.4C250.1 0.2 250.5 0 250.9 0H345ZM389.8 125.8C388.9 125.8 388.2 125.1 388.2 124.3V0.7C388.2 0.3 388.6 0 388.9 0C389.1 0 389.3 0.1 389.4 0.2L416.4 27.1C417 27.7 418 27.7 418.6 27.1L444.3 0.5C444.6 0.2 445 0 445.4 0H500.7C501.5 0 502.2 0.7 502.2 1.5V19.7C502.2 20.5 502.9 21.2 503.8 21.2H531.8C532.2 21.2 532.6 21 532.9 20.8L553.1 0.5C553.4 0.2 553.8 0 554.2 0H609.5C610.4 0 611 0.7 611 1.5V20C611 20.9 611.7 21.6 612.6 21.6H640.2C641.1 21.6 641.7 22.3 641.7 23.1V124.3C641.7 125.1 641.1 125.8 640.2 125.8H612.6C611.7 125.8 611 125.1 611 124.3V23.3C611 22.4 610.4 21.7 609.5 21.7H534.5C533.6 21.7 532.9 22.4 532.9 23.3V124.3C532.9 125.1 532.2 125.8 531.4 125.8H503.8C502.9 125.8 502.2 125.1 502.2 124.3V23.3C502.2 22.4 501.5 21.7 500.7 21.7H427.9C427.5 21.7 427.1 21.9 426.9 22.2L419.4 29.4C419.1 29.7 419 30.1 419 30.5V124.3C419 125.1 418.3 125.8 417.4 125.8H389.8ZM705.6 124.3C705.6 125.1 704.9 125.8 704.1 125.8H676.4C675.6 125.8 674.9 125.1 674.9 124.3V43.1C674.9 42.6 675.2 42.1 675.7 41.8L702.3 27C702.8 26.8 703.1 26.3 703.1 25.7V22.2C703.1 21.4 702.4 20.7 701.6 20.7H676.4C675.6 20.7 674.9 20 674.9 19.1V1.5C674.9 0.7 675.6 0 676.4 0H704.1C704.9 0 705.6 0.7 705.6 1.5V124.3ZM899.3 0C900.1 0 900.8 0.7 900.8 1.5V125.1C900.8 125.5 900.5 125.8 900.1 125.8C899.9 125.8 899.8 125.7 899.6 125.6L872.7 98.9C872.1 98.3 871.1 98.3 870.5 98.9L844.8 125.4C844.5 125.7 844.1 125.8 843.7 125.8H769.7C768.9 125.8 768.2 125.1 768.2 124.3V106.3C768.2 105.5 767.5 104.8 766.6 104.8H739C738.1 104.8 737.5 104.1 737.5 103.3V1.5C737.5 0.7 738.1 0 739 0H766.6C767.5 0 768.2 0.7 768.2 1.5V102.7C768.2 103.6 768.9 104.2 769.7 104.2H861.1C861.5 104.2 861.9 104.1 862.2 103.8L869.7 96.4C869.9 96.1 870.1 95.8 870.1 95.3V1.5C870.1 0.7 870.8 0 871.6 0H899.3ZM936.7 125.8C935.9 125.8 935.2 125.1 935.2 124.3V0.7C935.2 0.3 935.5 0 935.9 0C936.1 0 936.2 0.1 936.4 0.2L963.3 27.1C963.9 27.7 964.9 27.7 965.5 27.1L991.2 0.5C991.5 0.2 991.9 0 992.3 0H1047.6C1048.5 0 1049.2 0.7 1049.2 1.5V19.7C1049.2 20.5 1049.8 21.2 1050.7 21.2H1078.7C1079.1 21.2 1079.5 21 1079.8 20.8L1100 0.5C1100.3 0.2 1100.7 0 1101.1 0H1156.5C1157.3 0 1158 0.7 1158 1.5V20C1158 20.9 1158.7 21.6 1159.5 21.6H1187.2C1188 21.6 1188.7 22.3 1188.7 23.1V124.3C1188.7 125.1 1188 125.8 1187.2 125.8H1159.5C1158.7 125.8 1158 125.1 1158 124.3V23.3C1158 22.4 1157.3 21.7 1156.5 21.7H1081.4C1080.5 21.7 1079.9 22.4 1079.9 23.3V124.3C1079.9 125.1 1079.2 125.8 1078.3 125.8H1050.7C1049.8 125.8 1049.2 125.1 1049.2 124.3V23.3C1049.2 22.4 1048.5 21.7 1047.6 21.7H974.9C974.5 21.7 974.1 21.9 973.8 22.2L966.4 29.4C966.1 29.7 965.9 30.1 965.9 30.5V124.3C965.9 125.1 965.2 125.8 964.4 125.8H936.7Z"/></svg>';
 const P=[
-{id:'pico-pod',t:'pico-pod',year:'2026.',by:'team',
+{id:'pico-pod',t:'pico-pod',year:'2026',by:'team',
  role:['Product design','プロダクトデザイン','제품 디자인','产品设计'],
  sub:['A 2-in-1 glucose monitor and insulin pump for children with diabetes','小児糖尿病患者のための、血糖測定器とインスリンポンプの2-in-1デバイス','소아 당뇨 환자를 위한 2-in-1 혈당 측정기 겸 인슐린 펌프','面向糖尿病儿童的二合一血糖监测仪与胰岛素泵'],
  img:[[2000,1500,['On the dock','ドックに置いた状態','도크에 올린 모습','置于底座上']],[2000,1500,['Body with patch','本体とパッチ','본체와 패치','主体与贴片']],[2000,1500,['Front','正面','앞면','正面']],[2000,1500,['Back','背面','뒷면','背面']],[2000,1500,['Side','側面','옆면','侧面']],[2000,1500,['Dock','ドック','도크','底座']],[2000,1500,['Cartridges','カートリッジ','카트리지','药盒']],[2000,1500,['Patches','パッチ','패치','贴片']]],
@@ -326,7 +369,7 @@ const P=[
   [['Pebble','小石のかたち','조약돌','鹅卵石'],['The design sets out to remove the intimidating feel of medical devices and give children a sense of calm. The round, smooth pebble motif looks soft and stays comfortable in the hand through frequent carrying and use. The aim is for using the device to become a natural part of the day, protecting both the body and the mind of the child.',
    '医療機器特有の威圧感を取り除き、子どもたちに安心感を与えることに集中しました。丸くなめらかな小石をモチーフにしたデザインは、見た目がやわらかいだけでなく、頻繁な持ち運びや使用でも心地よく手になじみます。機器を使うことが日常の自然な一部となり、子どもの体と心の両方の健康を守ることを目指しました。',
    '의료기기 특유의 위압감을 덜어내고, 아이들에게 정서적 안정감을 제공하는 데 집중했습니다. 둥글고 매끄러운 조약돌 모티브의 디자인은 시각적인 부드러움을 줄 뿐만 아니라, 잦은 휴대와 사용에도 편안한 그립감을 제공합니다. 기기를 사용하는 행위가 일상 속 자연스러운 과정이 되도록 유도하며, 아이들의 몸과 마음의 건강을 모두 보호하는 데 목적을 두었습니다.','设计着力于消除医疗器械特有的压迫感，给孩子带来情绪上的安定。圆润光滑的鹅卵石造型不仅在视觉上柔和，频繁携带和使用时握感也很舒适。目标是让使用设备成为日常中自然的一部分，同时守护孩子的身体与心灵健康。']]]},
-{id:'osmium',t:'osmium',logo:LOGO,year:'2026.',by:'solo',
+{id:'osmium',t:'osmium',logo:LOGO,year:'2026',by:'solo',
  role:['Brand and product design','ブランド・プロダクトデザイン','브랜드·제품 디자인','品牌与产品设计'],
  sub:['A keyboard and desk accessory brand','キーボードとデスクアクセサリーのブランド','키보드 & 데스크 액세서리 브랜드','键盘与桌面配件品牌'],
  img:[[2000,1500,['Exploded view','分解図','분해도','分解图']],[2000,1500,['Rear view','背面','뒷모습','背面']],[2000,1500,['Top','上面','윗면','顶面']],[2000,1500,['Front','正面','앞면','正面']],[2000,1500,['In space','空間での姿','공간 속 모습','空间中的样子']],[2000,1500,['Parts','構成パーツ','구성 부품','组成部件']],[2000,1500,['Deskmat','デスクマット','데스크매트','桌垫']],[2000,1500,['Symbol','シンボル','심볼','标志']]],
@@ -340,7 +383,7 @@ const P=[
    '手に触れるものが、そのままモノの素材です。ブルータリズムに由来する同じ造形言語がキーボード、リストレスト、デスクマットへとつながり、デスク全体がひとつのファミリーに見えます。',
    '손에 닿는 것이 곧 그 물건의 재료입니다. 브루탈리즘에서 가져온 같은 조형 언어가 키보드, 손목 받침, 데스크매트로 이어져 책상 전체가 하나의 가족으로 읽힙니다.',
    '手所触及的，正是物件本身的材料。源自粗野主义的同一种造型语言贯穿键盘、腕托与桌垫，让整张桌面宛如一个家族。']]]},
-{id:'sana',t:'SANA',year:'2026.',by:'team2',
+{id:'sana',t:'SANA',year:'2026',by:'team',
  sub:['A medical cannabis care service','医療用大麻のケアサービス','의료용 대마 케어 서비스','医用大麻护理服务'],
  img:[[2000,1500,['Dosing device','投薬デバイス','투약 기기','给药设备']],[2000,1500,['In everyday life','日常の中で','일상 속 모습','日常场景']],[2000,1500,['Exploded view','分解図','분해도','分解图']],[2000,1500,['App','アプリ','앱','应用']]],
  meta:[['parts',['Dosing device, prescription cartridge, return case, packaging, app prototype, exhibition','投薬デバイス、処方カートリッジ、回収ケース、パッケージ、アプリのプロトタイプ、展示','투약 기기, 처방 카트리지, 회수 케이스, 패키지, 앱 프로토타입, 전시','给药设备、处方药盒、回收盒、包装、应用原型、展览']]],
@@ -361,7 +404,7 @@ const P=[
    'アプリは「ホーム」と「記録」の二画面に絞り、デバイスが残した記録を主治医と共有します。使い終えたカートリッジは、最初の箱に入っている回収ケースで返却し、使用記録と照らし合わせることができます。管理はシステムが担い、患者には普通の一日を。',
    '앱은 홈과 기록, 두 화면으로 줄였고 기기가 남긴 기록을 주치의와 공유합니다. 다 쓴 카트리지는 첫 상자에 들어 있는 회수 케이스에 모아 반납하고, 사용 기록과 맞춰 볼 수 있습니다. 관리는 시스템이 맡고, 환자에게는 평범한 하루를.',
    '应用精简为“首页”和“记录”两个界面，并将设备留下的记录与主治医生共享。用完的药盒放入首个包装中附带的回收盒交还，即可与使用记录核对。管理交给系统，把平常的一天留给患者。']]]},
-{id:'reviva',t:'Reviva',year:'2025.',by:'solo',
+{id:'reviva',t:'Reviva',year:'2025',by:'solo',
  role:['Product design','プロダクトデザイン','제품 디자인','产品设计'],
  sub:['A cordless drill for home interior enthusiasts','ホームインテリア愛好家のためのコードレスドリル','홈 인테리어 애호가를 위한 무선 드릴','为家居装饰爱好者设计的无线电钻'],
  img:[[2000,1500,['Reviva drill','Reviva ドリル','Reviva 드릴','Reviva 电钻']],[2000,1500,['Chuck detail','チャックのディテール','척 디테일','夹头细节']],[2000,1500,['Side','側面','옆면','侧面']],[2000,1500,['Front','正面','앞면','正面']],[2000,1500,['Top','上面','윗면','顶面']],[2000,1500,['Storage and charging case','収納・充電ケース','보관 및 충전 케이스','收纳充电盒']]],
@@ -407,7 +450,11 @@ function draw(){
   $('skills').innerHTML=SKILLS.map(s=>`<li>${tx(s)}</li>`).join('');
   $('exp').innerHTML=EXP.map(([h,b])=>`<div class="exp"><b>${tx(h)}</b><p>${tx(b)}</p></div>`).join('');
   drawCover();
-  $('out').innerHTML=P.map((p,i)=>{const [w,h]=p.img[0];return `<a class="m" href="#p-${p.id}"><div class="ph" style="aspect-ratio:${w}/${h}"><img src="${src(p,0,1)}" srcset="${srcset(p,0)}" sizes="(max-width:700px) 94vw, (max-width:900px) 48vw, 25vw" alt="" width="${w}" height="${h}"${i>1?' loading="lazy"':''}></div><div class="mc"><h3>${nm(p)}</h3><span class="yr">${p.year}</span><p class="ds">${tx(p.sub)}</p><span class="yr">${p.by?T[p.by][L]:''}</span>${p.role?`<p class="grey">${T.role[L]}: ${tx(p.role)}</p>`:''}</div></a>`}).join('');
+  $('work').style.setProperty('--n',P.length);
+  $('out').innerHTML=P.map((p,i)=>`<a class="m" data-i="${i}" href="#p-${p.id}"><div class="pw"><div class="ph"><img src="${src(p,0,1)}" srcset="${srcset(p,0)}" sizes="(max-width:700px) 94vw, 47vw" alt="" width="${p.img[0][0]}" height="${p.img[0][1]}"${i>1?' loading="lazy"':''}></div></div><div class="mc"><h3>${nm(p)}</h3><span class="yr">${p.year}</span><p class="ds">${tx(p.sub)}</p><span class="yr">${p.by?T[p.by][L]:''}</span>${p.role?`<p class="grey">${T.role[L]}: ${tx(p.role)}</p>`:''}</div></a>`).join('');
+  $('ixp').innerHTML=pics('30vw');
+  $('ix').innerHTML=P.map((p,i)=>`<li><a data-i="${i}" href="#p-${p.id}"><h3>${nm(p)}</h3><span>${tx(p.sub)}</span><span>${p.role?tx(p.role):''}</span><span>${p.by?T[p.by][L]:''}</span><span class="y">${p.year}</span></a></li>`).join('');
+  if(started)pick(cov);
 }
 function langMenu(box,on){box.querySelector('.lm').hidden=!on;box.querySelector('.lt').setAttribute('aria-expanded',on)}
 const langOpen=()=>[...document.querySelectorAll('.lang')].find(b=>!b.querySelector('.lm').hidden);
@@ -424,21 +471,28 @@ document.addEventListener('click',e=>{
 
 /* contact form: FormSubmit wants one file input per image, 10 MB in total */
 let files=[];
-/* phone cover: the list picks the render, and it moves on by itself until someone picks */
-let cov=0,covT=0;
+/* one picked project, shared by the row, the index and the phone cover */
+let cov=0,covT=0,started=false;
+const pics=sizes=>P.map((p,i)=>`<img data-i="${i}" src="${src(p,0,1)}" srcset="${srcset(p,0)}" sizes="${sizes}" alt="" loading="lazy">`).join('');
 function drawCover(){
-  $('cph').innerHTML=P.map((p,i)=>`<img src="${src(p,0,1)}" srcset="${srcset(p,0)}" sizes="(max-width:700px) 94vw, 1px" alt=""${i?' loading="lazy"':''}>`).join('');
-  $('cls').innerHTML=P.map((p,i)=>`<li><button type="button" data-c="${i}">${nm(p)}</button></li>`).join('');
-  setCover(cov);
+  $('cph').innerHTML=pics('94vw');
+  $('cls').innerHTML=P.map((p,i)=>`<li><button type="button" data-i="${i}">${nm(p)}</button></li>`).join('');
 }
-function setCover(i){
+function pick(i){
   cov=i;
-  [...$('cph').children].forEach((e,n)=>e.classList.toggle('on',n===i));
+  document.querySelectorAll('[data-i]').forEach(e=>e.classList.toggle('on',+e.dataset.i===i));
   $('cls').querySelectorAll('button').forEach((e,n)=>e.setAttribute('aria-pressed',n===i));
   $('cph').href='#p-'+P[i].id;$('cph').setAttribute('aria-label',P[i].t);
 }
-$('cls').addEventListener('click',e=>{const b=e.target.closest('button');if(b){clearInterval(covT);setCover(+b.dataset.c)}});
-if(!reduce)covT=setInterval(()=>{if(!document.hidden&&!open)setCover((cov+1)%P.length)},3500);
+$('cls').addEventListener('click',e=>{const b=e.target.closest('button');if(b){clearInterval(covT);pick(+b.dataset.i)}});
+['pointerover','focusin'].forEach(n=>$('work').addEventListener(n,e=>{const a=e.target.closest('a[data-i]');if(a&&e.pointerType!=='touch'&&+a.dataset.i!==cov)pick(+a.dataset.i)}));
+/* the phone cover moves on by itself until someone picks */
+if(!reduce)covT=setInterval(()=>{if(!document.hidden&&!open&&$('cover').offsetParent)pick((cov+1)%P.length)},3500);
+function view(v){document.body.dataset.view=v;$('vw').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v))}
+$('vw').addEventListener('click',e=>{const b=e.target.closest('button');if(b)view(b.dataset.v)});
+/* 100vw counts the scrollbar, so the row needs its width */
+const bar=()=>document.documentElement.style.setProperty('--sb',innerWidth-document.documentElement.clientWidth+'px');
+addEventListener('resize',bar);
 function drawFiles(err){
   $('files').innerHTML=files.map((f,i)=>`<li><span>${esc(f.name)}</span><button class="u" type="button" data-rm="${i}">${T.remove[L]}</button></li>`).join('');
   $('ferr').textContent=err?T[err][L]:'';$('pick').hidden=files.length>4;
@@ -529,7 +583,7 @@ function route(){
     open=p;dlg.hidden=false;render(p,0);dlg.scrollTop=0;$('dback').focus({preventScroll:true});
   }else if(open){
     const was=open;open=null;dlg.hidden=true;document.body.style.overflow='';scrollTo({top:lastY,behavior:'instant'});
-    const t=document.querySelector(`a.m[href="#p-${was.id}"]`);if(t)t.focus({preventScroll:true});
+    const t=[...document.querySelectorAll(`.works a[href="#p-${was.id}"]`)].find(a=>a.offsetParent);if(t)t.focus({preventScroll:true});
   }
 }
 $('dback').onclick=()=>{location.hash='all'};
@@ -549,7 +603,9 @@ addEventListener('keydown',e=>{
     if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}
   }
 });
-draw();tab();route();
+draw();tab();view('row');bar();route();
+/* the row starts even, then the first project opens */
+setTimeout(()=>{started=true;pick(cov)},reduce||open?0:450);
 }
 </script>
 </body>
