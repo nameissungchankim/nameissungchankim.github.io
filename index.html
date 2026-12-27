@@ -73,11 +73,10 @@ h1,h2,h3{font-weight:500;letter-spacing:-.035em;line-height:1.02;text-wrap:balan
 .whead{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:44px;margin-bottom:6px}
 .whead h2{font-size:17px;line-height:1.35;letter-spacing:-.015em}
 .whead sup{font-size:.72em;line-height:0;margin-left:.25em;font-variant-numeric:tabular-nums}
-.vw{display:flex;align-items:center;font-size:17px;font-weight:500;letter-spacing:-.015em}
-.vw b{font-weight:inherit}
-.vw span{margin-right:1.2em}
-.vw button{min-height:44px;color:var(--soft);transition:color .2s}
-.vw button+button{padding-left:.3em}
+.vw{display:flex;align-items:center;font-size:15px;font-weight:500;letter-spacing:0;text-transform:uppercase}
+.vw span{margin-right:1.8em}
+.vw button{min-height:44px;text-transform:inherit;letter-spacing:inherit;color:var(--soft);transition:color .2s}
+.vw button+button{padding-left:1em}
 .vw button[aria-pressed=true],.vw button:hover{color:var(--ink)}
 .jrow{display:grid;gap:44px}
 .m{display:block;min-width:0}
@@ -260,7 +259,7 @@ body:not([data-tab=work]) :is(.cover,.hero,.works),body:not([data-tab=about]) .a
 </section>
 
 <section class="works" id="work">
-  <div class="whead"><h2><span data-t="works"></span><sup id="cnt"></sup></h2><div class="vw" id="vw" role="group"><span data-t="view"></span><button type="button" data-v="row"><b data-t="row"></b>,</button><button type="button" data-v="index" data-t="index"></button></div></div>
+  <div class="whead"><h2><span data-t="works"></span><sup id="cnt"></sup></h2><div class="vw" id="vw" role="group"><span data-t="view"></span><button type="button" data-v="row" data-t="row"></button><button type="button" data-v="index" data-t="index"></button></div></div>
   <div class="jrow" id="out"></div>
   <div class="ix"><div class="stk" id="ixp"></div><ul id="ix"></ul></div>
 </section>
