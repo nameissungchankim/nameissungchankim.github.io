@@ -55,17 +55,15 @@ h1,h2,h3{font-weight:500;letter-spacing:-.035em;line-height:1.02;text-wrap:balan
 .lm button:focus-visible{outline-offset:-3px}
 .lm button[aria-pressed=true]{color:var(--ink);font-weight:600}
 
-/* intro */
-.hero{display:grid;gap:16px 32px;align-items:end;padding:clamp(16px,3.2svh,40px) var(--pad) clamp(32px,7svh,84px)}
-.hero h1{font-size:clamp(52px,8.4vw,168px);letter-spacing:-.06em;line-height:.95;margin-left:-.05em}
-:root:is(:lang(ko),:lang(zh)) .hero h1{font-size:clamp(40px,6.3vw,126px);line-height:1.1;margin-left:0}
-:root:lang(ja) .hero h1{font-size:clamp(34px,4.8vw,96px);line-height:1.15;margin-left:0}
-.lede{font-size:clamp(17px,1.4vw,24px);line-height:1.3;letter-spacing:-.02em;padding-bottom:.45em}
-
-@media(min-width:1101px){.hero{grid-template-columns:minmax(0,1fr) minmax(0,16em)}}
-@media(max-width:1100px){.lede{padding:0;max-width:30em}}
-
-.cover{display:none}
+/* intro: fills the first screen on every device, the projects start below it */
+.hero{--top:60px;display:flex;flex-wrap:wrap;justify-content:space-between;align-content:space-between;gap:32px;min-height:calc(100vh - var(--top));min-height:calc(100svh - var(--top));padding:clamp(20px,4svh,48px) var(--pad) clamp(20px,3.4svh,40px)}
+.hero h1{flex:0 0 100%;order:3;font-size:min(11.4vw,38svh);letter-spacing:-.06em;line-height:.95;margin-left:-.05em}
+:root:is(:lang(ko),:lang(zh)) .hero h1{font-size:min(9.4vw,34svh);line-height:1.1;margin-left:-.03em}
+:root:lang(zh) .hero h1{font-size:min(8.9vw,34svh)}
+:root:lang(ja) .hero h1{font-size:min(6.8vw,30svh);line-height:1.15;margin-left:0}
+.lede{max-width:17em;font-size:clamp(19px,1.8vw,32px);line-height:1.3;letter-spacing:-.025em}
+.next{align-self:flex-start;display:flex;align-items:center;min-height:44px;margin-top:-8px;font-size:17px;font-weight:500;letter-spacing:-.015em}
+.next::after{content:'↓';margin-left:.4em}
 
 /* works: one cover each. Wide screens keep every project in one row and the picked one opens up;
    the same list can be read as an index */
@@ -96,10 +94,6 @@ h1,h2,h3{font-weight:500;letter-spacing:-.035em;line-height:1.02;text-wrap:balan
 }
 @media(min-width:701px) and (max-width:1100px){.jrow .mc{grid-template-columns:minmax(0,1fr)}.jrow .mc .yr{text-align:left}.mc .ds,.mc .grey{order:1}.mc .ds{margin-top:6px}}
 @media(min-width:1101px) and (max-width:1300px){.mc h3{grid-row:1/3}.mc .yr{grid-column:2}.mc .ds{grid-column:1/-1;grid-row:3}}
-/* phone cover images, stacked */
-.stk{position:relative;display:block;aspect-ratio:4/3;background:var(--box);overflow:hidden}
-.stk img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .45s}
-.stk img.on{opacity:1}
 
 /* about */
 .about{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);gap:24px;padding:clamp(64px,9vw,140px) var(--pad)}
@@ -183,15 +177,15 @@ html{scroll-padding-top:100px}
 .top{grid-template-columns:1fr auto;padding-block:4px 0}
 .top nav{grid-row:2;grid-column:1/-1;gap:22px;border-bottom:1px solid var(--line)}
 .top nav a{padding:13px 0}
-.hero{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%)}
+.hero{--top:91px;flex-flow:column;justify-content:flex-start;gap:8px;padding:26px var(--pad) 22px}
+.hero h1{font-size:min(20.4vw,17svh)}
+:root:lang(ko) .hero h1{font-size:min(16.6vw,16svh)}
+:root:lang(zh) .hero h1{font-size:min(14vw,16svh)}
+:root:lang(ja) .hero h1{font-size:min(12.4vw,16svh)}
+.lede{max-width:none;font-size:22px}
+.next{margin:0}
+.hero h1{flex:none;margin-top:auto}
 .logo{font-size:25px;line-height:1.2}
-.cover{display:flex;flex-direction:column;min-height:calc(100vh - 92px);min-height:calc(100svh - 92px);padding:14px var(--pad) 18px}
-.cph{flex:none;min-height:150px;max-height:calc(100svh - 308px - 20.4vw);}
-.cph img{transition-duration:.7s}
-.cls{align-self:flex-end;width:38%;min-width:128px;list-style:none;margin:14px 0 0;padding:0}
-.cls button{display:block;width:100%;min-height:36px;text-align:left;font-size:20px;line-height:1.3;letter-spacing:-.025em;color:var(--soft);transition:color .3s}
-.cls button.on{color:var(--ink)}
-.cover .word{font-size:21.4vw;line-height:.95;margin:auto 0 0;padding-top:24px}
 .whead{margin-bottom:12px}
 .whead h2{font-size:26px;letter-spacing:-.035em}
 .mc{padding-right:0}
@@ -205,7 +199,7 @@ html{scroll-padding-top:100px}
 .top nav a{flex:1;text-align:center;color:var(--grey)}
 .top nav{gap:0}
 .top nav a[aria-current]{color:var(--ink);box-shadow:inset 0 -2px 0 var(--ink);text-decoration:none}
-body:not([data-tab=work]) :is(.cover,.hero,.works),body:not([data-tab=about]) .about,body:not([data-tab=contact]) footer{display:none}
+body:not([data-tab=work]) :is(.hero,.works),body:not([data-tab=about]) .about,body:not([data-tab=contact]) footer{display:none}
 .about,footer{padding-top:36px}
 @media(max-width:360px){.way{font-size:16px}}
 .about>h2{display:none}
@@ -222,7 +216,7 @@ body:not([data-tab=work]) :is(.cover,.hero,.works),body:not([data-tab=about]) .a
 .dtxt{columns:auto}
 .dl,.dtxt{font-size:16px}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.fr,.m,.stk img{transition:none!important}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.fr,.m{transition:none!important}}
 </style>
 </head>
 <body>
@@ -234,15 +228,10 @@ body:not([data-tab=work]) :is(.cover,.hero,.works),body:not([data-tab=about]) .a
 </header>
 
 <main>
-<!-- phones only: first screen with one render, the project list and the big name -->
-<section class="cover" id="cover">
-  <a class="cph stk" id="cph" href="#work"></a>
-  <ul class="cls" id="cls"></ul>
-  <div class="word" aria-hidden="true">Sungchan<sup>*</sup></div>
-</section>
 <section class="hero">
   <h1 data-t="hello"></h1>
   <p class="lede" data-t="lede"></p>
+  <a class="next" href="#work" data-t="works"></a>
 </section>
 
 <section class="works" id="work">
@@ -444,7 +433,6 @@ function draw(){
   document.querySelectorAll('.bk').forEach(e=>{e.textContent=T.back[L]});
   $('skills').innerHTML=SKILLS.map(s=>`<li>${tx(s)}</li>`).join('');
   $('exp').innerHTML=EXP.map(([h,b])=>`<div class="exp"><b>${tx(h)}</b><p>${tx(b)}</p></div>`).join('');
-  drawCover();
   $('work').style.setProperty('--n',P.length);
   $('out').innerHTML=P.map((p,i)=>`<a class="m" data-i="${i}" href="#p-${p.id}"><div class="pw"><div class="ph"><img src="${src(p,0,1)}" srcset="${srcset(p,0)}" sizes="(max-width:700px) 94vw, 47vw" alt="" width="${p.img[0][0]}" height="${p.img[0][1]}"${i>1?' loading="lazy"':''}></div></div><div class="mc"><h3>${esc(p.t)}</h3><span class="yr">${p.year}</span><p class="ds">${tx(p.sub)}</p><span class="yr">${p.by?T[p.by][L]:''}</span>${p.role?`<p class="grey">${T.role[L]}: ${tx(p.role)}</p>`:''}</div></a>`).join('');
   if(started)pick(cov);
@@ -464,23 +452,13 @@ document.addEventListener('click',e=>{
 
 /* contact form: FormSubmit wants one file input per image, 10 MB in total */
 let files=[];
-/* one picked project, shared by the row and the phone cover */
-let cov=0,covT=0,started=false;
-const pics=sizes=>P.map((p,i)=>`<img data-i="${i}" src="${src(p,0,1)}" srcset="${srcset(p,0)}" sizes="${sizes}" alt="" loading="lazy">`).join('');
-function drawCover(){
-  $('cph').innerHTML=pics('94vw');
-  $('cls').innerHTML=P.map((p,i)=>`<li><button type="button" data-i="${i}">${esc(p.t)}</button></li>`).join('');
-}
+/* the project that is open in the row */
+let cov=0,started=false;
 function pick(i){
   cov=i;
   document.querySelectorAll('[data-i]').forEach(e=>e.classList.toggle('on',+e.dataset.i===i));
-  $('cls').querySelectorAll('button').forEach((e,n)=>e.setAttribute('aria-pressed',n===i));
-  $('cph').href='#p-'+P[i].id;$('cph').setAttribute('aria-label',P[i].t);
 }
-$('cls').addEventListener('click',e=>{const b=e.target.closest('button');if(b){clearInterval(covT);pick(+b.dataset.i)}});
 ['pointerover','focusin'].forEach(n=>$('work').addEventListener(n,e=>{const a=e.target.closest('a[data-i]');if(a&&e.pointerType!=='touch'&&+a.dataset.i!==cov)pick(+a.dataset.i)}));
-/* the phone cover moves on by itself until someone picks */
-if(!reduce)covT=setInterval(()=>{if(!document.hidden&&!open&&$('cover').offsetParent)pick((cov+1)%P.length)},3500);
 /* 100vw counts the scrollbar, so the row needs its width */
 const bar=()=>document.documentElement.style.setProperty('--sb',innerWidth-document.documentElement.clientWidth+'px');
 addEventListener('resize',bar);
