@@ -73,11 +73,6 @@ h1,h2,h3{font-weight:500;letter-spacing:-.035em;line-height:1.02;text-wrap:balan
 .whead{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:44px;margin-bottom:6px}
 .whead h2{font-size:17px;line-height:1.35;letter-spacing:-.015em}
 .whead sup{font-size:.72em;line-height:0;margin-left:.25em;font-variant-numeric:tabular-nums}
-.vw{display:flex;align-items:center;font-size:7px;font-weight:500;letter-spacing:.02em;text-transform:uppercase}
-.vw span{margin-right:10px;font-size:6px;font-weight:400;color:var(--grey)}
-.vw button{min-height:44px;padding:0 4px;font-size:inherit;text-transform:inherit;letter-spacing:inherit;color:var(--soft);transition:color .2s}
-.vw button:last-child{padding-right:0}
-.vw button[aria-pressed=true],.vw button:hover{color:var(--ink)}
 .jrow{display:grid;gap:44px}
 .m{display:block;min-width:0}
 .ph{position:relative;aspect-ratio:4/3;background:var(--box);overflow:hidden}
@@ -101,22 +96,10 @@ h1,h2,h3{font-weight:500;letter-spacing:-.035em;line-height:1.02;text-wrap:balan
 }
 @media(min-width:701px) and (max-width:1100px){.jrow .mc{grid-template-columns:minmax(0,1fr)}.jrow .mc .yr{text-align:left}.mc .ds,.mc .grey{order:1}.mc .ds{margin-top:6px}}
 @media(min-width:1101px) and (max-width:1300px){.mc h3{grid-row:1/3}.mc .yr{grid-column:2}.mc .ds{grid-column:1/-1;grid-row:3}}
-/* index */
-.ix{display:none;grid-template-columns:minmax(0,5fr) minmax(0,9fr);gap:0 32px;align-items:start}
+/* phone cover images, stacked */
 .stk{position:relative;display:block;aspect-ratio:4/3;background:var(--box);overflow:hidden}
 .stk img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .45s}
 .stk img.on{opacity:1}
-.ix ul{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
-.ix li{border-bottom:1px solid var(--line)}
-.ix a{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,5fr) minmax(0,3fr) 5.5em 2.6em;gap:4px 18px;align-items:baseline;padding:clamp(14px,1.5vw,24px) 0;font-size:15px;line-height:1.4;color:var(--grey);transition:color .25s}
-.ix h3{font-size:clamp(26px,3vw,52px);line-height:1.1;letter-spacing:-.045em}
-.ix .y{text-align:right;font-variant-numeric:tabular-nums}
-.ix a.on{color:var(--ink)}
-@media(min-width:701px){
-[data-view=index] .ix{display:grid}
-[data-view=index] .jrow{display:none}
-}
-@media(max-width:1200px){.ix a{grid-template-columns:minmax(0,1fr) 5.5em 2.6em}.ix a>:nth-child(2){grid-column:1;grid-row:2}.ix a>:nth-child(3){grid-column:1;grid-row:3}}
 
 /* about */
 .about{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);gap:24px;padding:clamp(64px,9vw,140px) var(--pad)}
@@ -209,7 +192,6 @@ html{scroll-padding-top:100px}
 .cls button{display:block;width:100%;min-height:36px;text-align:left;font-size:20px;line-height:1.3;letter-spacing:-.025em;color:var(--soft);transition:color .3s}
 .cls button.on{color:var(--ink)}
 .cover .word{font-size:21.4vw;line-height:.95;margin:auto 0 0;padding-top:24px}
-.vw{display:none}
 .whead{margin-bottom:12px}
 .whead h2{font-size:26px;letter-spacing:-.035em}
 .mc{padding-right:0}
@@ -264,9 +246,8 @@ body:not([data-tab=work]) :is(.cover,.hero,.works),body:not([data-tab=about]) .a
 </section>
 
 <section class="works" id="work">
-  <div class="whead"><h2><span data-t="works"></span><sup id="cnt"></sup></h2><div class="vw" id="vw" role="group"><span data-t="view"></span><button type="button" data-v="row" data-t="row"></button><button type="button" data-v="index" data-t="index"></button></div></div>
+  <div class="whead"><h2><span data-t="works"></span><sup id="cnt"></sup></h2></div>
   <div class="jrow" id="out"></div>
-  <div class="ix"><div class="stk" id="ixp"></div><ul id="ix"></ul></div>
 </section>
 
 <section class="about" id="about">
@@ -337,7 +318,7 @@ const T={
  work:['Work','作品','작업','作品'],about:['About','プロフィール','소개','关于'],contact:['Contact','連絡先','연락처','联系'],
  hello:["Hello! I'm Sungchan.",'こんにちは、ソンチャンです。','안녕하세요, 김성찬입니다.','你好，我是 Sungchan。'],
  lede:['An industrial designer who solves familiar problems in unfamiliar ways.','見慣れた問題を、見慣れない方法で解決するインダストリアルデザイナーです。','익숙한 문제를 낯선 방식으로 해결하는 산업디자이너입니다.','以陌生的方式解决熟悉问题的工业设计师。'],
- works:['Selected works','主な作品','주요 작업','精选作品'],view:['View','表示','보기','视图'],row:['Row','一列','한 줄','一行'],index:['Index','一覧','목록','列表'],
+ works:['Selected works','主な作品','주요 작업','精选作品'],
  bio:["I'm an industrial designer who solves familiar problems in unfamiliar ways. Curiosity and exploring many cultures have widened how I see, and sometimes I dig into niche corners to look at a problem from an angle others don't. I'm highly proficient in 3D tools and take my work from modelling to final render myself. I'm just as proficient at working with AI.",
   '見慣れた問題を見慣れない方法で解決するインダストリアルデザイナーです。好奇心とさまざまな文化の探求を通して視野を広げ、ときにはマイナーな領域まで掘り下げて、これまでとは違う角度から問題を見つめています。3Dツールにも非常に熟練しており、モデリングからレンダリングまで自分で仕上げます。AIの活用にも非常に熟練しています。',
   '저는 익숙한 문제를 낯선 방식으로 해결하는 산업디자이너입니다. 호기심과 다양한 문화적 탐색을 통해 시선을 확장해왔고, 때로는 마이너한 영역까지 파고들며 기존과 다른 각도에서 문제를 바라봅니다. 3D 툴에 매우 능숙해 모델링부터 렌더링까지 직접 완성합니다. AI 활용에도 매우 능숙합니다.','我是一名工业设计师，以陌生的方式解决熟悉的问题。好奇心与对多元文化的探索不断拓宽我的视野，有时我也会深入小众领域，从与以往不同的角度看待问题。我非常精通 3D 工具，从建模到渲染均亲自完成。同时也非常擅长运用 AI。'],
@@ -466,8 +447,6 @@ function draw(){
   drawCover();
   $('work').style.setProperty('--n',P.length);
   $('out').innerHTML=P.map((p,i)=>`<a class="m" data-i="${i}" href="#p-${p.id}"><div class="pw"><div class="ph"><img src="${src(p,0,1)}" srcset="${srcset(p,0)}" sizes="(max-width:700px) 94vw, 47vw" alt="" width="${p.img[0][0]}" height="${p.img[0][1]}"${i>1?' loading="lazy"':''}></div></div><div class="mc"><h3>${esc(p.t)}</h3><span class="yr">${p.year}</span><p class="ds">${tx(p.sub)}</p><span class="yr">${p.by?T[p.by][L]:''}</span>${p.role?`<p class="grey">${T.role[L]}: ${tx(p.role)}</p>`:''}</div></a>`).join('');
-  $('ixp').innerHTML=pics('30vw');
-  $('ix').innerHTML=P.map((p,i)=>`<li><a data-i="${i}" href="#p-${p.id}"><h3>${esc(p.t)}</h3><span>${tx(p.sub)}</span><span>${p.role?tx(p.role):''}</span><span>${p.by?T[p.by][L]:''}</span><span class="y">${p.year}</span></a></li>`).join('');
   if(started)pick(cov);
 }
 function langMenu(box,on){box.querySelector('.lm').hidden=!on;box.querySelector('.lt').setAttribute('aria-expanded',on)}
@@ -485,7 +464,7 @@ document.addEventListener('click',e=>{
 
 /* contact form: FormSubmit wants one file input per image, 10 MB in total */
 let files=[];
-/* one picked project, shared by the row, the index and the phone cover */
+/* one picked project, shared by the row and the phone cover */
 let cov=0,covT=0,started=false;
 const pics=sizes=>P.map((p,i)=>`<img data-i="${i}" src="${src(p,0,1)}" srcset="${srcset(p,0)}" sizes="${sizes}" alt="" loading="lazy">`).join('');
 function drawCover(){
@@ -502,8 +481,6 @@ $('cls').addEventListener('click',e=>{const b=e.target.closest('button');if(b){c
 ['pointerover','focusin'].forEach(n=>$('work').addEventListener(n,e=>{const a=e.target.closest('a[data-i]');if(a&&e.pointerType!=='touch'&&+a.dataset.i!==cov)pick(+a.dataset.i)}));
 /* the phone cover moves on by itself until someone picks */
 if(!reduce)covT=setInterval(()=>{if(!document.hidden&&!open&&$('cover').offsetParent)pick((cov+1)%P.length)},3500);
-function view(v){document.body.dataset.view=v;$('vw').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v))}
-$('vw').addEventListener('click',e=>{const b=e.target.closest('button');if(b)view(b.dataset.v)});
 /* 100vw counts the scrollbar, so the row needs its width */
 const bar=()=>document.documentElement.style.setProperty('--sb',innerWidth-document.documentElement.clientWidth+'px');
 addEventListener('resize',bar);
@@ -622,7 +599,7 @@ addEventListener('keydown',e=>{
     if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}
   }
 });
-draw();tab();view('row');bar();route(true);
+draw();tab();bar();route(true);
 /* the row starts even, then the first project opens */
 setTimeout(()=>{started=true;pick(cov)},reduce||open?0:450);
 }
