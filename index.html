@@ -635,7 +635,7 @@ if(!reduce){
   hero.addEventListener('pointerup',e=>{if(e.pointerType!=='mouse')setTimeout(leave,350)});
 }
 /* without WebGL the plain * stays */
-if(document.createElement('canvas').getContext('webgl2'))import('./metal.js?v=3').then(m=>{metal=m;document.fonts.ready.then(m.attach)}).catch(()=>{});
+if(document.createElement('canvas').getContext('webgl2'))import('./metal.js?v=4').then(m=>{metal=m;document.fonts.ready.then(m.attach)}).catch(()=>{});
 setTimeout(()=>{started=true;pick(cov)},reduce||open?0:450);
 }
 </script>

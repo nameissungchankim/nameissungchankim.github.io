@@ -1,7 +1,5 @@
 /* The metal asterisk at the end of the greeting. index.html puts a plain * there first; this draws over its place. */
 import * as T from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js';
-/* outline of the * in Inter Display Medium (SIL OFL), 1000 units per em */
-const STAR='M284 318L207 318L214 469L87 387L49 454L183 522L49 591L87 659L214 577L207 728L284 728L277 577L404 659L442 591L308 522L442 454L404 387L277 469L284 318Z';
 const canvas=document.createElement('canvas');canvas.className='metal';
 const gl=new T.WebGLRenderer({canvas,alpha:true,antialias:true});
 gl.setClearColor(0,0);
@@ -61,9 +59,20 @@ function solid(shapes,depth,b){
   const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(P,3));g.setAttribute('normal',new T.Float32BufferAttribute(N,3));
   return g;
 }
-const shape=new T.Shape();
-for(const m of STAR.matchAll(/([ML])(\d+) (\d+)/g))shape[m[1]==='M'?'moveTo':'lineTo'](+m[2],+m[3]);
-const star=new T.Mesh(solid([shape],62,25).translate(-245.5,-523,0),metal);star.scale.setScalar(1.38);scene.add(star);
+/* three equal bars crossing: parallel sides, square section, one small radius on every edge and corner */
+const HALF=34,ARM=206,ROUND=11;
+function outline(){
+  const P=[],out=[],at=(a,x,y)=>new T.Vector2(x*Math.cos(a)-y*Math.sin(a),x*Math.sin(a)+y*Math.cos(a));
+  for(let k=0;k<6;k++){const a=Math.PI/2+k*Math.PI/3;P.push(at(a,ARM,-HALF),at(a,ARM,HALF),at(a+Math.PI/6,HALF*2,0))}
+  P.forEach((p,i)=>{
+    const u=P[(i+17)%18].clone().sub(p).normalize(),v=P[(i+1)%18].clone().sub(p).normalize(),h=Math.acos(u.dot(v))/2;
+    const c=p.clone().addScaledVector(u.clone().add(v).normalize(),ROUND/Math.sin(h)),a=p.clone().addScaledVector(u,ROUND/Math.tan(h)).sub(c),b=p.clone().addScaledVector(v,ROUND/Math.tan(h)).sub(c);
+    const turn=Math.atan2(a.x*b.y-a.y*b.x,a.dot(b));
+    for(let n=0;n<=10;n++)out.push(a.clone().rotateAround(new T.Vector2(),turn*n/10).add(c));
+  });
+  return new T.Shape(out);
+}
+const star=new T.Mesh(solid([outline()],(HALF-ROUND)*2,ROUND),metal);star.scale.setScalar(1.36);scene.add(star);
 
 /* it rests quietly; the pointer makes it lean, slide a little and turn, and a spring brings it home */
 const REACH=95;
