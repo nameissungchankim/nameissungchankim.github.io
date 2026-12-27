@@ -65,7 +65,7 @@ h1,h2,h3{font-weight:500;letter-spacing:-.035em;line-height:1.02;text-wrap:balan
 .works{padding:0 var(--pad) clamp(64px,9vw,140px)}
 .whead{display:flex;justify-content:space-between;align-items:baseline;gap:16px;border-top:1px solid var(--ink);padding-top:12px;margin-bottom:18px}
 .whead h2{font-size:clamp(26px,2.6vw,40px)}
-.jrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:36px 14px}
+.jrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,max(340px,34%)),1fr));gap:36px 14px}
 .m{display:block;min-width:0}
 .ph{position:relative;background:var(--box);overflow:hidden}
 .ph img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
@@ -281,7 +281,7 @@ const T={
  send:['Send','送信','보내기','发送'],via:['Delivered by email through FormSubmit.','FormSubmitを通じてメールで届きます。','FormSubmit을 통해 이메일로 전달됩니다.','通过 FormSubmit 以邮件形式送达。'],
  sending:['Sending…','送信中…','보내는 중…','发送中…'],fail:['Your message has not been delivered yet.','メッセージはまだ届いていません。','메시지가 아직 전달되지 않았습니다.','消息尚未送达。'],mailapp:['Send it from your mail app instead','メールアプリから送る','메일 앱으로 보내기','改用邮件应用发送'],
  sent:['Thank you. Your message has been sent.','ありがとうございます。メッセージを送信しました。','감사합니다. 메시지가 전송되었습니다.','谢谢，您的消息已发送。'],
- role:['Role','担当','역할','职责'],year:['Year','時期','시기','时间'],type:['Project','形態','형태','形式'],solo:['Individual','個人','개인','个人'],team:['Team','チーム','팀','团队'],award:['Award','受賞','수상','奖项'],parts:['Parts','構成','구성','组成'],size:['Size','サイズ','크기','尺寸']
+ role:['Role','担当','역할','职责'],year:['Year','時期','시기','时间'],type:['Project','形態','형태','形式'],solo:['Individual','個人','개인','个人'],team:['Team','チーム','팀','团队'],team2:['Team of 2','2人チーム','2인 팀','2人团队'],award:['Award','受賞','수상','奖项'],parts:['Parts','構成','구성','组成'],size:['Size','サイズ','크기','尺寸']
 };
 const SKILLS=[['3D modelling and rendering','3Dモデリング・レンダリング','3D 모델링 및 렌더링','3D 建模与渲染'],['3D sculpting','3Dスカルプティング','3D 스컬프팅','3D 雕刻'],['Visualisation','ビジュアライゼーション','시각화','可视化'],['Sketching','スケッチ','스케치','手绘草图'],['Design research and trend analysis','デザインリサーチ・トレンド分析','디자인 리서치 및 트렌드 분석','设计调研与趋势分析'],['Animation production','アニメーション制作','애니메이션 제작','动画制作'],['Photography','写真撮影','사진 촬영','摄影']];
 const EXP=[
@@ -292,7 +292,7 @@ const EXP=[
  [['Gentle Monster exhibition project','Gentle Monster 展示プロジェクト','젠틀몬스터 전시 프로젝트','Gentle Monster 展览项目'],
   ["Helped make exhibition sculptures for Gentle Monster's headquarters in 2025, learning the brand's bold sense of form, its use of materials (CMF) and how sculptures are built.",'2025年、Gentle Monster社屋の展示造形物の制作に参加し、ブランドの大胆な造形感覚、素材（CMF）の活用法、造形物の制作方法を習得。','2025년 젠틀몬스터 사옥 전시 조형물 제작에 참여하며, 브랜드의 과감한 조형 감각과 소재(CMF) 활용법, 조형물 제작 방법 체득.','2025 年参与制作 Gentle Monster 总部的展览装置，学习了品牌大胆的造型语言、材质（CMF）运用以及装置的制作方法。']]
 ];
-/* by: 'solo' or 'team', shown under the year; leave out when unknown */
+/* by: 'solo', 'team' or 'team2', shown under the year; leave out when unknown */
 /* img: [width, height, caption], every image is 4:3; the first image is the cover on the home page */
 /* osmium letter logo, from the Figma file */
 const LOGO='<svg class="lg" viewBox="0 0 1189 126" role="img" aria-label="osmium"><path fill="currentColor" d="M33.5 20.7C33.1 20.7 32.8 20.8 32.5 21.1L31.2 22.4C30.9 22.7 30.7 23.1 30.7 23.5V103.6C30.7 104.5 31.4 105.1 32.2 105.1H136.7C137.1 105.1 137.5 105 137.8 104.7L139.1 103.4C139.4 103.2 139.5 102.8 139.5 102.3V22.2C139.5 21.4 138.8 20.7 138 20.7H33.5ZM170.2 77.9C170.2 78.3 170 78.7 169.7 79L118.8 125.4C118.6 125.7 118.2 125.8 117.8 125.8H32.2C31.4 125.8 30.7 125.1 30.7 124.3V106.9C30.7 106 30 105.3 29.2 105.3H1.5C0.7 105.3 0 104.6 0 103.8V47.9C0 47.5 0.2 47.1 0.5 46.8L51.4 0.4C51.7 0.1 52 0 52.4 0H138C138.8 0 139.5 0.7 139.5 1.5V19C139.5 19.8 140.2 20.5 141.1 20.5H168.7C169.5 20.5 170.2 21.2 170.2 22V77.9ZM345 0C345.9 0 346.6 0.7 346.6 1.5L346.4 20.1C346.4 20.9 345.7 21.6 344.8 21.6H230.8C230.4 21.6 230 21.7 229.7 22L228.4 23.3C228.1 23.6 227.9 24 227.9 24.4V59.9C227.9 60.8 228.6 61.5 229.5 61.5H354.9C355.7 61.5 356.4 62.2 356.4 63V100C356.4 100.9 355.7 101.6 354.9 101.6H329.8C329.4 101.6 329 101.7 328.7 102L304 125.4C303.8 125.7 303.4 125.8 303 125.8H209.1C208.2 125.8 207.6 125.1 207.6 124.3V105.8C207.6 104.9 208.2 104.2 209.1 104.2H323.1C323.5 104.2 323.9 104.1 324.2 103.8L325.5 102.5C325.8 102.3 326 101.9 326 101.4V65.3C326 64.5 325.3 63.8 324.4 63.8H198.8C197.9 63.8 197.2 63.1 197.2 62.3V25.8C197.2 24.9 197.9 24.3 198.8 24.3H224.1C224.5 24.3 224.9 24.1 225.2 23.8L249.9 0.4C250.1 0.2 250.5 0 250.9 0H345ZM389.8 125.8C388.9 125.8 388.2 125.1 388.2 124.3V0.7C388.2 0.3 388.6 0 388.9 0C389.1 0 389.3 0.1 389.4 0.2L416.4 27.1C417 27.7 418 27.7 418.6 27.1L444.3 0.5C444.6 0.2 445 0 445.4 0H500.7C501.5 0 502.2 0.7 502.2 1.5V19.7C502.2 20.5 502.9 21.2 503.8 21.2H531.8C532.2 21.2 532.6 21 532.9 20.8L553.1 0.5C553.4 0.2 553.8 0 554.2 0H609.5C610.4 0 611 0.7 611 1.5V20C611 20.9 611.7 21.6 612.6 21.6H640.2C641.1 21.6 641.7 22.3 641.7 23.1V124.3C641.7 125.1 641.1 125.8 640.2 125.8H612.6C611.7 125.8 611 125.1 611 124.3V23.3C611 22.4 610.4 21.7 609.5 21.7H534.5C533.6 21.7 532.9 22.4 532.9 23.3V124.3C532.9 125.1 532.2 125.8 531.4 125.8H503.8C502.9 125.8 502.2 125.1 502.2 124.3V23.3C502.2 22.4 501.5 21.7 500.7 21.7H427.9C427.5 21.7 427.1 21.9 426.9 22.2L419.4 29.4C419.1 29.7 419 30.1 419 30.5V124.3C419 125.1 418.3 125.8 417.4 125.8H389.8ZM705.6 124.3C705.6 125.1 704.9 125.8 704.1 125.8H676.4C675.6 125.8 674.9 125.1 674.9 124.3V43.1C674.9 42.6 675.2 42.1 675.7 41.8L702.3 27C702.8 26.8 703.1 26.3 703.1 25.7V22.2C703.1 21.4 702.4 20.7 701.6 20.7H676.4C675.6 20.7 674.9 20 674.9 19.1V1.5C674.9 0.7 675.6 0 676.4 0H704.1C704.9 0 705.6 0.7 705.6 1.5V124.3ZM899.3 0C900.1 0 900.8 0.7 900.8 1.5V125.1C900.8 125.5 900.5 125.8 900.1 125.8C899.9 125.8 899.8 125.7 899.6 125.6L872.7 98.9C872.1 98.3 871.1 98.3 870.5 98.9L844.8 125.4C844.5 125.7 844.1 125.8 843.7 125.8H769.7C768.9 125.8 768.2 125.1 768.2 124.3V106.3C768.2 105.5 767.5 104.8 766.6 104.8H739C738.1 104.8 737.5 104.1 737.5 103.3V1.5C737.5 0.7 738.1 0 739 0H766.6C767.5 0 768.2 0.7 768.2 1.5V102.7C768.2 103.6 768.9 104.2 769.7 104.2H861.1C861.5 104.2 861.9 104.1 862.2 103.8L869.7 96.4C869.9 96.1 870.1 95.8 870.1 95.3V1.5C870.1 0.7 870.8 0 871.6 0H899.3ZM936.7 125.8C935.9 125.8 935.2 125.1 935.2 124.3V0.7C935.2 0.3 935.5 0 935.9 0C936.1 0 936.2 0.1 936.4 0.2L963.3 27.1C963.9 27.7 964.9 27.7 965.5 27.1L991.2 0.5C991.5 0.2 991.9 0 992.3 0H1047.6C1048.5 0 1049.2 0.7 1049.2 1.5V19.7C1049.2 20.5 1049.8 21.2 1050.7 21.2H1078.7C1079.1 21.2 1079.5 21 1079.8 20.8L1100 0.5C1100.3 0.2 1100.7 0 1101.1 0H1156.5C1157.3 0 1158 0.7 1158 1.5V20C1158 20.9 1158.7 21.6 1159.5 21.6H1187.2C1188 21.6 1188.7 22.3 1188.7 23.1V124.3C1188.7 125.1 1188 125.8 1187.2 125.8H1159.5C1158.7 125.8 1158 125.1 1158 124.3V23.3C1158 22.4 1157.3 21.7 1156.5 21.7H1081.4C1080.5 21.7 1079.9 22.4 1079.9 23.3V124.3C1079.9 125.1 1079.2 125.8 1078.3 125.8H1050.7C1049.8 125.8 1049.2 125.1 1049.2 124.3V23.3C1049.2 22.4 1048.5 21.7 1047.6 21.7H974.9C974.5 21.7 974.1 21.9 973.8 22.2L966.4 29.4C966.1 29.7 965.9 30.1 965.9 30.5V124.3C965.9 125.1 965.2 125.8 964.4 125.8H936.7Z"/></svg>';
@@ -323,6 +323,27 @@ const P=[
    '手に触れるものが、そのままモノの素材です。ブルータリズムに由来する同じ造形言語がキーボード、リストレスト、デスクマットへとつながり、デスク全体がひとつのファミリーに見えます。',
    '손에 닿는 것이 곧 그 물건의 재료입니다. 브루탈리즘에서 가져온 같은 조형 언어가 키보드, 손목 받침, 데스크매트로 이어져 책상 전체가 하나의 가족으로 읽힙니다.',
    '手所触及的，正是物件本身的材料。源自粗野主义的同一种造型语言贯穿键盘、腕托与桌垫，让整张桌面宛如一个家族。']]]},
+{id:'sana',t:'SANA',year:'2026.',by:'team2',
+ sub:['A medical cannabis care service','医療用大麻のケアサービス','의료용 대마 케어 서비스','医用大麻护理服务'],
+ img:[[2000,1500,['Dosing device','投薬デバイス','투약 기기','给药设备']],[2000,1500,['In everyday life','日常の中で','일상 속 모습','日常场景']],[2000,1500,['Exploded view','分解図','분해도','分解图']],[2000,1500,['App','アプリ','앱','应用']]],
+ meta:[['parts',['Dosing device, prescription cartridge, return case, packaging, app prototype, exhibition','投薬デバイス、処方カートリッジ、回収ケース、パッケージ、アプリのプロトタイプ、展示','투약 기기, 처방 카트리지, 회수 케이스, 패키지, 앱 프로토타입, 전시','给药设备、处方药盒、回收盒、包装、应用原型、展览']]],
+ secs:[
+  [['Each press is the record','押す瞬間が、そのまま記録に','누르는 순간이 곧 기록','按下即是记录'],['SANA is a medical cannabis care service that connects an app, a dosing device and cartridge return into one loop. Patients check the prescription in the app, dose with the device and return used cartridges. What ties the three steps together is the record.',
+   'SANAは、アプリ、投薬デバイス、カートリッジの回収をひとつにつなぐ医療用大麻のケアサービスです。処方はアプリで確認し、投薬はデバイスで行い、使い終えたカートリッジは返却します。この三つの段階をひとつに結ぶのが「記録」です。',
+   'SANA는 앱과 투약 기기, 카트리지 회수를 하나로 이은 의료용 대마 케어 서비스입니다. 처방은 앱으로 확인하고, 투약은 기기로 하고, 다 쓴 카트리지는 반납합니다. 이 세 단계를 하나로 묶는 것은 기록입니다.',
+   'SANA 是一项医用大麻护理服务，将应用、给药设备与药盒回收连成一体。患者在应用中确认处方，用设备给药，再交还用完的药盒。把这三个步骤连在一起的，是记录。']],
+  [['The problem','課題','문제','问题'],['Cannabis-based medicines for conditions such as rare epilepsy prevent seizures rather than stop them, so they must be taken steadily and on time. Yet the record stops once the medicine enters the home: no one can tell whether the right dose was taken, or where the rest went. So the design covers the whole route, from the pharmacy to the patient and back.',
+   '希少てんかんなどに使われる大麻由来の治療薬は、発作を止める薬ではなく、発作を防ぐ薬です。決まった時間に継続して使う必要があります。しかし薬が患者の家に入った瞬間、記録は途切れます。決められた量を使ったのか、残った薬がどこへ行ったのかを確かめる方法がありません。そこで、薬が患者に届き、再び戻ってくるまでの道のり全体をデザインしました。',
+   '희귀 뇌전증 등에 쓰이는 대마 성분 치료제는 발작을 멈추는 약이 아니라 발작이 오지 않게 막는 약이라, 정해진 시간에 꾸준히 써야 합니다. 그런데 약이 환자의 집에 들어가는 순간 기록이 멈춥니다. 정해진 양을 썼는지, 남은 약이 어디로 갔는지 알 수 없습니다. 그래서 약이 환자에게 갔다가 다시 돌아오기까지의 길 전체를 디자인했습니다.',
+   '用于罕见癫痫等疾病的大麻成分药物，作用是预防发作，而不是中止发作，因此必须按时、持续使用。然而药品一进入患者家中，记录便中断了：是否按量使用、剩余的药去了哪里，都无从得知。因此，我们设计的是药品从送达患者到再次返回的完整路径。']],
+  [['The mechanism is the record','機構がそのまま記録になる','메커니즘이 곧 기록','结构即记录'],['Slide the cover down, rest the nozzle in the mouth and press the button once: a set dose comes out, with no smoking and no heating. A motor-driven leadscrew piston pushes the medicine from a single-use prescription cartridge, and the number of steps the motor takes is both the dose and the medical record.',
+   'スライドを下げ、ノズルを口に当ててボタンを一度押すと、決まった量が出ます。吸うことも、加熱することもありません。モーター駆動のリードスクリューピストンが使い切りの処方カートリッジから薬を押し出し、モーターが動いたステップ数がそのまま投薬量となり、医療記録になります。',
+   '슬라이드를 내리고 노즐을 입에 얹은 뒤 버튼을 한 번 누르면 정해진 양이 나옵니다. 피우지도, 가열하지도 않습니다. 모터 구동 리드스크루 피스톤이 1회용 처방 카트리지의 약을 밀어내고, 모터가 움직인 걸음 수가 곧 투약량이자 의료 기록이 됩니다.',
+   '拉下滑盖，将喷嘴放入口中，按一下按钮，便会释出设定的剂量，无需吸食，也无需加热。电机驱动的丝杠活塞从一次性处方药盒中推出药物，电机转动的步数既是给药量，也是医疗记录。']],
+  [['Closing the loop','循環を閉じる','고리를 닫는다','闭合循环'],['The app is reduced to two screens, Home and Records, and shares what the device recorded with the physician. Used cartridges go back in a return case that comes in the first box, so the usage record can be matched with what was returned. The system handles the management and leaves the patient an ordinary day.',
+   'アプリは「ホーム」と「記録」の二画面に絞り、デバイスが残した記録を主治医と共有します。使い終えたカートリッジは、最初の箱に入っている回収ケースで返却し、使用記録と照らし合わせることができます。管理はシステムが担い、患者には普通の一日を。',
+   '앱은 홈과 기록, 두 화면으로 줄였고 기기가 남긴 기록을 주치의와 공유합니다. 다 쓴 카트리지는 첫 상자에 들어 있는 회수 케이스에 모아 반납하고, 사용 기록과 맞춰 볼 수 있습니다. 관리는 시스템이 맡고, 환자에게는 평범한 하루를.',
+   '应用精简为“首页”和“记录”两个界面，并将设备留下的记录与主治医生共享。用完的药盒放入首个包装中附带的回收盒交还，即可与使用记录核对。管理交给系统，把平常的一天留给患者。']]]},
 {id:'reviva',t:'Reviva',year:'2025.',by:'solo',
  role:['Product design','プロダクトデザイン','제품 디자인','产品设计'],
  sub:['A cordless drill for home interior enthusiasts','ホームインテリア愛好家のためのコードレスドリル','홈 인테리어 애호가를 위한 무선 드릴','为家居装饰爱好者设计的无线电钻'],
@@ -368,7 +389,7 @@ function draw(){
   $('dback').textContent=T.back[L];
   $('skills').innerHTML=SKILLS.map(s=>`<li>${tx(s)}</li>`).join('');
   $('exp').innerHTML=EXP.map(([h,b])=>`<div class="exp"><b>${tx(h)}</b><p>${tx(b)}</p></div>`).join('');
-  $('out').innerHTML=P.map((p,i)=>{const [w,h]=p.img[0];return `<a class="m" href="#p-${p.id}"><div class="ph" style="aspect-ratio:${w}/${h}"><img src="${src(p,0,1)}" srcset="${srcset(p,0)}" sizes="(max-width:760px) 94vw, 48vw" alt="" width="${w}" height="${h}"${i>1?' loading="lazy"':''}></div><div class="mc"><h3>${nm(p)}</h3><span class="yr">${p.year}</span><p class="ds">${tx(p.sub)}</p><span class="yr">${p.by?T[p.by][L]:''}</span><p class="grey">${T.role[L]}: ${tx(p.role)}</p></div></a>`}).join('');
+  $('out').innerHTML=P.map((p,i)=>{const [w,h]=p.img[0];return `<a class="m" href="#p-${p.id}"><div class="ph" style="aspect-ratio:${w}/${h}"><img src="${src(p,0,1)}" srcset="${srcset(p,0)}" sizes="(max-width:760px) 94vw, 48vw" alt="" width="${w}" height="${h}"${i>1?' loading="lazy"':''}></div><div class="mc"><h3>${nm(p)}</h3><span class="yr">${p.year}</span><p class="ds">${tx(p.sub)}</p><span class="yr">${p.by?T[p.by][L]:''}</span>${p.role?`<p class="grey">${T.role[L]}: ${tx(p.role)}</p>`:''}</div></a>`}).join('');
 }
 function langMenu(box,on){box.querySelector('.lm').hidden=!on;box.querySelector('.lt').setAttribute('aria-expanded',on)}
 const langOpen=()=>[...document.querySelectorAll('.lang')].find(b=>!b.querySelector('.lm').hidden);
@@ -460,7 +481,7 @@ if(canHover)strip.addEventListener('pointermove',e=>{
 strip.addEventListener('click',e=>{const b=e.target.closest('.fr');if(b){const i=[...strip.children].indexOf(b);if(i!==cur)setFrame(i,'smooth')}});
 function render(p,at){
   $('dt').innerHTML=nm(p);$('dsub').textContent=p.sub[L];
-  $('dm').innerHTML=[['role',p.role],['year',LANGS.map(()=>p.year)],...(p.by?[['type',T[p.by]]]:[]),...p.meta].map(([k,v])=>`<dt>${T[k][L]}</dt><dd>${tx(v)}</dd>`).join('');
+  $('dm').innerHTML=[...(p.role?[['role',p.role]]:[]),['year',LANGS.map(()=>p.year)],...(p.by?[['type',T[p.by]]]:[]),...p.meta].map(([k,v])=>`<dt>${T[k][L]}</dt><dd>${tx(v)}</dd>`).join('');
   $('dtxt').innerHTML=p.secs.map(([h,b])=>`<section class="sec"><h3 class="mono">${tx(h)}</h3><p>${tx(b)}</p></section>`).join('');
   // lazy images in a hidden container are never fetched, so phones and desktops each load one set
   strip.innerHTML=p.img.map(([w,h,c],i)=>`<button class="fr" type="button" style="--ar:${(w/h).toFixed(4)}" aria-label="${tx(c)}"><img loading="lazy" src="${src(p,i)}" alt=""></button>`).join('');
