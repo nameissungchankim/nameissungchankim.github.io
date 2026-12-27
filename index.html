@@ -434,7 +434,7 @@ const P=[
 const byId=Object.fromEntries(P.map(p=>[p.id,p]));
 const $=id=>document.getElementById(id);
 const nm=p=>p.logo||esc(p.t); // a project's logo stands in for its name
-const src=(p,i,th)=>`img/${p.id}-${i+1}${th?'-t':''}.jpg?v=2`;
+const src=(p,i,th)=>`img/${p.id}-${i+1}${th?'-t':''}.jpg?v=3`;
 const srcset=(p,i)=>`${src(p,i,1)} ${Math.round(Math.min(1,1000/Math.max(p.img[i][0],p.img[i][1]))*p.img[i][0])}w, ${src(p,i)} ${p.img[i][0]}w`;
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const canHover=matchMedia('(hover:hover)').matches;
