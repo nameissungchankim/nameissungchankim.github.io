@@ -68,7 +68,9 @@ h1,h2,h3{font-weight:500;letter-spacing:-.035em;line-height:1.02;text-wrap:balan
 /* playful greeting (?play=1): every letter can be nudged, tapped and thrown */
 .hero h1.play{user-select:none;-webkit-user-select:none}
 .play .w{display:inline-block;white-space:nowrap}
-.play .c{display:inline-block;will-change:transform;cursor:grab;touch-action:pan-y}
+.play .c{display:inline-block}
+.play.toy .c{will-change:transform;cursor:grab;touch-action:pan-y}
+.play.calm .c{text-align:center}
 .play .c.held{cursor:grabbing;position:relative;z-index:2}
 
 /* works: one cover each. Wide screens keep every project in one row and the picked one opens up;
@@ -442,7 +444,7 @@ function draw(){
   $('work').style.setProperty('--n',P.length);
   $('out').innerHTML=P.map((p,i)=>`<a class="m" data-i="${i}" href="#p-${p.id}"><div class="pw"><div class="ph"><img src="${src(p,0,1)}" srcset="${srcset(p,0)}" sizes="(max-width:700px) 94vw, 47vw" alt="" width="${p.img[0][0]}" height="${p.img[0][1]}"${i>1?' loading="lazy"':''}></div></div><div class="mc"><h3>${esc(p.t)}</h3><span class="yr">${p.year}</span><p class="ds">${tx(p.sub)}</p><span class="yr">${p.by?T[p.by][L]:''}</span>${p.role?`<p class="grey">${T.role[L]}: ${tx(p.role)}</p>`:''}</div></a>`).join('');
   if(started)pick(cov);
-  if(started)playful();
+  if(started&&document.querySelector('.hero h1').offsetParent)playful();
 }
 function langMenu(box,on){box.querySelector('.lm').hidden=!on;box.querySelector('.lt').setAttribute('aria-expanded',on)}
 const langOpen=()=>[...document.querySelectorAll('.lang')].find(b=>!b.querySelector('.lm').hidden);
@@ -588,7 +590,8 @@ draw();tab();bar();route(true);
 /* the row starts even, then the first project opens */
 /* playful greeting, a trial behind ?play=1 */
 let playful=()=>{};
-if(!reduce&&new URLSearchParams(location.search).has('play')){
+const trial=reduce?null:new URLSearchParams(location.search).get('play');
+if(trial==='1'){
   const h1=document.querySelector('.hero h1'),hero=h1.parentNode;
   let C=[],held=null,raf=0,last=0,px=0,py=0,pt=0;
   const em=()=>parseFloat(getComputedStyle(h1).fontSize);
@@ -596,7 +599,7 @@ if(!reduce&&new URLSearchParams(location.search).has('play')){
   const measure=()=>{const r=hero.getBoundingClientRect();C.forEach(c=>{c.el.style.transform='';const b=c.el.getBoundingClientRect();c.hx=b.left-r.left+b.width/2;c.hy=b.top-r.top+b.height/2;c.w=b.width;c.h=b.height*.72});C.forEach(put)};
   const put=c=>{c.el.style.transform=c.x||c.y||c.a?`translate(${c.x.toFixed(1)}px,${c.y.toFixed(1)}px) rotate(${c.a.toFixed(2)}deg)`:''};
   playful=intro=>{
-    const text=T.hello[L];h1.classList.add('play');h1.setAttribute('aria-label',text);h1.setAttribute('role','heading');h1.setAttribute('aria-level','1');h1.textContent='';C=[];held=null;
+    const text=T.hello[L];h1.classList.add('play','toy');h1.setAttribute('aria-label',text);h1.setAttribute('role','heading');h1.setAttribute('aria-level','1');h1.textContent='';C=[];held=null;
     (text.match(/\s+|[^\s、，]+[、，]?/g)||[]).forEach(t=>{
       if(!t.trim()){h1.append(' ');return}
       const w=document.createElement('span');w.className='w';w.ariaHidden='true';h1.append(w);
@@ -661,7 +664,49 @@ if(!reduce&&new URLSearchParams(location.search).has('play')){
   h1.addEventListener('pointerup',drop);h1.addEventListener('pointercancel',drop);
   addEventListener('resize',()=>{if(C.length)measure()});
   document.fonts.ready.then(()=>{if(h1.offsetParent)playful(true)});
-  addEventListener('hashchange',()=>setTimeout(()=>{if(h1.offsetParent)C.length?measure():playful(true)},60));
+  addEventListener('hashchange',()=>setTimeout(()=>{if(h1.offsetParent)h1.querySelector('.c')?measure():playful(!C.length)},60));
+}
+/* calm trial, ?play=2: letters turn thin around the pointer; each keeps its width, so the line never moves */
+if(trial==='2'){
+  const h1=document.querySelector('.hero h1'),hero=h1.parentNode,BASE=500,THIN=100;
+  let C=[],raf=0,last=0,mx=0,my=0,on=false;
+  document.head.insertAdjacentHTML('beforeend','<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,100..600&family=Noto+Sans+JP:wght@100..500&family=Noto+Sans+SC:wght@100..500&display=swap">');
+  const wake=()=>{if(!raf){last=performance.now();raf=requestAnimationFrame(step)}};
+  playful=intro=>{
+    const text=T.hello[L];h1.classList.add('play','calm');h1.setAttribute('aria-label',text);h1.setAttribute('role','heading');h1.setAttribute('aria-level','1');h1.textContent='';C=[];
+    (text.match(/\s+|[^\s、，]+[、，]?/g)||[]).forEach(t=>{
+      if(!t.trim()){h1.append(' ');return}
+      const w=document.createElement('span');w.className='w';w.ariaHidden='true';h1.append(w);
+      for(const ch of t){const el=document.createElement('span');el.className='c';el.textContent=ch;w.append(el);C.push({el,v:BASE,s:BASE,wait:0})}
+    });
+    fit();requestAnimationFrame(()=>document.fonts.ready.then(fit));
+    if(intro){C.forEach((c,i)=>{c.v=THIN;c.wait=.25+i*.05});paint();wake()}
+  };
+  const fit=()=>{
+    if(!h1.offsetParent)return;
+    C.forEach(c=>{c.el.style.width=c.el.style.fontWeight=''});
+    const em=parseFloat(getComputedStyle(h1).fontSize);
+    C.map(c=>c.el.getBoundingClientRect().width/em).forEach((w,i)=>{C[i].el.style.width=w.toFixed(4)+'em';C[i].s=0});paint();
+  };
+  const paint=()=>C.forEach(c=>{const v=Math.round(c.v);if(v!==c.s){c.s=v;c.el.style.fontWeight=v===BASE?'':v}});
+  function step(now){
+    const dt=Math.min(.05,(now-last)/1000)||.016,R=parseFloat(getComputedStyle(h1).fontSize)*1.9;last=now;let busy=false;
+    const box=C.map(c=>c.el.getBoundingClientRect());
+    C.forEach((c,i)=>{
+      if(c.wait>0){c.wait-=dt;busy=true;return}
+      let to=BASE;
+      if(on){const b=box[i],k=Math.max(0,1-Math.hypot(b.left+b.width/2-mx,b.top+b.height/2-my)/R);to=BASE-(BASE-THIN)*k*k*(3-2*k)}
+      c.v+=(to-c.v)*(1-Math.exp(-dt*(to<c.v?9:3.2)));
+      if(Math.abs(to-c.v)<1)c.v=to;else busy=true;
+    });
+    paint();raf=busy?requestAnimationFrame(step):0;
+  }
+  const move=e=>{mx=e.clientX;my=e.clientY;on=true;wake()},leave=()=>{on=false;wake()};
+  hero.addEventListener('pointermove',move);hero.addEventListener('pointerdown',move);
+  hero.addEventListener('pointerleave',leave);hero.addEventListener('pointercancel',leave);
+  hero.addEventListener('pointerup',e=>{if(e.pointerType!=='mouse')setTimeout(leave,350)});
+  document.fonts.ready.then(()=>{if(h1.offsetParent)playful(true)});
+  addEventListener('hashchange',()=>setTimeout(()=>{if(h1.offsetParent&&!h1.querySelector('.c'))playful(!C.length)},60));
 }
 setTimeout(()=>{started=true;pick(cov)},reduce||open?0:450);
 }
