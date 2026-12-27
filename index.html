@@ -73,13 +73,11 @@ h1,h2,h3{font-weight:500;letter-spacing:-.035em;line-height:1.02;text-wrap:balan
 .whead{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:44px;margin-bottom:6px}
 .whead h2{font-size:17px;line-height:1.35;letter-spacing:-.015em}
 .whead sup{font-size:.72em;line-height:0;margin-left:.25em;font-variant-numeric:tabular-nums}
-.vw{display:flex;align-items:center;font-size:14px;font-weight:500;letter-spacing:0;text-transform:uppercase}
-.vw span{margin-right:12px;font-size:12px;font-weight:400;color:var(--grey)}
-.vw button{position:relative;min-height:34px;padding:0 14px;border:1px solid var(--ink);text-transform:inherit;letter-spacing:inherit;color:var(--ink);transition:background .2s,color .2s}
-.vw button::after{content:'';position:absolute;inset:-6px 0}
-.vw button+button{border-left:0}
-.vw button:hover{background:var(--box)}
-.vw button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.vw{display:flex;align-items:center;font-size:7px;font-weight:500;letter-spacing:.02em;text-transform:uppercase}
+.vw span{margin-right:10px;font-size:6px;font-weight:400;color:var(--grey)}
+.vw button{min-height:44px;padding:0 4px;font-size:inherit;text-transform:inherit;letter-spacing:inherit;color:var(--soft);transition:color .2s}
+.vw button:last-child{padding-right:0}
+.vw button[aria-pressed=true],.vw button:hover{color:var(--ink)}
 .jrow{display:grid;gap:44px}
 .m{display:block;min-width:0}
 .ph{position:relative;aspect-ratio:4/3;background:var(--box);overflow:hidden}
