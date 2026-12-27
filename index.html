@@ -433,7 +433,7 @@ const P=[
 ];
 const byId=Object.fromEntries(P.map(p=>[p.id,p]));
 const $=id=>document.getElementById(id);
-const nm=p=>p.logo||esc(p.t); // a project's logo stands in for its name
+const nm=p=>p.logo||esc(p.t); // inside a project its logo stands in for its name; the home page uses plain text
 const src=(p,i,th)=>`img/${p.id}-${i+1}${th?'-t':''}.jpg?v=3`;
 const srcset=(p,i)=>`${src(p,i,1)} ${Math.round(Math.min(1,1000/Math.max(p.img[i][0],p.img[i][1]))*p.img[i][0])}w, ${src(p,i)} ${p.img[i][0]}w`;
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -459,9 +459,9 @@ function draw(){
   $('exp').innerHTML=EXP.map(([h,b])=>`<div class="exp"><b>${tx(h)}</b><p>${tx(b)}</p></div>`).join('');
   drawCover();
   $('work').style.setProperty('--n',P.length);
-  $('out').innerHTML=P.map((p,i)=>`<a class="m" data-i="${i}" href="#p-${p.id}"><div class="pw"><div class="ph"><img src="${src(p,0,1)}" srcset="${srcset(p,0)}" sizes="(max-width:700px) 94vw, 47vw" alt="" width="${p.img[0][0]}" height="${p.img[0][1]}"${i>1?' loading="lazy"':''}></div></div><div class="mc"><h3>${nm(p)}</h3><span class="yr">${p.year}</span><p class="ds">${tx(p.sub)}</p><span class="yr">${p.by?T[p.by][L]:''}</span>${p.role?`<p class="grey">${T.role[L]}: ${tx(p.role)}</p>`:''}</div></a>`).join('');
+  $('out').innerHTML=P.map((p,i)=>`<a class="m" data-i="${i}" href="#p-${p.id}"><div class="pw"><div class="ph"><img src="${src(p,0,1)}" srcset="${srcset(p,0)}" sizes="(max-width:700px) 94vw, 47vw" alt="" width="${p.img[0][0]}" height="${p.img[0][1]}"${i>1?' loading="lazy"':''}></div></div><div class="mc"><h3>${esc(p.t)}</h3><span class="yr">${p.year}</span><p class="ds">${tx(p.sub)}</p><span class="yr">${p.by?T[p.by][L]:''}</span>${p.role?`<p class="grey">${T.role[L]}: ${tx(p.role)}</p>`:''}</div></a>`).join('');
   $('ixp').innerHTML=pics('30vw');
-  $('ix').innerHTML=P.map((p,i)=>`<li><a data-i="${i}" href="#p-${p.id}"><h3>${nm(p)}</h3><span>${tx(p.sub)}</span><span>${p.role?tx(p.role):''}</span><span>${p.by?T[p.by][L]:''}</span><span class="y">${p.year}</span></a></li>`).join('');
+  $('ix').innerHTML=P.map((p,i)=>`<li><a data-i="${i}" href="#p-${p.id}"><h3>${esc(p.t)}</h3><span>${tx(p.sub)}</span><span>${p.role?tx(p.role):''}</span><span>${p.by?T[p.by][L]:''}</span><span class="y">${p.year}</span></a></li>`).join('');
   if(started)pick(cov);
 }
 function langMenu(box,on){box.querySelector('.lm').hidden=!on;box.querySelector('.lt').setAttribute('aria-expanded',on)}
@@ -484,7 +484,7 @@ let cov=0,covT=0,started=false;
 const pics=sizes=>P.map((p,i)=>`<img data-i="${i}" src="${src(p,0,1)}" srcset="${srcset(p,0)}" sizes="${sizes}" alt="" loading="lazy">`).join('');
 function drawCover(){
   $('cph').innerHTML=pics('94vw');
-  $('cls').innerHTML=P.map((p,i)=>`<li><button type="button" data-i="${i}">${nm(p)}</button></li>`).join('');
+  $('cls').innerHTML=P.map((p,i)=>`<li><button type="button" data-i="${i}">${esc(p.t)}</button></li>`).join('');
 }
 function pick(i){
   cov=i;
