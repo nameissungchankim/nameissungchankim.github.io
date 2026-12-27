@@ -1,13 +1,12 @@
-/* The greeting and the big asterisk as metal objects. The real <h1> stays in the page and gives every letter its place.
-   glyphs.json: letter outlines (Inter Display, Pretendard, Noto Sans JP/SC, all SIL OFL), 1000 units per em. */
+/* The metal asterisk at the end of the greeting. index.html puts a plain * there first; this draws over its place. */
 import * as T from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js';
-const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const hero=document.querySelector('.hero'),h1=hero.querySelector('h1'),lede=hero.querySelector('.lede'),next=hero.querySelector('.next');
-const glyphs=await(await fetch('glyphs.json?v=1')).json();
-const canvas=document.createElement('canvas');canvas.className='metal';canvas.setAttribute('aria-hidden','true');
-const gl=new T.WebGLRenderer({canvas,alpha:true,antialias:true,powerPreference:'low-power'});
+/* outline of the * in Inter Display Medium (SIL OFL), 1000 units per em */
+const STAR='M284 318L207 318L214 469L87 387L49 454L183 522L49 591L87 659L214 577L207 728L284 728L277 577L404 659L442 591L308 522L442 454L404 387L277 469L284 318Z';
+const canvas=document.createElement('canvas');canvas.className='metal';
+const gl=new T.WebGLRenderer({canvas,alpha:true,antialias:true});
 gl.setClearColor(0,0);
-const scene=new T.Scene(),cam=new T.PerspectiveCamera(24,1,10,9000);
+/* one unit is one em/1000; the view is 1100 units wide, the same as .metal in the page */
+const scene=new T.Scene(),cam=new T.PerspectiveCamera(24,1,100,9000);cam.position.z=550/Math.tan(12*Math.PI/180);
 
 /* studio: dark room, a few soft light panels */
 {
@@ -22,12 +21,11 @@ const scene=new T.Scene(),cam=new T.PerspectiveCamera(24,1,10,9000);
   add(5,16,5,0,14,9);add(3.2,5,16,-13,3,5);add(1.5,22,2,0,-9,12);add(4,10,4,-6,9,-12);
   const p=new T.PMREMGenerator(gl);scene.environment=p.fromScene(s,.015).texture;p.dispose();
 }
-const metal=new T.MeshStandardMaterial({color:0xd6d6d6,metalness:1,roughness:.14});
+const metal=new T.MeshStandardMaterial({color:0xb4b4b6,metalness:1,roughness:.13});
 
 /* extrude with a round edge; normals come from the outline itself, so straight strokes shade evenly and curves stay smooth */
-/* slim: how far each side moves in when the letter turns thin; kept as a morph target */
-function solid(shapes,depth,b,slim){
-  const P=[],N=[],M=[],S=8,tb=8,tri=(a,b,c)=>{for(const v of [a,b,c]){P.push(v[0],v[1],v[2]);N.push(v[3],v[4],v[5]);if(slim)M.push(v[6]-v[0],v[7]-v[1],v[8]-v[2])}};
+function solid(shapes,depth,b){
+  const P=[],N=[],S=8,tri=(a,b,c)=>{for(const v of [a,b,c]){P.push(v[0],v[1],v[2]);N.push(v[3],v[4],v[5]);}};
   const put=(w,d)=>{const t=Math.max(0,d-w.far);return[w.p.x-w.mx*d+w.tx*t,w.p.y-w.my*d+w.ty*t]};
   for(const sh of shapes){
     const e=sh.extractPoints(14),clean=(q,ccw)=>{q=q.filter((p,i)=>p.distanceTo(q[(i+1)%q.length])>.6);return T.ShapeUtils.isClockWise(q)===ccw?q.reverse():q};
@@ -48,7 +46,7 @@ function solid(shapes,depth,b,slim){
       const prof=[];
       for(let s=0;s<=S;s++){const t=(s/S-1)*Math.PI/2;prof.push([Math.cos(t),Math.sin(t),-depth/2])}
       for(let s=0;s<=S;s++){const t=s/S*Math.PI/2;prof.push([Math.cos(t),Math.sin(t),depth/2])}
-      const at=(w,m,[c,z,o])=>[...put(w,b*(1-c)),o+z*b,m.x*c,m.y*c,z,...put(w,slim+tb*(1-c)),o*.5+z*tb];
+      const at=(w,m,[c,z,o])=>[...put(w,b*(1-c)),o+z*b,m.x*c,m.y*c,z];
       for(let i=0;i<n;i++){const A=V[i],B=V[(i+1)%n];
         for(let s=0;s<prof.length-1;s++){const a=at(A,A.v,prof[s]),c=at(B,B.u,prof[s]),d=at(B,B.u,prof[s+1]),e=at(A,A.v,prof[s+1]);tri(a,c,d);tri(a,d,e)}}
       rings.push(...V);
@@ -56,77 +54,68 @@ function solid(shapes,depth,b,slim){
     /* the flat face, cut to the inset outline so it never covers the round edge */
     let k=0;const inset=q=>q.map(()=>{const v=rings[k++];return new T.Vector2(...put(v,b*.8))}),fo=inset(outer),fh=holes.map(inset);
     for(const [a,c,d] of T.ShapeUtils.triangulateShape(fo,fh))for(const z of [1,-1]){
-      const w=i=>[...put(rings[i],b),z*(depth/2+b),0,0,z,...put(rings[i],slim+tb),z*(depth/4+tb)];
+      const w=i=>[...put(rings[i],b),z*(depth/2+b),0,0,z];
       z>0?tri(w(a),w(c),w(d)):tri(w(a),w(d),w(c));
     }
   }
   const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(P,3));g.setAttribute('normal',new T.Float32BufferAttribute(N,3));
-  if(slim){g.morphAttributes.position=[new T.Float32BufferAttribute(M,3)];g.morphTargetsRelative=true}
   return g;
 }
-const cache=new Map();
-function shape(key,depth,bevel,slim=0){
-  const id=key+depth;if(cache.has(id))return cache.get(id);
-  const g=glyphs[key];if(!g)return null;
-  const path=new T.ShapePath();
-  for(const m of g[1].matchAll(/([MLQCZ])([^MLQCZ]*)/g)){const v=m[2].trim().split(/\s+/).map(Number);if(m[1]==='M')path.moveTo(...v);else if(m[1]==='L')path.lineTo(...v);else if(m[1]==='Q')path.quadraticCurveTo(...v);else if(m[1]==='C')path.bezierCurveTo(...v)}
-  /* the outer outline is the one with the largest area; its direction tells holes from bodies */
-  let big=0;path.subPaths.forEach(s=>{const r=T.ShapeUtils.area(s.getPoints());if(Math.abs(r)>Math.abs(big))big=r});
-  const e=solid(path.toShapes(big>0),depth,bevel,slim);
-  const c=new T.Box3().setFromBufferAttribute(e.attributes.position).getCenter(new T.Vector3());e.translate(-c.x,-c.y,-c.z);
-  const r={g:e,x:c.x,y:c.y};cache.set(id,r);return r;
-}
+const shape=new T.Shape();
+for(const m of STAR.matchAll(/([ML])(\d+) (\d+)/g))shape[m[1]==='M'?'moveTo':'lineTo'](+m[2],+m[3]);
+const star=new T.Mesh(solid([shape],62,25).translate(-245.5,-523,0),metal);star.scale.setScalar(1.38);scene.add(star);
 
-const text=new T.Group(),star=new T.Mesh(shape('*',84,25).g,metal);scene.add(text,star);
-let W=0,H=0,on=true,show=false,mx=0,my=0,tx=0,ty=0,spin=0,last=0;
-let reach=1,near=false,px=0,py=0;
-export function layout(){
-  if(!h1.offsetParent||!h1.firstChild)return;
-  const R=hero.getBoundingClientRect(),em=parseFloat(getComputedStyle(h1).fontSize),k=em/1000,lang=document.documentElement.lang.slice(0,2);
-  W=R.width;H=R.height;reach=em*1.9;
-  gl.setPixelRatio(Math.min(devicePixelRatio||1,2));gl.setSize(W,H,false);
-  cam.aspect=W/H;cam.position.z=H/2/Math.tan(cam.fov*Math.PI/360);cam.far=cam.position.z*3;cam.updateProjectionMatrix();
-  text.clear();
-  const node=h1.firstChild,s=node.data,r=document.createRange();
-  for(let i=0;i<s.length;i++){
-    if(!s[i].trim())continue;
-    r.setStart(node,i);r.setEnd(node,i+1);
-    const b=r.getBoundingClientRect(),cjk=s.charCodeAt(i)>0x2fff,q=shape(glyphs[lang+s[i]]?lang+s[i]:s[i],cjk?44:46,cjk?22:31,cjk?(lang==='ko'?22:16):28);
-    if(!q)continue;
-    const m=new T.Mesh(q.g,metal);m.scale.setScalar(k);
-    m.position.set(b.left-R.left+q.x*k-W/2,H/2-(b.top-R.top+b.height*.8007-q.y*k),0);
-    m.frustumCulled=false;m.userData.u=(b.left+b.width/2-R.left)/W;text.add(m);
-  }
-  /* the asterisk floats in the free space above the greeting */
-  const top=Math.max(lede.getBoundingClientRect().bottom,next.getBoundingClientRect().bottom)-R.top,bot=h1.getBoundingClientRect().top-R.top,gap=bot-top,wide=W>700;
-  const size=Math.min(gap*(wide?.96:.72),W*(wide?.3:.62));
-  star.visible=size>70;star.scale.setScalar(size/520);
-  star.position.set(wide?W*.18:W*.08,H/2-(top+gap*(wide?.46:.5)),0);
-  if(!show){show=true;hero.prepend(canvas);requestAnimationFrame(()=>hero.classList.add('metal-on'))}
-  draw(0);
-}
-function draw(dt){
-  mx+=(tx-mx)*(1-Math.exp(-dt*4));my+=(ty-my)*(1-Math.exp(-dt*4));spin+=dt;
-  const drift=still?0:Math.sin(spin*.35)*.1;
-  scene.environmentRotation.set(my*.2,mx*.35+drift,0);
-  for(const m of text.children){const d=m.userData.u*2-1-mx;m.rotation.set(my*.16,mx*.14-d*.08,0);
-    /* thin only around the pointer: quick to thin, slow to fill out again */
-    const v=near?Math.max(0,1-Math.hypot(m.position.x-px,m.position.y-py)/reach):0,to=v*v*(3-2*v),w=m.morphTargetInfluences;
-    w[0]+=(to-w[0])*(1-Math.exp(-dt*(to>w[0]?9:3.2)))}
-  star.rotation.set(.28+my*.5+Math.sin(spin*.5)*.08,-.5+mx*.9+Math.sin(spin*.3)*.35,.12+(still?0:spin*.07));
+/* it rests quietly; the pointer makes it lean, slide a little and turn, and a spring brings it home */
+const REACH=95;
+let px=0,py=0,near=false,x=0,y=0,vx=0,vy=0,rx=0,ry=0,turn=0,spin=0,raf=0,last=0,em=0;
+function draw(){
+  star.position.set(x,y,0);
+  star.rotation.set(.26+ry,-.42+rx,.12+turn);
+  scene.environmentRotation.set(ry*.5,rx*.8,0);
   gl.render(scene,cam);
 }
-function loop(now){
-  const dt=Math.min(.05,(now-last)/1000);last=now;
-  if(on&&!document.hidden&&show&&h1.offsetParent)draw(dt);
-  requestAnimationFrame(loop);
+function step(now){
+  const dt=Math.min(.033,(now-last)/1000)||.016;last=now;
+  let gx=0,gy=0,k=0;
+  if(near&&em){
+    const b=canvas.getBoundingClientRect(),dx=(px-b.left-b.width/2)/em,dy=(b.top+b.height/2-py)/em,d=Math.hypot(dx,dy)||1;
+    k=Math.min(1,d/1.2)*(.35+.65*Math.exp(-d/5));gx=dx/d*k;gy=dy/d*k;
+  }
+  vx+=((gx*REACH-x)*70-vx*11)*dt;vy+=((gy*REACH-y)*70-vy*11)*dt;x+=vx*dt;y+=vy*dt;
+  const l=Math.hypot(x,y);if(l>REACH*1.25){x*=REACH*1.25/l;y*=REACH*1.25/l}
+  const e=1-Math.exp(-dt*6);rx+=(gx*.75-rx)*e;ry+=(-gy*.6-ry)*e;
+  /* six arms: any turn settles on the nearest sixth, so it always comes back to the same shape */
+  const sixth=Math.PI/3,home=Math.round(turn/sixth)*sixth;
+  spin+=((home-turn)*26-spin*3.2)*dt;turn+=spin*dt;
+  draw();
+  const busy=near&&moved>now-1500||Math.abs(vx)+Math.abs(vy)>.5||Math.abs(spin)+Math.abs(home-turn)>.002||Math.abs(gx*.75-rx)+Math.abs(gy*.6+ry)>.002;
+  raf=busy&&canvas.isConnected?requestAnimationFrame(step):0;
 }
-const move=e=>{const r=hero.getBoundingClientRect();px=e.clientX-r.left-W/2;py=H/2-(e.clientY-r.top);near=e.clientY>=r.top&&e.clientY<=r.bottom;tx=Math.max(-1,Math.min(1,(e.clientX-r.left)/r.width*2-1));ty=Math.max(-1,Math.min(1,(e.clientY-r.top)/r.height*2-1))};
-new IntersectionObserver(e=>{on=e[0].isIntersecting}).observe(hero);
-new ResizeObserver(layout).observe(hero);
-await document.fonts.ready;layout();
-if(!still){addEventListener('pointermove',move,{passive:true});hero.addEventListener('pointerdown',move,{passive:true});
-  const leave=()=>{near=false};hero.addEventListener('pointerleave',leave);addEventListener('pointercancel',leave);document.documentElement.addEventListener('pointerleave',leave);
-  addEventListener('pointerup',e=>{if(e.pointerType!=='mouse')setTimeout(leave,350)});
-  requestAnimationFrame(t=>{last=t;loop(t)})}
-export const thinness=()=>text.children.map(m=>+m.morphTargetInfluences[0].toFixed(2));
+let moved=0;
+const wake=()=>{if(!raf&&em){last=performance.now();raf=requestAnimationFrame(step)}};
+/* called by the page whenever the greeting is written again */
+export function attach(){
+  const at=document.querySelector('.ast i');if(!at)return;
+  if(canvas.parentNode!==at)at.append(canvas);
+  if(!at.offsetParent)return;
+  em=parseFloat(getComputedStyle(at).fontSize);
+  gl.setPixelRatio(Math.min(3,Math.max(2,devicePixelRatio||1)));gl.setSize(em*1.1,em*1.1,false);
+  draw();document.querySelector('.hero').classList.add('metal-on');
+}
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
+  const move=e=>{
+    const n=performance.now(),dt=Math.max(8,n-moved);
+    if(near&&dt<120&&em){
+      /* passing by gives it a turn, like brushing a pinwheel */
+      const b=canvas.getBoundingClientRect(),ax=(e.clientX-b.left-b.width/2)/em,ay=(b.top+b.height/2-e.clientY)/em,d=Math.hypot(ax,ay);
+      if(d<1.1)spin+=Math.max(-3,Math.min(3,(ax*-(e.clientY-py)-ay*(e.clientX-px))/em*(1.1-d)*26));
+      spin=Math.max(-9,Math.min(9,spin));
+    }
+    px=e.clientX;py=e.clientY;near=true;moved=n;wake();
+  },leave=()=>{near=false;wake()};
+  addEventListener('pointermove',move,{passive:true});addEventListener('pointerdown',move,{passive:true});
+  addEventListener('pointercancel',leave);document.documentElement.addEventListener('pointerleave',leave);
+  addEventListener('pointerup',e=>{if(e.pointerType!=='mouse')leave()});
+}
+addEventListener('resize',attach);
+export const state=()=>({x:Math.round(x),y:Math.round(y),turn:+turn.toFixed(2),busy:!!raf});

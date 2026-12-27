@@ -11,7 +11,7 @@
 <meta property="og:url" content="https://nameissungchankim.github.io/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..600&family=Noto+Sans+JP:wght@400;500&family=Noto+Sans+SC:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,100..600&family=Noto+Sans+JP:wght@100..500&family=Noto+Sans+SC:wght@100..500&display=swap" rel="stylesheet">
 <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet">
 <style>
 /* Quiet Swiss studio site: warm paper, black type, renders carry the colour.
@@ -57,21 +57,24 @@ h1,h2,h3{font-weight:500;letter-spacing:-.035em;line-height:1.02;text-wrap:balan
 
 /* intro: fills the first screen on every device, the projects start below it */
 .hero{--top:60px;display:flex;flex-wrap:wrap;justify-content:space-between;align-content:space-between;gap:32px;min-height:calc(100vh - var(--top));min-height:calc(100svh - var(--top));padding:clamp(20px,4svh,48px) var(--pad) clamp(20px,3.4svh,40px)}
-.hero h1{flex:0 0 100%;order:3;font-size:min(11.4vw,38svh);letter-spacing:-.06em;line-height:.95;margin-left:-.05em}
-:root:is(:lang(ko),:lang(zh)) .hero h1{font-size:min(9.4vw,34svh);line-height:1.1;margin-left:-.03em}
+.hero h1{flex:0 0 100%;order:3;font-size:min(10.9vw,38svh);letter-spacing:-.06em;line-height:.95;margin-left:-.05em}
+:root:is(:lang(ko),:lang(zh)) .hero h1{font-size:min(9vw,34svh);line-height:1.1;margin-left:-.03em}
 :root:lang(zh) .hero h1{font-size:min(8.9vw,34svh)}
 :root:lang(ja) .hero h1{font-size:min(6.8vw,30svh);line-height:1.15;margin-left:0}
 .lede{max-width:17em;font-size:clamp(19px,1.8vw,32px);line-height:1.3;letter-spacing:-.025em}
 .next{align-self:flex-start;display:flex;align-items:center;min-height:44px;margin-top:-8px;font-size:17px;font-weight:500;letter-spacing:-.015em}
 .next::after{content:'↓';margin-left:.4em}
 
-/* metal greeting: the canvas draws over the real heading, see metal.js */
-.hero{position:relative}
-.metal{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:0;transition:opacity .6s}
-.lede,.next{position:relative;z-index:1}
-.hero h1{word-break:keep-all;transition:color .4s}
-.metal-on .metal{opacity:1}
-.metal-on h1{color:transparent}
+/* greeting: flat letters that turn thin around the pointer, closed by a metal asterisk (metal.js) in place of the full stop */
+.hero{overflow-x:clip}
+.hero h1{word-break:keep-all;user-select:none;-webkit-user-select:none}
+.hero .w{display:inline-block;white-space:nowrap}
+.hero .c{display:inline-block;text-align:center}
+.ast{display:inline-block;width:.62em;margin-left:.05em}
+.ast i{position:relative;display:inline-block;width:0;height:0;font-style:normal;letter-spacing:0}
+.metal{position:absolute;left:.31em;top:-.45em;width:1.1em;height:1.1em;transform:translate(-50%,-50%);pointer-events:none}
+.metal-on .ast b{display:none}
+.ast b{font-weight:500}
 
 /* works: one cover each. Wide screens keep every project in one row and the picked one opens up;
    the same list can be read as an index */
@@ -186,8 +189,8 @@ html{scroll-padding-top:100px}
 .top nav{grid-row:2;grid-column:1/-1;gap:22px;border-bottom:1px solid var(--line)}
 .top nav a{padding:13px 0}
 .hero{--top:91px;flex-flow:column;justify-content:flex-start;gap:8px;padding:26px var(--pad) 22px}
-.hero h1{font-size:min(20.4vw,17svh)}
-:root:lang(ko) .hero h1{font-size:min(16.6vw,16svh)}
+.hero h1{font-size:min(18.6vw,17svh)}
+:root:lang(ko) .hero h1{font-size:min(15.8vw,16svh)}
 :root:lang(zh) .hero h1{font-size:min(14vw,16svh)}
 :root:lang(ja) .hero h1{font-size:min(11.5vw,16svh)}
 .lede{max-width:none;font-size:22px}
@@ -312,7 +315,7 @@ body:not([data-tab=work]) :is(.hero,.works),body:not([data-tab=about]) .about,bo
 const LANGS=[['en','English'],['ja','日本語'],['ko','한국어'],['zh','简体中文']];
 const T={
  work:['Work','作品','작업','作品'],about:['About','プロフィール','소개','关于'],contact:['Contact','連絡先','연락처','联系'],
- hello:["Hello! I'm Sungchan.",'こんにちは、ソンチャンです。','안녕하세요, 김성찬입니다.','你好，我是 Sungchan。'],
+ hello:["Hello! I'm Sungchan*",'こんにちは、ソンチャンです*','안녕하세요, 김성찬입니다*','你好，我是 Sungchan*'],
  lede:['An industrial designer who solves familiar problems in unfamiliar ways.','見慣れた問題を、見慣れない方法で解決するインダストリアルデザイナーです。','익숙한 문제를 낯선 방식으로 해결하는 산업디자이너입니다.','以陌生的方式解决熟悉问题的工业设计师。'],
  works:['Selected works','主な作品','주요 작업','精选作品'],
  bio:["I'm an industrial designer who solves familiar problems in unfamiliar ways. Curiosity and exploring many cultures have widened how I see, and sometimes I dig into niche corners to look at a problem from an angle others don't. I'm highly proficient in 3D tools and take my work from modelling to final render myself. I'm just as proficient at working with AI.",
@@ -443,7 +446,7 @@ function draw(){
   $('work').style.setProperty('--n',P.length);
   $('out').innerHTML=P.map((p,i)=>`<a class="m" data-i="${i}" href="#p-${p.id}"><div class="pw"><div class="ph"><img src="${src(p,0,1)}" srcset="${srcset(p,0)}" sizes="(max-width:700px) 94vw, 47vw" alt="" width="${p.img[0][0]}" height="${p.img[0][1]}"${i>1?' loading="lazy"':''}></div></div><div class="mc"><h3>${esc(p.t)}</h3><span class="yr">${p.year}</span><p class="ds">${tx(p.sub)}</p><span class="yr">${p.by?T[p.by][L]:''}</span>${p.role?`<p class="grey">${T.role[L]}: ${tx(p.role)}</p>`:''}</div></a>`).join('');
   if(started)pick(cov);
-  if(started&&metal)document.fonts.ready.then(metal.layout);
+  greet();
 }
 function langMenu(box,on){box.querySelector('.lm').hidden=!on;box.querySelector('.lt').setAttribute('aria-expanded',on)}
 const langOpen=()=>[...document.querySelectorAll('.lang')].find(b=>!b.querySelector('.lm').hidden);
@@ -585,11 +588,54 @@ addEventListener('keydown',e=>{
     if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}
   }
 });
-draw();tab();bar();route(true);
 /* the row starts even, then the first project opens */
-/* metal greeting; without WebGL the plain heading stays */
+/* the greeting: letters turn thin around the pointer, each keeps its width so the line never moves */
 let metal=null;
-if(document.createElement('canvas').getContext('webgl2'))import('./metal.js?v=2').then(m=>{metal=m}).catch(()=>{});
+const h1=document.querySelector('.hero h1'),BASE=500,THIN=100;
+let C=[];
+function greet(){
+  const text=T.hello[L];h1.setAttribute('aria-label',text.replace('*','.'));h1.textContent='';C=[];
+  (text.match(/\s+|[^\s、，]+[、，]?/g)||[]).forEach(t=>{
+    if(!t.trim()){h1.append(' ');return}
+    const w=document.createElement('span');w.className='w';w.ariaHidden='true';h1.append(w);
+    for(const ch of t){
+      const el=document.createElement('span');w.append(el);
+      if(ch==='*'){el.className='ast';el.innerHTML='<i></i><b>*</b>';continue}
+      el.className='c';el.textContent=ch;C.push({el,v:BASE,s:BASE});
+    }
+  });
+  fit();document.fonts.ready.then(fit);
+}
+function fit(){
+  if(!h1.offsetParent)return;
+  C.forEach(c=>{c.el.style.width=c.el.style.fontWeight=''});
+  const em=parseFloat(getComputedStyle(h1).fontSize);
+  C.map(c=>c.el.getBoundingClientRect().width/em).forEach((w,i)=>{C[i].el.style.width=w.toFixed(4)+'em';C[i].s=0});paint();
+  if(metal)metal.attach();
+}
+function paint(){C.forEach(c=>{const v=Math.round(c.v);if(v!==c.s){c.s=v;c.el.style.fontWeight=v===BASE?'':v}})}
+draw();tab();bar();route(true);
+addEventListener('hashchange',()=>setTimeout(fit,60));
+if(!reduce){
+  const hero=h1.parentNode;let raf=0,last=0,mx=0,my=0,on=false;
+  const wake=()=>{if(!raf){last=performance.now();raf=requestAnimationFrame(step)}};
+  function step(now){
+    const dt=Math.min(.05,(now-last)/1000)||.016,R=parseFloat(getComputedStyle(h1).fontSize)*1.9;last=now;let busy=false;
+    const box=C.map(c=>c.el.getBoundingClientRect());
+    C.forEach((c,i)=>{
+      const b=box[i],k=on?Math.max(0,1-Math.hypot(b.left+b.width/2-mx,b.top+b.height/2-my)/R):0,to=BASE-(BASE-THIN)*k*k*(3-2*k);
+      c.v+=(to-c.v)*(1-Math.exp(-dt*(to<c.v?9:3.2)));
+      if(Math.abs(to-c.v)<1)c.v=to;else busy=true;
+    });
+    paint();raf=busy?requestAnimationFrame(step):0;
+  }
+  const move=e=>{mx=e.clientX;my=e.clientY;on=true;wake()},leave=()=>{on=false;wake()};
+  hero.addEventListener('pointermove',move);hero.addEventListener('pointerdown',move);
+  hero.addEventListener('pointerleave',leave);hero.addEventListener('pointercancel',leave);
+  hero.addEventListener('pointerup',e=>{if(e.pointerType!=='mouse')setTimeout(leave,350)});
+}
+/* without WebGL the plain * stays */
+if(document.createElement('canvas').getContext('webgl2'))import('./metal.js?v=3').then(m=>{metal=m;document.fonts.ready.then(m.attach)}).catch(()=>{});
 setTimeout(()=>{started=true;pick(cov)},reduce||open?0:450);
 }
 </script>
