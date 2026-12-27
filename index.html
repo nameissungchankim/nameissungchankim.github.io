@@ -61,6 +61,8 @@ h1,h2,h3{font-weight:500;letter-spacing:-.035em;line-height:1.02;text-wrap:balan
 :root:is(:lang(ja),:lang(ko),:lang(zh)) .hero h1{font-size:clamp(38px,7.4vw,120px);line-height:1.12;white-space:pre-line}
 .lede{font-size:clamp(18px,1.7vw,24px);line-height:1.35;letter-spacing:-.015em;max-width:28em;margin-top:clamp(16px,2vw,28px)}
 
+.cover{display:none}
+
 /* works: one cover each */
 .works{padding:0 var(--pad) clamp(64px,9vw,140px)}
 .whead{display:flex;justify-content:space-between;align-items:baseline;gap:16px;border-top:1px solid var(--ink);padding-top:12px;margin-bottom:18px}
@@ -154,8 +156,16 @@ html{scroll-padding-top:100px}
 .top{grid-template-columns:1fr auto;padding-block:4px 0}
 .top nav{grid-row:2;grid-column:1/-1;gap:22px;border-bottom:1px solid var(--line)}
 .top nav a{padding:13px 0}
-.hero{padding-block:36px 44px}
-.hero h1{font-size:clamp(46px,15.5vw,84px)}
+.hero{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%)}
+.logo{font-size:25px;line-height:1.2}
+.cover{display:flex;flex-direction:column;min-height:calc(100vh - 92px);min-height:calc(100svh - 92px);padding:14px var(--pad) 18px}
+.cph{position:relative;display:block;flex:none;aspect-ratio:4/3;min-height:150px;max-height:calc(100svh - 308px - 20.4vw);background:var(--box);overflow:hidden}
+.cph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .7s}
+.cph img.on{opacity:1}
+.cls{align-self:flex-end;width:38%;min-width:128px;list-style:none;margin:14px 0 0;padding:0}
+.cls button{display:block;width:100%;min-height:36px;text-align:left;font-size:20px;line-height:1.3;letter-spacing:-.025em;color:#8b8a85;transition:color .3s}
+.cls button[aria-pressed=true]{color:var(--ink)}
+.cover .word{font-size:21.4vw;line-height:.95;margin:auto 0 0;padding-top:24px}
 .jrow{gap:40px}
 
 .mc p{font-size:16px}
@@ -165,7 +175,7 @@ html{scroll-padding-top:100px}
 .top nav a{flex:1;text-align:center;color:var(--grey)}
 .top nav{gap:0}
 .top nav a[aria-current]{color:var(--ink);box-shadow:inset 0 -2px 0 var(--ink);text-decoration:none}
-body:not([data-tab=work]) :is(.hero,.works),body:not([data-tab=about]) .about,body:not([data-tab=contact]) footer{display:none}
+body:not([data-tab=work]) :is(.cover,.hero,.works),body:not([data-tab=about]) .about,body:not([data-tab=contact]) footer{display:none}
 .about,footer{border-top:0;padding-top:36px}
 .about>h2{display:none}
 .works{padding-bottom:56px}
@@ -181,7 +191,7 @@ body:not([data-tab=work]) :is(.hero,.works),body:not([data-tab=about]) .about,bo
 .dtxt{columns:auto}
 .dl,.dtxt{font-size:16px}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.fr,.ph img{transition:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.fr,.ph img,.cph img{transition:none}}
 </style>
 </head>
 <body>
@@ -193,6 +203,12 @@ body:not([data-tab=work]) :is(.hero,.works),body:not([data-tab=about]) .about,bo
 </header>
 
 <main>
+<!-- phones only: first screen with one render, the project list and the big name -->
+<section class="cover" id="cover">
+  <a class="cph" id="cph" href="#work"></a>
+  <ul class="cls" id="cls"></ul>
+  <div class="word" aria-hidden="true">Sungchan<sup>*</sup></div>
+</section>
 <section class="hero">
   <h1 data-t="hello"></h1>
   <p class="lede" data-t="lede"></p>
@@ -389,6 +405,7 @@ function draw(){
   $('dback').textContent=T.back[L];
   $('skills').innerHTML=SKILLS.map(s=>`<li>${tx(s)}</li>`).join('');
   $('exp').innerHTML=EXP.map(([h,b])=>`<div class="exp"><b>${tx(h)}</b><p>${tx(b)}</p></div>`).join('');
+  drawCover();
   $('out').innerHTML=P.map((p,i)=>{const [w,h]=p.img[0];return `<a class="m" href="#p-${p.id}"><div class="ph" style="aspect-ratio:${w}/${h}"><img src="${src(p,0,1)}" srcset="${srcset(p,0)}" sizes="(max-width:760px) 94vw, 48vw" alt="" width="${w}" height="${h}"${i>1?' loading="lazy"':''}></div><div class="mc"><h3>${nm(p)}</h3><span class="yr">${p.year}</span><p class="ds">${tx(p.sub)}</p><span class="yr">${p.by?T[p.by][L]:''}</span>${p.role?`<p class="grey">${T.role[L]}: ${tx(p.role)}</p>`:''}</div></a>`}).join('');
 }
 function langMenu(box,on){box.querySelector('.lm').hidden=!on;box.querySelector('.lt').setAttribute('aria-expanded',on)}
@@ -406,6 +423,21 @@ document.addEventListener('click',e=>{
 
 /* contact form: FormSubmit wants one file input per image, 10 MB in total */
 let files=[];
+/* phone cover: the list picks the render, and it moves on by itself until someone picks */
+let cov=0,covT=0;
+function drawCover(){
+  $('cph').innerHTML=P.map((p,i)=>`<img src="${src(p,0,1)}" srcset="${srcset(p,0)}" sizes="(max-width:700px) 94vw, 1px" alt=""${i?' loading="lazy"':''}>`).join('');
+  $('cls').innerHTML=P.map((p,i)=>`<li><button type="button" data-c="${i}">${nm(p)}</button></li>`).join('');
+  setCover(cov);
+}
+function setCover(i){
+  cov=i;
+  [...$('cph').children].forEach((e,n)=>e.classList.toggle('on',n===i));
+  $('cls').querySelectorAll('button').forEach((e,n)=>e.setAttribute('aria-pressed',n===i));
+  $('cph').href='#p-'+P[i].id;$('cph').setAttribute('aria-label',P[i].t);
+}
+$('cls').addEventListener('click',e=>{const b=e.target.closest('button');if(b){clearInterval(covT);setCover(+b.dataset.c)}});
+if(!reduce)covT=setInterval(()=>{if(!document.hidden&&!open)setCover((cov+1)%P.length)},3500);
 function drawFiles(err){
   $('files').innerHTML=files.map((f,i)=>`<li><span>${esc(f.name)}</span><button class="u" type="button" data-rm="${i}">${T.remove[L]}</button></li>`).join('');
   $('ferr').textContent=err?T[err][L]:'';$('pick').hidden=files.length>4;
