@@ -75,7 +75,10 @@ function outline(){
 const star=new T.Mesh(solid([outline()],(HALF-ROUND)*2,ROUND),metal);star.scale.setScalar(1.36);scene.add(star);
 
 /* it rests quietly; the pointer makes it lean, slide a little and turn, and a spring brings it home */
-const REACH=95;
+/* on touch screens, where nothing hovers, it drifts and turns slowly by itself and scrolling gives it a push */
+const REACH=95,TOUCH=matchMedia('(hover:none)').matches&&!matchMedia('(prefers-reduced-motion:reduce)').matches,DRIFT=.32;
+let seen=false;
+const covered=()=>/^#(p-|email)/.test(location.hash),alive=()=>TOUCH&&seen&&!covered();
 let px=0,py=0,near=false,x=0,y=0,vx=0,vy=0,rx=0,ry=0,turn=0,spin=0,raf=0,last=0,em=0;
 function draw(){
   star.position.set(x,y,0);
@@ -85,7 +88,8 @@ function draw(){
 }
 function step(now){
   const dt=Math.min(.033,(now-last)/1000)||.016;last=now;
-  let gx=0,gy=0,k=0;
+  let gx=0,gy=0,k=0;const own=alive();
+  if(own&&!near){gx=.42*Math.sin(now*.00085);gy=.34*Math.sin(now*.0006+1)}
   if(near&&em){
     const b=canvas.getBoundingClientRect(),dx=(px-b.left-b.width/2)/em,dy=(b.top+b.height/2-py)/em,d=Math.hypot(dx,dy)||1;
     k=Math.min(1,d/1.2)*(.35+.65*Math.exp(-d/5));gx=dx/d*k;gy=dy/d*k;
@@ -95,9 +99,9 @@ function step(now){
   const e=1-Math.exp(-dt*6);rx+=(gx*.75-rx)*e;ry+=(-gy*.6-ry)*e;
   /* six arms: any turn settles on the nearest sixth, so it always comes back to the same shape */
   const sixth=Math.PI/3,home=Math.round(turn/sixth)*sixth;
-  spin+=((home-turn)*26-spin*3.2)*dt;turn+=spin*dt;
+  spin+=(TOUCH?(DRIFT-spin)*1.5:(home-turn)*26-spin*3.2)*dt;turn+=spin*dt;
   draw();
-  const busy=near&&moved>now-1500||Math.abs(vx)+Math.abs(vy)>.5||Math.abs(spin)+Math.abs(home-turn)>.002||Math.abs(gx*.75-rx)+Math.abs(gy*.6+ry)>.002;
+  const busy=TOUCH?own:near&&moved>now-1500||Math.abs(vx)+Math.abs(vy)>.5||Math.abs(spin)+Math.abs(home-turn)>.002||Math.abs(gx*.75-rx)+Math.abs(gy*.6+ry)>.002;
   raf=busy&&canvas.isConnected?requestAnimationFrame(step):0;
 }
 let moved=0;
@@ -125,6 +129,16 @@ if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
   addEventListener('pointermove',move,{passive:true});addEventListener('pointerdown',move,{passive:true});
   addEventListener('pointercancel',leave);document.documentElement.addEventListener('pointerleave',leave);
   addEventListener('pointerup',e=>{if(e.pointerType!=='mouse')leave()});
+}
+if(TOUCH){
+  let sy=scrollY;
+  new IntersectionObserver(([e])=>{seen=e.isIntersecting;if(seen)wake()}).observe(canvas);
+  addEventListener('hashchange',()=>{sy=scrollY;if(alive())wake()});
+  addEventListener('scroll',()=>{
+    const d=Math.max(-.8,Math.min(.8,(scrollY-sy)/(em||1)));sy=scrollY;
+    if(!alive())return;
+    spin=Math.max(-9,Math.min(9,spin+d*5));vy-=d*900;ry=Math.max(-.6,Math.min(.45,ry+d*.3));wake();
+  },{passive:true});
 }
 addEventListener('resize',attach);
 export const state=()=>({x:Math.round(x),y:Math.round(y),turn:+turn.toFixed(2),busy:!!raf});
