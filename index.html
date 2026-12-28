@@ -232,6 +232,22 @@ body:not([data-tab=work]) :is(.hero,.works),body:not([data-tab=about]) .about,bo
 .dtxt{columns:auto}
 .dl,.dtxt{font-size:16px}
 }
+/* phones: running text one step smaller; form fields stay at 16px or more so iOS does not zoom in */
+@media(max-width:700px){
+.lede{font-size:18px;line-height:1.4}
+.next{font-size:15px}
+.mc p,.main,.cols,.exp b,.dl{font-size:14px}
+.yr{font-size:13px}
+:root .big{font-size:19px;line-height:1.4}
+:root:is(:lang(ja),:lang(ko),:lang(zh)) .big{font-size:18px;line-height:1.5}
+.sub,.to{font-size:15px;line-height:1.45}
+.dtxt{font-size:15px;line-height:1.65}
+.way{font-size:15px}
+.about .mono{font-size:13px}
+.f,.up{font-size:14px}
+.f input,.f textarea{font-size:16px}
+.up button{font-size:15px}
+}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.fr,.m{transition:none!important}}
 </style>
 </head>
