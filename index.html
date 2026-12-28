@@ -165,7 +165,7 @@ footer{padding:clamp(56px,7vw,110px) var(--pad) max(18px,env(safe-area-inset-bot
 .fr{flex:none;height:var(--sm);aspect-ratio:var(--ar);overflow:hidden;background:var(--box);transition:height .5s cubic-bezier(.2,.7,.2,1)}
 .fr.on{height:calc(var(--sm) + .7*(min(var(--lg),var(--mw)/var(--ar)) - var(--sm)))}
 .fr img{width:100%;height:100%;object-fit:cover}
-.rd{display:block;width:clamp(76px,6vw,100px);height:auto;margin-top:clamp(16px,1.4vw,24px)}
+.rd{display:block;width:clamp(60px,5vw,84px);height:auto;margin:clamp(16px,1.4vw,24px) var(--pad) 0}
 .rd[hidden]{display:none}
 .hint{display:none;padding:12px var(--pad) 0}
 @media(hover:none){.hint{display:block}}
@@ -282,10 +282,11 @@ body:not([data-tab=work]) :is(.hero,.works),body:not([data-tab=about]) .about,bo
 
 <div class="dlg" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dt" hidden>
   <div class="dtop mono"><button class="bk" id="dback" type="button"></button><a class="logo" href="#all">Sungchan Kim<sup>*</sup></a><div class="lang mono" role="group" aria-label="Language"></div></div>
-  <div class="dhead"><div><h2 id="dt"></h2><p class="sub" id="dsub"></p><img class="rd" id="drd" src="img/reddot-2026.png" width="640" height="337" alt="Red Dot winner 2026" hidden></div><div class="dcap mono grey" id="dcap" aria-live="polite"></div></div>
+  <div class="dhead"><div><h2 id="dt"></h2><p class="sub" id="dsub"></p></div><div class="dcap mono grey" id="dcap" aria-live="polite"></div></div>
   <div class="strip" id="dstrip"></div>
   <p class="hint mono grey" data-t="hint"></p>
   <div class="stack" id="dstack"></div>
+  <img class="rd" id="drd" src="img/reddot-2026.png" width="640" height="337" alt="Red Dot winner 2026" hidden>
   <div class="dbody"><dl class="dl" id="dm"></dl><div class="dtxt" id="dtxt"></div></div>
   <div class="dnav"><a class="u" id="dnx" href="#all"></a></div>
 </div>
