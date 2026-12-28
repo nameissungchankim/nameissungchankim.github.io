@@ -165,6 +165,10 @@ footer{padding:clamp(56px,7vw,110px) var(--pad) max(18px,env(safe-area-inset-bot
 .fr{flex:none;height:var(--sm);aspect-ratio:var(--ar);overflow:hidden;background:var(--box);transition:height .5s cubic-bezier(.2,.7,.2,1)}
 .fr.on{height:min(var(--lg),calc(var(--mw) / var(--ar)))}
 .fr img{width:100%;height:100%;object-fit:cover}
+.fr,.stack div{position:relative}
+.rd{position:absolute;left:4%;top:5.3%;width:21%;aspect-ratio:640/336;background:url(img/reddot-2026.png) 0 0/100% auto no-repeat;pointer-events:none}
+.fr .rd{opacity:0;transition:opacity .25s}
+.fr.on .rd{opacity:1;transition-delay:.2s}
 .hint{display:none;padding:12px var(--pad) 0}
 @media(hover:none){.hint{display:block}}
 .stack{display:none}
@@ -219,7 +223,7 @@ body:not([data-tab=work]) :is(.hero,.works),body:not([data-tab=about]) .about,bo
 /* phones: every image in the page flow, nothing to tap or swipe */
 .strip,.hint,.dcap{display:none}
 .stack{display:grid;gap:4px;padding:0 var(--pad)}
-.stack img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;background:var(--box)}
+.stack img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;background:var(--box)}
 .dtop{padding-block:4px}
 .dtop .logo{display:none}
 .dtop{grid-template-columns:1fr auto}
@@ -351,7 +355,7 @@ const EXP=[
 /* osmium letter logo, from the Figma file */
 const LOGO='<svg class="lg" viewBox="0 0 1189 126" role="img" aria-label="osmium"><path fill="currentColor" d="M33.5 20.7C33.1 20.7 32.8 20.8 32.5 21.1L31.2 22.4C30.9 22.7 30.7 23.1 30.7 23.5V103.6C30.7 104.5 31.4 105.1 32.2 105.1H136.7C137.1 105.1 137.5 105 137.8 104.7L139.1 103.4C139.4 103.2 139.5 102.8 139.5 102.3V22.2C139.5 21.4 138.8 20.7 138 20.7H33.5ZM170.2 77.9C170.2 78.3 170 78.7 169.7 79L118.8 125.4C118.6 125.7 118.2 125.8 117.8 125.8H32.2C31.4 125.8 30.7 125.1 30.7 124.3V106.9C30.7 106 30 105.3 29.2 105.3H1.5C0.7 105.3 0 104.6 0 103.8V47.9C0 47.5 0.2 47.1 0.5 46.8L51.4 0.4C51.7 0.1 52 0 52.4 0H138C138.8 0 139.5 0.7 139.5 1.5V19C139.5 19.8 140.2 20.5 141.1 20.5H168.7C169.5 20.5 170.2 21.2 170.2 22V77.9ZM345 0C345.9 0 346.6 0.7 346.6 1.5L346.4 20.1C346.4 20.9 345.7 21.6 344.8 21.6H230.8C230.4 21.6 230 21.7 229.7 22L228.4 23.3C228.1 23.6 227.9 24 227.9 24.4V59.9C227.9 60.8 228.6 61.5 229.5 61.5H354.9C355.7 61.5 356.4 62.2 356.4 63V100C356.4 100.9 355.7 101.6 354.9 101.6H329.8C329.4 101.6 329 101.7 328.7 102L304 125.4C303.8 125.7 303.4 125.8 303 125.8H209.1C208.2 125.8 207.6 125.1 207.6 124.3V105.8C207.6 104.9 208.2 104.2 209.1 104.2H323.1C323.5 104.2 323.9 104.1 324.2 103.8L325.5 102.5C325.8 102.3 326 101.9 326 101.4V65.3C326 64.5 325.3 63.8 324.4 63.8H198.8C197.9 63.8 197.2 63.1 197.2 62.3V25.8C197.2 24.9 197.9 24.3 198.8 24.3H224.1C224.5 24.3 224.9 24.1 225.2 23.8L249.9 0.4C250.1 0.2 250.5 0 250.9 0H345ZM389.8 125.8C388.9 125.8 388.2 125.1 388.2 124.3V0.7C388.2 0.3 388.6 0 388.9 0C389.1 0 389.3 0.1 389.4 0.2L416.4 27.1C417 27.7 418 27.7 418.6 27.1L444.3 0.5C444.6 0.2 445 0 445.4 0H500.7C501.5 0 502.2 0.7 502.2 1.5V19.7C502.2 20.5 502.9 21.2 503.8 21.2H531.8C532.2 21.2 532.6 21 532.9 20.8L553.1 0.5C553.4 0.2 553.8 0 554.2 0H609.5C610.4 0 611 0.7 611 1.5V20C611 20.9 611.7 21.6 612.6 21.6H640.2C641.1 21.6 641.7 22.3 641.7 23.1V124.3C641.7 125.1 641.1 125.8 640.2 125.8H612.6C611.7 125.8 611 125.1 611 124.3V23.3C611 22.4 610.4 21.7 609.5 21.7H534.5C533.6 21.7 532.9 22.4 532.9 23.3V124.3C532.9 125.1 532.2 125.8 531.4 125.8H503.8C502.9 125.8 502.2 125.1 502.2 124.3V23.3C502.2 22.4 501.5 21.7 500.7 21.7H427.9C427.5 21.7 427.1 21.9 426.9 22.2L419.4 29.4C419.1 29.7 419 30.1 419 30.5V124.3C419 125.1 418.3 125.8 417.4 125.8H389.8ZM705.6 124.3C705.6 125.1 704.9 125.8 704.1 125.8H676.4C675.6 125.8 674.9 125.1 674.9 124.3V43.1C674.9 42.6 675.2 42.1 675.7 41.8L702.3 27C702.8 26.8 703.1 26.3 703.1 25.7V22.2C703.1 21.4 702.4 20.7 701.6 20.7H676.4C675.6 20.7 674.9 20 674.9 19.1V1.5C674.9 0.7 675.6 0 676.4 0H704.1C704.9 0 705.6 0.7 705.6 1.5V124.3ZM899.3 0C900.1 0 900.8 0.7 900.8 1.5V125.1C900.8 125.5 900.5 125.8 900.1 125.8C899.9 125.8 899.8 125.7 899.6 125.6L872.7 98.9C872.1 98.3 871.1 98.3 870.5 98.9L844.8 125.4C844.5 125.7 844.1 125.8 843.7 125.8H769.7C768.9 125.8 768.2 125.1 768.2 124.3V106.3C768.2 105.5 767.5 104.8 766.6 104.8H739C738.1 104.8 737.5 104.1 737.5 103.3V1.5C737.5 0.7 738.1 0 739 0H766.6C767.5 0 768.2 0.7 768.2 1.5V102.7C768.2 103.6 768.9 104.2 769.7 104.2H861.1C861.5 104.2 861.9 104.1 862.2 103.8L869.7 96.4C869.9 96.1 870.1 95.8 870.1 95.3V1.5C870.1 0.7 870.8 0 871.6 0H899.3ZM936.7 125.8C935.9 125.8 935.2 125.1 935.2 124.3V0.7C935.2 0.3 935.5 0 935.9 0C936.1 0 936.2 0.1 936.4 0.2L963.3 27.1C963.9 27.7 964.9 27.7 965.5 27.1L991.2 0.5C991.5 0.2 991.9 0 992.3 0H1047.6C1048.5 0 1049.2 0.7 1049.2 1.5V19.7C1049.2 20.5 1049.8 21.2 1050.7 21.2H1078.7C1079.1 21.2 1079.5 21 1079.8 20.8L1100 0.5C1100.3 0.2 1100.7 0 1101.1 0H1156.5C1157.3 0 1158 0.7 1158 1.5V20C1158 20.9 1158.7 21.6 1159.5 21.6H1187.2C1188 21.6 1188.7 22.3 1188.7 23.1V124.3C1188.7 125.1 1188 125.8 1187.2 125.8H1159.5C1158.7 125.8 1158 125.1 1158 124.3V23.3C1158 22.4 1157.3 21.7 1156.5 21.7H1081.4C1080.5 21.7 1079.9 22.4 1079.9 23.3V124.3C1079.9 125.1 1079.2 125.8 1078.3 125.8H1050.7C1049.8 125.8 1049.2 125.1 1049.2 124.3V23.3C1049.2 22.4 1048.5 21.7 1047.6 21.7H974.9C974.5 21.7 974.1 21.9 973.8 22.2L966.4 29.4C966.1 29.7 965.9 30.1 965.9 30.5V124.3C965.9 125.1 965.2 125.8 964.4 125.8H936.7Z"/></svg>';
 const P=[
-{id:'pico-pod',t:'pico-pod',year:'2026',by:'team',
+{id:'pico-pod',t:'pico-pod',badge:1,year:'2026',by:'team',
  role:['Product design','プロダクトデザイン','제품 디자인','产品设计'],
  sub:['A 2-in-1 glucose monitor and insulin pump for children with diabetes','小児糖尿病患者のための、血糖測定器とインスリンポンプの2-in-1デバイス','소아 당뇨 환자를 위한 2-in-1 혈당 측정기 겸 인슐린 펌프','面向糖尿病儿童的二合一血糖监测仪与胰岛素泵'],
  img:[[2000,1500,['On the dock','ドックに置いた状態','도크에 올린 모습','置于底座上']],[2000,1500,['Body with patch','本体とパッチ','본체와 패치','主体与贴片']],[2000,1500,['Front','正面','앞면','正面']],[2000,1500,['Back','背面','뒷면','背面']],[2000,1500,['Side','側面','옆면','侧面']],[2000,1500,['Dock','ドック','도크','底座']],[2000,1500,['Cartridges','カートリッジ','카트리지','药盒']],[2000,1500,['Patches','パッチ','패치','贴片']]],
@@ -551,9 +555,10 @@ function render(p,at){
   $('dt').innerHTML=nm(p);$('dsub').textContent=p.sub[L];
   $('dm').innerHTML=[...(p.role?[['role',p.role]]:[]),['year',LANGS.map(()=>p.year)],...(p.by?[['type',T[p.by]]]:[]),...p.meta].map(([k,v])=>`<dt>${T[k][L]}</dt><dd>${tx(v)}</dd>`).join('');
   $('dtxt').innerHTML=p.secs.map(([h,b])=>`<section class="sec"><h3 class="mono">${tx(h)}</h3><p>${tx(b)}</p></section>`).join('');
+  const rd=p.badge?'<span class="rd"></span>':'';
   // lazy images in a hidden container are never fetched, so phones and desktops each load one set
-  strip.innerHTML=p.img.map(([w,h,c],i)=>`<button class="fr" type="button" style="--ar:${(w/h).toFixed(4)}" aria-label="${tx(c)}"><img loading="lazy" src="${src(p,i)}" alt=""></button>`).join('');
-  $('dstack').innerHTML=p.img.map(([w,h,c],i)=>`<img loading="lazy" sizes="94vw" srcset="${srcset(p,i)}" src="${src(p,i,1)}" width="${w}" height="${h}" alt="${esc(p.t)}, ${tx(c)}">`).join('');
+  strip.innerHTML=p.img.map(([w,h,c],i)=>`<button class="fr" type="button" style="--ar:${(w/h).toFixed(4)}" aria-label="${tx(c)}"><img loading="lazy" src="${src(p,i)}" alt="">${rd}</button>`).join('');
+  $('dstack').innerHTML=p.img.map(([w,h,c],i)=>`<div><img loading="lazy" sizes="94vw" srcset="${srcset(p,i)}" src="${src(p,i,1)}" width="${w}" height="${h}" alt="${esc(p.t)}, ${tx(c)}">${rd}</div>`).join('');
   const n=P[(P.indexOf(p)+1)%P.length];$('dnx').innerHTML=`${T.next[L]}: ${nm(n)} →`;$('dnx').href='#p-'+n.id;
   setFrame(at,'');
 }
