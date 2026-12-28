@@ -183,8 +183,10 @@ footer{padding:clamp(56px,7vw,110px) var(--pad) max(18px,env(safe-area-inset-bot
 .sec{break-inside:avoid;margin-bottom:26px}
 .sec h3{margin:0 0 6px;font-weight:500;letter-spacing:-.01em;line-height:1.35}
 .dnav{padding:8px var(--pad) max(40px,env(safe-area-inset-bottom));font-size:clamp(28px,4vw,64px);font-weight:500;letter-spacing:-.045em;line-height:1.1}
-.dnav .u{text-decoration-thickness:.04em;text-underline-offset:.14em}
 .dnav a{display:inline-block;padding:12px 0}
+/* one line under the whole link, because text underlines skip the osmium letter logo */
+.dnav span{display:inline-block;padding-bottom:.06em;border-bottom:.04em solid;word-spacing:.14em}
+@media(max-width:360px){.dnav{font-size:23px}}
 
 @media(max-width:900px){
 .about,.ct,.dbody{grid-template-columns:minmax(0,1fr)}
@@ -309,7 +311,7 @@ body:not([data-tab=work]) :is(.hero,.works),body:not([data-tab=about]) .about,bo
   <div class="stack" id="dstack"></div>
   <img class="rd" id="drd" src="img/reddot-2026.png" width="640" height="337" alt="Red Dot winner 2026" hidden>
   <div class="dbody"><dl class="dl" id="dm"></dl><div class="dtxt" id="dtxt"></div></div>
-  <div class="dnav"><a class="u" id="dnx" href="#all"></a></div>
+  <div class="dnav"><a id="dnx" href="#all"></a></div>
 </div>
 
 <!-- opened from the Email line under Contact -->
@@ -583,7 +585,7 @@ function render(p,at){
   // lazy images in a hidden container are never fetched, so phones and desktops each load one set
   strip.innerHTML=p.img.map(([w,h,c],i)=>`<button class="fr" type="button" style="--ar:${(w/h).toFixed(4)}" aria-label="${tx(c)}"><img loading="lazy" src="${src(p,i)}" alt=""></button>`).join('');
   $('dstack').innerHTML=p.img.map(([w,h,c],i)=>`<img loading="lazy" sizes="94vw" srcset="${srcset(p,i)}" src="${src(p,i,1)}" width="${w}" height="${h}" alt="${esc(p.t)}, ${tx(c)}">`).join('');
-  const n=P[(P.indexOf(p)+1)%P.length];$('dnx').innerHTML=`${T.next[L]}: ${nm(n)} →`;$('dnx').href='#p-'+n.id;
+  const n=P[(P.indexOf(p)+1)%P.length];$('dnx').innerHTML=`<span>${T.next[L]} : ${nm(n)} →</span>`;$('dnx').href='#p-'+n.id;
   setFrame(at,'');
 }
 function route(first){
