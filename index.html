@@ -167,8 +167,8 @@ footer{padding:clamp(56px,7vw,110px) var(--pad) max(18px,env(safe-area-inset-bot
 .dcap{min-height:1.35em}
 .strip{display:flex;align-items:center;gap:4px;overflow-x:auto;overflow-y:hidden;height:calc(var(--sm) + .7*(var(--lg) - var(--sm)));padding:0 var(--pad);scrollbar-width:none;--sm:clamp(72px,11vh,120px);--lg:clamp(260px,56vh,620px);--mw:56vw}
 .strip::-webkit-scrollbar{display:none}
-.fr{flex:none;height:var(--sm);aspect-ratio:var(--ar);overflow:hidden;background:var(--box);transition:height .5s cubic-bezier(.2,.7,.2,1)}
-.fr.on{height:calc(var(--sm) + .7*(min(var(--lg),var(--mw)/var(--ar)) - var(--sm)))}
+.fr{--on:calc(var(--sm) + .7*(min(var(--lg),var(--mw)/var(--ar)) - var(--sm)));flex:none;height:calc(.45*var(--on));aspect-ratio:var(--ar);overflow:hidden;background:var(--box);transition:height .5s cubic-bezier(.2,.7,.2,1)}
+.fr.on{height:var(--on)}
 .fr img{width:100%;height:100%;object-fit:cover}
 .rd{display:block;width:clamp(60px,5vw,84px);height:auto;margin:clamp(16px,1.4vw,24px) var(--pad) 0}
 .rd[hidden]{display:none}
@@ -561,21 +561,25 @@ addEventListener('hashchange',tab);
 
 /* project view, routed on #p-<id>, and the email screen on #email */
 const dlg=$('dlg'),mail=$('mail'),strip=$('dstrip');
-let open=null,lastY=0,cur=0,lock=0,run=0;
+let open=null,lastY=0,cur=0,lock=0,run=0,mx=0;
 function setFrame(i,how){
   const p=open,kids=[...strip.children];i=(i+kids.length)%kids.length;
   const k=kids[i],x0=k.getBoundingClientRect().left;cur=i;
   kids.forEach((n,j)=>{n.classList.toggle('on',j===i);n.setAttribute('aria-current',j===i)});
   $('dcap').textContent=`${p.img[i][2][L]}  ${i+1} / ${p.img.length}`;
   const me=++run;
-  if(how==='hover'){ // keep the hovered frame under the pointer while its neighbours resize
-    const t0=performance.now(),step=()=>{if(me!==run)return;strip.scrollLeft+=k.getBoundingClientRect().left-x0;if(performance.now()-t0<650)requestAnimationFrame(step)};
+  if(how==='hover'){ // the hovered frame stays under the pointer and glides just enough to keep the frame after it in reach
+    const probe=k.cloneNode();probe.className='fr on';probe.style.cssText+=';position:absolute;visibility:hidden;transition:none';strip.append(probe);
+    const w=probe.offsetWidth;probe.remove();
+    const W=strip.clientWidth,pad=parseFloat(getComputedStyle(strip).paddingLeft),peek=w*.45*.6+4,clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+    const x1=clamp(clamp(x0,i?peek:pad,W-w-(i<kids.length-1?peek:pad)),mx-w+8,mx-8);
+    const t0=performance.now(),step=()=>{if(me!==run)return;const t=Math.min(1,(performance.now()-t0)/500),e=1-(1-t)**3;strip.scrollLeft+=k.getBoundingClientRect().left-(x0+(x1-x0)*e);if(performance.now()-t0<650)requestAnimationFrame(step)};
     requestAnimationFrame(step);
   }else setTimeout(()=>{if(me===run)strip.scrollTo({left:k.offsetLeft-strip.offsetLeft-(strip.clientWidth-k.getBoundingClientRect().width)/2,behavior:how&&!reduce?'smooth':'auto'})},how&&!reduce?520:0);
 }
 if(canHover)strip.addEventListener('pointermove',e=>{
   const b=e.target.closest('.fr');if(!b||performance.now()<lock)return;
-  const i=[...strip.children].indexOf(b);if(i!==cur){lock=performance.now()+160;setFrame(i,'hover')}
+  const i=[...strip.children].indexOf(b);if(i!==cur){lock=performance.now()+160;mx=e.clientX;setFrame(i,'hover')}
 });
 strip.addEventListener('click',e=>{const b=e.target.closest('.fr');if(b){const i=[...strip.children].indexOf(b);if(i!==cur)setFrame(i,'smooth')}});
 function render(p,at){
