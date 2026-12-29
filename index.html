@@ -380,7 +380,8 @@ const P=[
 {id:'pico-pod',t:'pico-pod',badge:1,year:'2026',by:'team',
  role:['Product design','プロダクトデザイン','제품 디자인','产品设计'],
  sub:['A 2-in-1 glucose monitor and insulin pump for children with diabetes','小児糖尿病患者のための、血糖測定器とインスリンポンプの2-in-1デバイス','소아 당뇨 환자를 위한 2-in-1 혈당 측정기 겸 인슐린 펌프','面向糖尿病儿童的二合一血糖监测仪与胰岛素泵'],
- img:[[2000,1500,['On the dock','ドックに置いた状態','도크에 올린 모습','置于底座上']],[2000,1500,['Body with patch','本体とパッチ','본체와 패치','主体与贴片']],[2000,1500,['Front','正面','앞면','正面']],[2000,1500,['Back','背面','뒷면','背面']],[2000,1500,['Side','側面','옆면','侧面']],[2000,1500,['Dock','ドック','도크','底座']],[2000,1500,['Cartridges','カートリッジ','카트리지','药盒']],[2000,1500,['Patches','パッチ','패치','贴片']]],
+ n:[1,2,4,5,6,7,8], // image file numbers; 3 was removed
+ img:[[2000,1500,['On the dock','ドックに置いた状態','도크에 올린 모습','置于底座上']],[2000,1500,['Body with patch','本体とパッチ','본체와 패치','主体与贴片']],[2000,1500,['Back','背面','뒷면','背面']],[2000,1500,['Side','側面','옆면','侧面']],[2000,1500,['Dock','ドック','도크','底座']],[2000,1500,['Cartridges','カートリッジ','카트리지','药盒']],[2000,1500,['Patches','パッチ','패치','贴片']]],
  meta:[['award',['Red Dot Award: Design Concept 2026, Winner (Next Gen)','レッドドット・アワード：デザインコンセプト 2026 Winner（Next Gen）','레드닷 어워드: 디자인 컨셉 2026 Winner (Next Gen)','红点奖：设计概念 2026 Winner（Next Gen）']],['parts',['Body, dock, cartridge, patches','本体、ドック、カートリッジ、パッチ','본체, 도크, 카트리지, 패치','主体、底座、药盒、贴片']],['size',['50 × 65 × 9 mm','50 × 65 × 9 mm','50 × 65 × 9 mm','50 × 65 × 9 mm']]],
  secs:[
   [['Overview','概要','개요','概述'],['pico-pod is a wearable insulin patch for children, worn on the back of the upper arm or on the abdomen for comfortable everyday use. Child-friendly microneedles keep the sharp tip out of sight to ease the fear of injections, and a quick-swap cartridge makes replacement clean and simple in seconds.',
@@ -446,7 +447,7 @@ const P=[
 const byId=Object.fromEntries(P.map(p=>[p.id,p]));
 const $=id=>document.getElementById(id);
 const nm=p=>p.logo||esc(p.t); // inside a project its logo stands in for its name; the home page uses plain text
-const src=(p,i,th)=>`img/${p.id}-${i+1}${th?'-t':''}.jpg?v=3`;
+const src=(p,i,th)=>`img/${p.id}-${p.n?p.n[i]:i+1}${th?'-t':''}.jpg?v=3`;
 const srcset=(p,i)=>`${src(p,i,1)} ${Math.round(Math.min(1,1000/Math.max(p.img[i][0],p.img[i][1]))*p.img[i][0])}w, ${src(p,i)} ${p.img[i][0]}w`;
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const canHover=matchMedia('(hover:hover)').matches;
