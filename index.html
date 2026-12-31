@@ -115,16 +115,18 @@ h1,h2,h3{font-weight:500;letter-spacing:-.035em;line-height:1.02;text-wrap:balan
 .about{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);gap:24px;padding:clamp(64px,9vw,140px) var(--pad)}
 .big{font-size:clamp(24px,3.5vw,60px);line-height:1.12;letter-spacing:-.04em;margin-bottom:clamp(48px,6vw,100px);text-wrap:pretty}
 :root:is(:lang(ja),:lang(ko),:lang(zh)) .big{font-size:clamp(22px,3vw,52px);line-height:1.32;letter-spacing:-.03em}
-.main{margin-bottom:32px;font-size:15px}
-.main h3{margin:0 0 10px;font-weight:500;letter-spacing:-.01em;line-height:1.35}
-.main ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:0 24px}
 .cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px 28px;font-size:15px}
 .cols h3{margin:0 0 10px;font-weight:500;letter-spacing:-.01em;line-height:1.35}
+.cols ul{list-style:none;margin:0;padding:0}
+.fields{margin-bottom:40px}
+.fields>:last-child{grid-column:2/-1}
+.cols .in{display:flex;flex-wrap:wrap;gap:0 24px}
 .exp{margin-bottom:20px}
 .exp b{display:block;font-weight:500;font-size:16px}
-.edu{margin-bottom:28px}
-.cols ul{list-style:none;margin:0;padding:0}
-#skills{font-weight:500}
+.edu{margin-bottom:32px}
+.kit{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 20px}
+.kit h4{margin:0;font:inherit;font-weight:500}
+.lv{display:flex;flex-wrap:wrap;gap:0 10px;margin-top:16px;font-size:13px}
 
 /* contact */
 footer{padding:clamp(56px,7vw,110px) var(--pad) max(18px,env(safe-area-inset-bottom))}
@@ -212,8 +214,7 @@ html{scroll-padding-top:100px}
 
 .mc p{font-size:16px}
 .cols{grid-template-columns:minmax(0,1fr)}
-.main ul{display:block}
-.main{font-size:16px}
+.fields>:last-child{grid-column:auto}
 .cols,.exp b{font-size:16px}
 /* phones: Work, About and Contact are separate tabs under a fixed menu */
 .top nav a{flex:1;text-align:center;color:var(--grey)}
@@ -240,7 +241,7 @@ body:not([data-tab=work]) :is(.hero,.works),body:not([data-tab=about]) .about,bo
 @media(max-width:700px){
 .lede{font-size:18px;line-height:1.4}
 .next{font-size:15px}
-.mc p,.main,.cols,.exp b,.dl{font-size:14px}
+.mc p,.cols,.exp b,.dl{font-size:14px}
 .yr{font-size:13px}
 :root .big{font-size:19px;line-height:1.4}
 :root:is(:lang(ja),:lang(ko),:lang(zh)) .big{font-size:18px;line-height:1.5}
@@ -279,12 +280,20 @@ body:not([data-tab=work]) :is(.hero,.works),body:not([data-tab=about]) .about,bo
   <h2 class="mono" data-t="about"></h2>
   <div>
     <p class="big" data-t="bio"></p>
-    <div class="main"><h3 class="mono grey" data-t="focus"></h3><ul><li data-t="f1"></li><li data-t="f2"></li><li data-t="f3"></li></ul></div>
+    <div class="cols fields">
+      <div><h3 class="mono grey" data-t="focus"></h3><ul><li data-t="f1"></li></ul></div>
+      <div><h3 class="mono grey" data-t="others"></h3><ul class="in"><li data-t="f2"></li><li data-t="f3"></li><li data-t="f4"></li></ul></div>
+    </div>
     <div class="cols">
       <div><h3 class="mono grey" data-t="exp"></h3><div id="exp"></div></div>
+      <div><h3 class="mono grey" data-t="awards"></h3><div id="awards"></div></div>
       <div><h3 class="mono grey" data-t="edu"></h3><p class="edu"><span data-t="school"></span><br><span data-t="major"></span></p>
-        <ul id="skills"></ul></div>
-      <div><h3 class="mono grey" data-t="tools"></h3><ul><li>Rhino</li><li>Siemens NX</li><li>Plasticity 3D</li><li>Blender</li><li>KeyShot</li><li>Redshift</li><li>Photoshop</li><li>After Effects</li><li>Figma</li></ul></div>
+        <h3 class="mono grey" data-t="tools"></h3>
+        <div class="kit">
+          <div><h4>3D</h4><ul><li>Rhino</li><li>Siemens NX</li><li>Plasticity 3D</li><li>Blender</li><li>KeyShot</li><li>Redshift</li></ul></div>
+          <div><h4>2D</h4><ul><li>Photoshop</li><li>After Effects</li><li>Figma</li></ul></div>
+        </div>
+        <p class="lv"><span class="grey" data-t="level"></span><span data-t="adv"></span></p></div>
     </div>
   </div>
 </section>
@@ -344,7 +353,9 @@ const T={
  bio:["I'm an industrial designer who solves familiar problems in unfamiliar ways. Curiosity and exploring many cultures have widened how I see, and sometimes I dig into niche corners to look at a problem from an angle others don't.",
   '見慣れた問題を見慣れない方法で解決するインダストリアルデザイナーです。好奇心とさまざまな文化の探求を通して視野を広げ、ときにはマイナーな領域まで掘り下げて、これまでとは違う角度から問題を見つめています。',
   '저는 익숙한 문제를 낯선 방식으로 해결하는 산업디자이너입니다. 호기심을 갖고 다양한 문화를 탐색하며 시선을 넓혀왔고, 때로는 마이너한 영역까지 파고들어 기존과 다른 각도에서 문제를 바라봅니다.','我是一名工业设计师，以陌生的方式解决熟悉的问题。好奇心与对多元文化的探索不断拓宽我的视野，有时我也会深入小众领域，从与以往不同的角度看待问题。'],
- focus:['What I do','主な分野','주요 분야','主要领域'],f1:['3D art','3Dアート','3D 아트','3D 艺术'],f2:['Product design','プロダクトデザイン','제품 디자인','产品设计'],f3:['Brand design','ブランドデザイン','브랜드 디자인','品牌设计'],
+ focus:['Main','主な分野','주요 분야','主要领域'],f1:['Industrial design','インダストリアルデザイン','산업디자인','工业设计'],
+ others:['Others','その他','기타','其他'],f2:['3D graphics','3Dグラフィック','3D 그래픽','3D 图形'],f3:['Brand design','ブランドデザイン','브랜드 디자인','品牌设计'],f4:['Use of AI','AI活用','AI 활용','AI 应用'],
+ awards:['Awards','受賞歴','수상 경력','获奖经历'],level:['Level','レベル','레벨','水平'],adv:['Advanced in 3D & AI tools','3D・AIツールに精通','3D·AI 툴 활용 능숙','精通 3D 与 AI 工具'],
  exp:['Experience','経歴','경험','经历'],edu:['Education','学歴','학력','教育背景'],tools:['Tools','ツール','사용 도구','工具'],
  school:['Hoseo University','湖西大学校','호서대학교','湖西大学'],major:['Industrial Design, 2021 – 2027','インダストリアルデザイン専攻、2021 – 2027','산업디자인, 2021 – 2027','工业设计，2021 – 2027'],
  email:['Email','メール','이메일','邮件'],phone:['Phone','電話','전화','电话'],
@@ -359,14 +370,19 @@ const T={
  sent:['Thank you. Your message has been sent.','ありがとうございます。メッセージを送信しました。','감사합니다. 메시지가 전송되었습니다.','谢谢，您的消息已发送。'],
  role:['Role','担当','역할','职责'],year:['Year','時期','시기','时间'],type:['Project','形態','형태','形式'],solo:['Individual','個人','개인','个人'],team:['Team','チーム','팀','团队'],award:['Award','受賞','수상','奖项'],parts:['Parts','構成','구성','组成'],size:['Size','サイズ','크기','尺寸']
 };
-const SKILLS=[['Advanced in 3D tools','3Dツールに精通','3D 툴 활용 능숙','精通 3D 工具'],['Advanced in AI tools','AIツールに精通','AI 툴 활용 능숙','精通 AI 工具']];
-const EXP=[
+const AWARDS=[
  [['Red Dot Award 2026 Winner','レッドドット・アワード 2026 Winner','레드닷 어워드 2026 Winner','2026 红点奖 Winner'],
   ['Designed pico-pod, a 2-in-1 continuous glucose monitor and insulin pump for children, and won in the Design Concept Next Gen category.','小児用の2-in-1持続血糖測定器・インスリンポンプ「pico-pod」をデザインし、デザインコンセプト Next Gen部門でWinnerを受賞。',"소아용 2-in-1 연속 혈당 측정기 겸 인슐린 펌프 'pico-pod'를 디자인해 디자인 컨셉 Next Gen 부문 Winner 수상.",'设计了面向儿童的二合一持续血糖监测仪兼胰岛素泵“pico-pod”，荣获设计概念 Next Gen 类别 Winner。']],
  [['KISD Awards 2025, Special Selection','KISD Awards 2025 特選','KISD Awards 2025 특선','KISD Awards 2025 特选奖'],
-  ["A flagship store design that blends Hinok's cypress-wood character with the qualities of Daelim Changgo. Led the whole process, from reading the brand to 3D modelling and rendering.",'Hinokのヒノキの感性と、大林倉庫（テリムチャンゴ）の特性を融合したフラッグシップストアのデザイン。ブランド解釈から3Dモデリング、レンダリングまで全工程を主導。','Hinok의 편백나무 감성과 대림창고의 특성을 융합한 플래그십 스토어 디자인 프로젝트. 브랜드 해석부터 3D 모델링, 렌더링까지 전 과정 주도.','将 Hinok 的扁柏木质感与大林仓库（Daelim Changgo）的空间特性相融合的旗舰店设计。主导了从品牌解读到 3D 建模与渲染的全过程。']],
+  ["A flagship store design that blends Hinok's cypress-wood character with the qualities of Daelim Changgo. Led the whole process, from reading the brand to 3D modelling and rendering.",'Hinokのヒノキの感性と、大林倉庫（テリムチャンゴ）の特性を融合したフラッグシップストアのデザイン。ブランド解釈から3Dモデリング、レンダリングまで全工程を主導。','Hinok의 편백나무 감성과 대림창고의 특성을 융합한 플래그십 스토어 디자인 프로젝트. 브랜드 해석부터 3D 모델링, 렌더링까지 전 과정 주도.','将 Hinok 的扁柏木质感与大林仓库（Daelim Changgo）的空间特性相融合的旗舰店设计。主导了从品牌解读到 3D 建模与渲染的全过程。']]
+];
+const EXP=[
  [['Gentle Monster exhibition project','Gentle Monster 展示プロジェクト','젠틀몬스터 전시 프로젝트','Gentle Monster 展览项目'],
-  ["Helped make exhibition sculptures for Gentle Monster's headquarters in 2025, learning the brand's bold sense of form, its use of materials (CMF) and how sculptures are built.",'2025年、Gentle Monster社屋の展示造形物の制作に参加し、ブランドの大胆な造形感覚、素材（CMF）の活用法、造形物の制作方法を習得。','2025년 젠틀몬스터 사옥 전시 조형물 제작에 참여하며 브랜드의 과감한 조형 감각과 소재(CMF) 활용법, 조형물 제작 방법을 익힘.','2025 年参与制作 Gentle Monster 总部的展览装置，学习了品牌大胆的造型语言、材质（CMF）运用以及装置的制作方法。']]
+  ["Helped make exhibition sculptures for Gentle Monster's headquarters in 2025, learning the brand's bold sense of form, its use of materials (CMF) and how sculptures are built.",'2025年、Gentle Monster社屋の展示造形物の制作に参加し、ブランドの大胆な造形感覚、素材（CMF）の活用法、造形物の制作方法を習得。','2025년 젠틀몬스터 사옥 전시 조형물 제작에 참여하며 브랜드의 과감한 조형 감각과 소재(CMF) 활용법, 조형물 제작 방법을 익힘.','2025 年参与制作 Gentle Monster 总部的展览装置，学习了品牌大胆的造型语言、材质（CMF）运用以及装置的制作方法。']],
+ [['Student council president','学生会長','산업디자인학과 학생회장','学生会主席'],
+  ['Led the student council of the Department of Industrial Design at Hoseo University.','湖西大学校インダストリアルデザイン学科の学生会を率いた。','호서대학교 산업디자인학과 학생회를 이끎.','带领湖西大学工业设计系学生会。']],
+ [['Munch 54','Munch 54','Munch 54','Munch 54'],
+  ['Founder and organiser of a portfolio and design study group whose members share work in progress and give each other feedback.','ポートフォリオとデザインのスタディグループを立ち上げて運営。制作過程を共有し、互いにフィードバックを交わす。','포트폴리오와 디자인 스터디 그룹을 만들어 운영. 작업 과정을 공유하고 서로 피드백을 주고받음.','创建并运营作品集与设计学习小组，成员分享创作过程并相互反馈。']]
 ];
 /* by: 'solo' or 'team', shown under the year; leave out when unknown */
 /* img: [width, height, caption], every image is 4:3; the first image is the cover on the home page */
@@ -473,8 +489,7 @@ function draw(){
   document.querySelectorAll('[data-p]').forEach(e=>{e.placeholder=T[e.dataset.p][L]});
   drawFiles();
   document.querySelectorAll('.bk').forEach(e=>{e.textContent=T.back[L]});
-  $('skills').innerHTML=SKILLS.map(s=>`<li>${tx(s)}</li>`).join('');
-  $('exp').innerHTML=EXP.map(([h,b])=>`<div class="exp"><b>${tx(h)}</b><p>${tx(b)}</p></div>`).join('');
+  [['exp',EXP],['awards',AWARDS]].forEach(([id,a])=>{$(id).innerHTML=a.map(([h,b])=>`<div class="exp"><b>${tx(h)}</b><p>${tx(b)}</p></div>`).join('')});
   $('work').style.setProperty('--n',P.length);
   $('out').innerHTML=P.map((p,i)=>`<a class="m" data-i="${i}" href="#p-${p.id}"><div class="pw">${p.badge?'<img class="hrd" src="img/reddot-2026.png" width="640" height="337" alt="Red Dot winner 2026">':''}<div class="ph"><img src="${src(p,0,1)}" srcset="${srcset(p,0)}" sizes="(max-width:700px) 94vw, 47vw" alt="" width="${p.img[0][0]}" height="${p.img[0][1]}"${i>1?' loading="lazy"':''}></div></div><div class="mc"><h3>${esc(p.t)}</h3><span class="yr">${p.year}</span><p class="ds">${tx(p.sub)}</p><span class="yr">${p.by?T[p.by][L]:''}</span>${p.role?`<p class="grey">${T.role[L]}: ${tx(p.role)}</p>`:''}</div></a>`).join('');
   if(started)pick(cov);
