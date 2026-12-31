@@ -117,7 +117,7 @@ h1,h2,h3{font-weight:500;letter-spacing:-.035em;line-height:1.02;text-wrap:balan
 :root:is(:lang(ja),:lang(ko),:lang(zh)) .big{font-size:clamp(22px,3vw,52px);line-height:1.32;letter-spacing:-.03em}
 .main{margin-bottom:32px;font-size:15px}
 .main h3{margin:0 0 10px;font-weight:500;letter-spacing:-.01em;line-height:1.35}
-.main ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 28px}
+.main ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:0 24px}
 .cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px 28px;font-size:15px}
 .cols h3{margin:0 0 10px;font-weight:500;letter-spacing:-.01em;line-height:1.35}
 .exp{margin-bottom:20px}
@@ -211,7 +211,8 @@ html{scroll-padding-top:100px}
 .mc{padding-right:0}
 
 .mc p{font-size:16px}
-.cols,.main ul{grid-template-columns:minmax(0,1fr)}
+.cols{grid-template-columns:minmax(0,1fr)}
+.main ul{display:block}
 .main{font-size:16px}
 .cols,.exp b{font-size:16px}
 /* phones: Work, About and Contact are separate tabs under a fixed menu */
