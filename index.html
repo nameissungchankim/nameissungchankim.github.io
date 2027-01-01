@@ -184,6 +184,8 @@ footer{padding:clamp(56px,7vw,110px) var(--pad) max(18px,env(safe-area-inset-bot
 .fig.full img{aspect-ratio:3/2;object-position:50% var(--y,50%)}
 .fig figcaption{margin-top:10px;font-size:13px;line-height:1.4;color:var(--grey)}
 .mag>.fig figcaption{display:none}
+.film{margin-top:clamp(56px,8vw,130px)}
+.film video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#000}
 .dl{display:grid;align-content:start;grid-template-columns:6em minmax(0,1fr);gap:8px 12px;font-size:15px;margin:0}
 .dl dt{color:var(--grey)}
 .dl dd{margin:0}
@@ -403,6 +405,7 @@ const P=[
  sub:['A keyboard and desk accessory brand','キーボードとデスクアクセサリーのブランド','키보드 & 데스크 액세서리 브랜드','键盘与桌面配件品牌'],
  n:[1,3,9,5,6,7,8], // image file numbers; 9 is the rear view on white
  lay:['1:1-6 2:7-12','s1:1-5','3:1-12','4:1-12','5:1-6 6:7-12'],
+ film:['osmium film','osmium 映像','osmium 영상','osmium 影片'], // last on the page: img/osmium-film.mp4 (3840x2160) and its first frame img/osmium-film.jpg
  img:[[2000,1500,['Exploded view','分解図','분해도','分解图']],[2000,1500,['Top','上面','윗면','顶面']],[2000,1500,['Rear view','背面','뒷모습','背面']],[2000,1500,['In space','空間での姿','공간 속 모습','空间中的样子']],[2000,1500,['Parts','構成パーツ','구성 부품','组成部件']],[2000,1500,['Deskmat','デスクマット','데스크매트','桌垫']],[2000,1500,['Symbol','シンボル','심볼','标志']]],
  meta:[['parts',['Keyboard, wrist support, deskmat','キーボード、リストレスト、デスクマット','키보드, 손목 받침, 데스크매트','键盘、腕托、桌垫']]],
  secs:[
@@ -592,11 +595,24 @@ let open=null,lastY=0;
 const fig=(p,i,a,b)=>{const [w,h,c]=p.img[i];return `<figure class="fig${b-a>10?' full':''}" style="--c:${a}/${b+1}${!i&&p.y?';--y:'+p.y:''}"><img${i?' loading="lazy"':''} sizes="(max-width:700px) 94vw, ${Math.ceil((b-a+1)*7.9)}vw" srcset="${srcset(p,i)}" src="${src(p,i,1)}" width="${w}" height="${h}" alt="${esc(p.t)}, ${tx(c)}"><figcaption>${tx(c)}</figcaption></figure>`};
 const sec=(p,i,a,b)=>{const [h,t]=p.secs[i];return `<section class="sec" style="--c:${a}/${b+1}"><h3 class="mono">${tx(h)}</h3><p>${tx(t)}</p></section>`};
 const row=(p,l)=>`<div class="row">${l.split(' ').map(x=>{const [,s,i,a,b]=x.match(/^(s?)(\d+):(\d+)-(\d+)$/);return (s?sec:fig)(p,+i,+a,+b)}).join('')}</div>`;
+/* the film loads and plays (muted) only while it is on screen; it stays paused once the visitor pauses it,
+   and with reduced motion it waits for the visitor to press play */
+let filmEye=null;
+function watchFilm(){
+  if(filmEye)filmEye.disconnect();
+  const v=document.querySelector('#dmag video');if(!v)return;
+  let seen=false,held=reduce;v.muted=true;
+  v.onpause=()=>{if(seen)held=true};v.onplay=()=>{held=false};
+  filmEye=new IntersectionObserver(([e])=>{seen=e.intersectionRatio>=.35;if(!seen)v.pause();else if(!held)v.play().catch(()=>{})},{threshold:[0,.35]});
+  filmEye.observe(v);
+}
 function render(p){
   $('dt').innerHTML=nm(p);$('dsub').textContent=p.sub[L];
   const facts=[...(p.role?[['role',p.role]]:[]),['year',LANGS.map(()=>p.year)],...(p.by?[['type',T[p.by]]]:[]),...p.meta].map(([k,v])=>`<dt>${T[k][L]}</dt><dd>${tx(v)}</dd>`).join('');
   $('dmag').innerHTML=fig(p,0,1,12)+(p.badge?'<img class="rd" src="img/reddot-2026.png" width="640" height="337" alt="Red Dot winner 2026">':'')
-    +`<div class="row"><dl class="dl" style="--c:1/6">${facts}</dl>${sec(p,0,7,12)}</div>`+p.lay.map(l=>row(p,l)).join('');
+    +`<div class="row"><dl class="dl" style="--c:1/6">${facts}</dl>${sec(p,0,7,12)}</div>`+p.lay.map(l=>row(p,l)).join('')
+    +(p.film?`<div class="film"><video src="img/${p.id}-film.mp4" poster="img/${p.id}-film.jpg" width="3840" height="2160" muted loop playsinline controls preload="none" aria-label="${tx(p.film)}"></video></div>`:'');
+  watchFilm();
   const n=P[(P.indexOf(p)+1)%P.length];$('dnx').innerHTML=`<span>${T.next[L]} : ${nm(n)} →</span>`;$('dnx').href='#p-'+n.id;
 }
 function route(first){
