@@ -473,10 +473,9 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const canHover=matchMedia('(hover:hover)').matches;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
-/* language: English unless the visitor picked another one, or the link has ?lang=ja, ?lang=ko or ?lang=zh */
+/* language: English on every visit, unless the link has ?lang=ja, ?lang=ko or ?lang=zh */
 let L=0;
 {const code=c=>LANGS.findIndex(l=>l[0]===c);let i=code(new URLSearchParams(location.search).get('lang'));
- if(i<0)try{i=code(localStorage.getItem('lang'))}catch(e){}
  if(i>0)L=i}
 const tx=a=>esc(a[L]);
 /* first screen in Korean: the letters are drawn as pictures (REATIC by REATIC INDUSTRY), only the ones used here */
@@ -506,7 +505,7 @@ document.addEventListener('click',e=>{
   if(was&&(t||!e.target.closest('.lm')))langMenu(was,false);
   if(t&&t.parentNode!==was)langMenu(t.parentNode,true);
   const b=e.target.closest('.lm button');if(!b)return;
-  L=+b.dataset.l;try{localStorage.setItem('lang',LANGS[L][0])}catch(e){}
+  L=+b.dataset.l;
   const box=b.closest('.lang'),y=$('dlg').scrollTop;
   draw();if(open){render(open);$('dlg').scrollTop=y}
   box.querySelector('.lt').focus({preventScroll:true});
